@@ -1,6 +1,15 @@
+import type { ReactNode } from 'react';
+
 export type StoryStepItem = {
   title: string;
   description: string;
+  icon?: ReactNode;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 export type StoryStepsProps = {
@@ -29,9 +38,27 @@ export function StorySteps({ id = 'steps', heading, intro, steps }: StoryStepsPr
         <ol className="nds-patterns-steps__list">
           {steps.map((step, index) => (
             <li key={step.title} className="nds-patterns-steps__item">
-              <span className="nds-patterns-steps__marker" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
+              <div className="nds-patterns-steps__head">
+                <span className="nds-patterns-steps__marker" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                {step.icon ? (
+                  <span className="nds-patterns-steps__icon" aria-hidden="true">
+                    {step.icon}
+                  </span>
+                ) : null}
+              </div>
+              {step.image ? (
+                <img
+                  src={step.image.src}
+                  alt={step.image.alt}
+                  width={step.image.width}
+                  height={step.image.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="nds-patterns-steps__img"
+                />
+              ) : null}
               <h3 className="nds-patterns-steps__title">{step.title}</h3>
               <p className="nds-patterns-steps__description">{step.description}</p>
             </li>

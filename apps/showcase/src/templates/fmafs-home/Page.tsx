@@ -1,8 +1,13 @@
-import { Badge, Card } from '@nigerian-design-system/react';
+import { Badge, Button, Card } from '@nigerian-design-system/react';
 import {
   FaqSection,
   HeroSection,
   ImpactFigures,
+  InfographicFigure,
+  IsoExtensionField,
+  IsoFarmlandPlot,
+  IsoResearchSilos,
+  IsoSeedVariety,
   LeadershipSection,
   NewsList,
   OfficeLocation,
@@ -14,6 +19,7 @@ import {
   fmafsAgencies,
   fmafsEvents,
   fmafsFaqs,
+  fmafsFarmerSpotlight,
   fmafsFarmlandInfographic,
   fmafsHero,
   fmafsImpact,
@@ -28,20 +34,78 @@ import {
 } from './content';
 import './styles.css';
 
+const IMPACT_ILLUSTRATIONS = [
+  <IsoFarmlandPlot key="farmland" />,
+  <IsoSeedVariety key="seed" />,
+  <IsoExtensionField key="extension" />,
+  <IsoResearchSilos key="silos" />,
+];
+
 export default function FmafsHomePage() {
+  const illustratedImpact = {
+    ...fmafsImpact,
+    figures: fmafsImpact.figures.map((fig, index) => ({
+      ...fig,
+      illustration: IMPACT_ILLUSTRATIONS[index],
+    })),
+  };
+
   return (
     <PageShell {...fmafsShell}>
-      <HeroSection {...fmafsHero} />
+      <HeroSection
+        {...fmafsHero}
+        visual={
+          <InfographicFigure
+            priority
+            image={fmafsFarmlandInfographic.image}
+            callouts={fmafsFarmlandInfographic.callouts}
+            source={fmafsFarmlandInfographic.source}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+          />
+        }
+      />
 
-      <PhotoInfographic {...fmafsFarmlandInfographic} />
+      <section id="farmland" aria-labelledby="farmland-heading" className="nds-patterns-section">
+        <div className="nds-container fmafs-spotlight">
+          <div className="fmafs-spotlight__media">
+            <img
+              src={fmafsFarmerSpotlight.image.src}
+              srcSet={fmafsFarmerSpotlight.image.srcSet}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              alt={fmafsFarmerSpotlight.image.alt}
+              width={fmafsFarmerSpotlight.image.width}
+              height={fmafsFarmerSpotlight.image.height}
+              loading="lazy"
+              decoding="async"
+              className="fmafs-spotlight__img"
+            />
+          </div>
+          <div className="fmafs-spotlight__copy">
+            <p className="nds-patterns-eyebrow">{fmafsFarmerSpotlight.eyebrow}</p>
+            <h2 id="farmland-heading" className="nds-patterns-section-title">
+              {fmafsFarmerSpotlight.heading}
+            </h2>
+            <p className="nds-patterns-section-intro">{fmafsFarmerSpotlight.body}</p>
+            <div className="nds-patterns-hero__actions">
+              <Button href={fmafsFarmerSpotlight.cta.href} variant="primary">
+                {fmafsFarmerSpotlight.cta.label}
+              </Button>
+              <Button href={fmafsFarmerSpotlight.secondary.href} variant="outline">
+                {fmafsFarmerSpotlight.secondary.label}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <ImpactFigures {...fmafsImpact} />
+      <ImpactFigures {...illustratedImpact} />
 
       <TaskGrid
         id="tasks"
         heading="How can we help you?"
         intro="Direct entry points for farmers, investors, researchers, and citizens."
         tasks={fmafsTasks}
+        columns={4}
       />
 
       <PhotoInfographic {...fmafsProduceInfographic} />
@@ -140,6 +204,7 @@ export default function FmafsHomePage() {
         idPrefix="fmafs-faq"
         heading="Frequently asked questions"
         intro="Answers on farmer registration, seed quality enforcement, and export clearance."
+        supportPrompt="Need direct assistance? Contact the FMAFS farmer helpdesk or visit your state ADP office."
         items={fmafsFaqs}
       />
 

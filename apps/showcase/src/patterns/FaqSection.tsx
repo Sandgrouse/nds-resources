@@ -10,11 +10,19 @@ export type FaqSectionProps = {
   id?: string;
   heading: string;
   intro?: string;
+  supportPrompt?: ReactNode;
   items: FaqItem[];
   idPrefix: string;
 };
 
-export function FaqSection({ id = 'faq', heading, intro, items, idPrefix }: FaqSectionProps) {
+export function FaqSection({
+  id = 'faq',
+  heading,
+  intro,
+  supportPrompt,
+  items,
+  idPrefix,
+}: FaqSectionProps) {
   const headingId = `${idPrefix}-title`;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -26,16 +34,21 @@ export function FaqSection({ id = 'faq', heading, intro, items, idPrefix }: FaqS
   };
 
   return (
-    <section id={id} className="nds-patterns-section nds-patterns-section--subtle">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className="nds-patterns-section nds-patterns-section--subtle"
+    >
       <div className="nds-container">
-        <div className="nds-faq" aria-labelledby={headingId}>
-          <div className="nds-faq__intro">
-            <h2 className="nds-faq__title" id={headingId}>
+        <div className="nds-patterns-faq">
+          <div className="nds-patterns-faq__intro">
+            <h2 className="nds-patterns-section-title" id={headingId}>
               {heading}
             </h2>
-            {intro ? <p className="nds-faq__body">{intro}</p> : null}
+            {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
+            {supportPrompt ? <div className="nds-patterns-faq__support">{supportPrompt}</div> : null}
           </div>
-          <div className="nds-faq__main">
+          <div className="nds-patterns-faq__main">
             <div className="nds-accordion-group">
               {items.map((item, index) => (
                 <div key={`${idPrefix}-${item.question}`} onClick={handleGroupClick(index)}>

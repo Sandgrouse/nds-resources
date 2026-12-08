@@ -1,9 +1,11 @@
+import type { ReactNode } from 'react';
 import { KeyFigures } from '@nigerian-design-system/react';
 import type { HeroImage } from './HeroSection';
 
 export type ImpactFigureItem = {
   value: string;
   label: string;
+  illustration?: ReactNode;
 };
 
 export type ImpactFiguresProps = {
@@ -24,6 +26,7 @@ export function ImpactFigures({
   backgroundImage,
 }: ImpactFiguresProps) {
   const headingId = `${id}-heading`;
+  const hasIllustrations = figures.some((fig) => Boolean(fig.illustration));
 
   return (
     <section
@@ -58,25 +61,46 @@ export function ImpactFigures({
           </h2>
           {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
         </header>
-        <KeyFigures
-          align="left"
-          countUp={false}
-          mobileFour={figures.length === 4}
-          items={figures.map((fig) => (
-            <li key={fig.label} className="nds-key-figures__item">
-              <span className="nds-sr-only">
-                {fig.value} {fig.label}
-              </span>
-              <p className="nds-key-figures__value nds-key-figures__value--display" aria-hidden="true">
-                {fig.value}
-              </p>
-              <p className="nds-key-figures__label" aria-hidden="true">
-                {fig.label}
-              </p>
-            </li>
-          ))}
-          source={<p className="nds-key-figures__source">{source}</p>}
-        />
+
+        {hasIllustrations ? (
+          <div className="nds-patterns-impact-cards-wrap">
+            <ul className="nds-patterns-impact-cards">
+              {figures.map((fig) => (
+                <li key={fig.label} className="nds-patterns-impact-card">
+                  <div className="nds-patterns-impact-card__copy">
+                    <span className="nds-patterns-impact-card__value">{fig.value}</span>
+                    <span className="nds-patterns-impact-card__label">{fig.label}</span>
+                  </div>
+                  {fig.illustration ? (
+                    <div className="nds-patterns-impact-card__art" aria-hidden="true">
+                      {fig.illustration}
+                    </div>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+            <p className="nds-key-figures__source">{source}</p>
+          </div>
+        ) : (
+          <KeyFigures
+            align="left"
+            countUp={false}
+            items={figures.map((fig) => (
+              <li key={fig.label} className="nds-key-figures__item">
+                <span className="nds-sr-only">
+                  {fig.value} {fig.label}
+                </span>
+                <p className="nds-key-figures__value nds-key-figures__value--display" aria-hidden="true">
+                  {fig.value}
+                </p>
+                <p className="nds-key-figures__label" aria-hidden="true">
+                  {fig.label}
+                </p>
+              </li>
+            ))}
+            source={<p className="nds-key-figures__source">{source}</p>}
+          />
+        )}
       </div>
     </section>
   );

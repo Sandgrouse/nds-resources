@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import FctwbHomePage from '../fctwb-home/Page';
 
 describe('FCT Water Board template (fctwb-home)', () => {
-  it('renders single h1, tel: emergency banner, 6 service task links, valid images, and passes axe', async () => {
+  it('renders single h1, tel: emergency banner, 6 task icons, 6 service photos, illustrated impact, app icons, and passes axe', async () => {
     const { container } = render(<FctwbHomePage />);
 
     const h1s = screen.getAllByRole('heading', { level: 1 });
@@ -17,6 +17,14 @@ describe('FCT Water Board template (fctwb-home)', () => {
 
     const taskLinks = container.querySelectorAll('#tasks a[href^="/templates/fctwb-home/service/"]');
     expect(taskLinks).toHaveLength(6);
+    expect(container.querySelectorAll('#tasks .nds-patterns-task-icon svg')).toHaveLength(6);
+
+    const serviceImgs = container.querySelectorAll('#services img');
+    expect(serviceImgs).toHaveLength(6);
+
+    expect(container.querySelectorAll('#impact .nds-patterns-impact-card svg')).toHaveLength(4);
+    expect(container.querySelectorAll('#save-water .nds-patterns-steps__icon svg')).toHaveLength(4);
+    expect(container.querySelectorAll('#about .fctwb-app-btn-label svg')).toHaveLength(2);
 
     const contentImgs = Array.from(container.querySelectorAll('img')).filter(
       (img) => !img.closest('.nds-lockup') && !img.closest('.nds-footer'),
@@ -24,7 +32,6 @@ describe('FCT Water Board template (fctwb-home)', () => {
     expect(contentImgs.length).toBeGreaterThan(0);
     contentImgs.forEach((img) => {
       expect(img.getAttribute('alt')?.trim().length).toBeGreaterThan(0);
-      // NDS Card renders its own <img> without width/height props; verify dimensions on pattern images
       if (!img.classList.contains('nds-card__image')) {
         expect(Number(img.getAttribute('width'))).toBeGreaterThan(0);
         expect(Number(img.getAttribute('height'))).toBeGreaterThan(0);

@@ -19,7 +19,9 @@ export type HeroSectionProps = {
   eyebrow?: string;
   title: string;
   lead: string;
-  image: HeroImage;
+  stat?: { value: string; label: string };
+  image?: HeroImage;
+  visual?: ReactNode;
   actions?: HeroAction[];
   children?: ReactNode;
   tone?: 'overlay' | 'split';
@@ -29,7 +31,9 @@ export function HeroSection({
   eyebrow,
   title,
   lead,
+  stat,
   image,
+  visual,
   actions = [],
   children,
   tone = 'overlay',
@@ -37,13 +41,25 @@ export function HeroSection({
   if (tone === 'split') {
     return (
       <section className="nds-patterns-hero nds-patterns-hero--split" aria-labelledby="hero-heading">
-        <div className="nds-container nds-patterns-hero__split-grid">
+        <div
+          className={
+            visual
+              ? 'nds-container nds-patterns-hero__split-grid nds-patterns-hero__split-grid--visual'
+              : 'nds-container nds-patterns-hero__split-grid'
+          }
+        >
           <div className="nds-patterns-hero__content">
             {eyebrow ? <p className="nds-patterns-eyebrow">{eyebrow}</p> : null}
             <h1 id="hero-heading" className="nds-patterns-hero__title">
               {title}
             </h1>
             <p className="nds-patterns-hero__lead">{lead}</p>
+            {stat ? (
+              <div className="nds-patterns-hero__stat">
+                <span className="nds-patterns-hero__stat-value">{stat.value}</span>
+                <span className="nds-patterns-hero__stat-label">{stat.label}</span>
+              </div>
+            ) : null}
             {actions.length > 0 ? (
               <div className="nds-patterns-hero__actions">
                 {actions.map((action) => (
@@ -59,19 +75,23 @@ export function HeroSection({
             ) : null}
             {children ? <div className="nds-patterns-hero__extra">{children}</div> : null}
           </div>
-          <div className="nds-patterns-hero__media">
-            <img
-              src={image.src}
-              srcSet={image.srcSet}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              fetchPriority="high"
-              decoding="async"
-              className="nds-patterns-hero__img"
-            />
-          </div>
+          {visual ? (
+            <div className="nds-patterns-hero__visual">{visual}</div>
+          ) : image ? (
+            <div className="nds-patterns-hero__media">
+              <img
+                src={image.src}
+                srcSet={image.srcSet}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                fetchPriority="high"
+                decoding="async"
+                className="nds-patterns-hero__img"
+              />
+            </div>
+          ) : null}
         </div>
       </section>
     );
@@ -79,20 +99,22 @@ export function HeroSection({
 
   return (
     <section className="nds-patterns-hero nds-patterns-hero--overlay" aria-labelledby="hero-heading">
-      <div className="nds-patterns-hero__backdrop">
-        <img
-          src={image.src}
-          srcSet={image.srcSet}
-          sizes="100vw"
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          fetchPriority="high"
-          decoding="async"
-          className="nds-patterns-hero__bg-img"
-        />
-        <div className="nds-patterns-hero__scrim" aria-hidden="true" />
-      </div>
+      {image ? (
+        <div className="nds-patterns-hero__backdrop">
+          <img
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes="100vw"
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            fetchPriority="high"
+            decoding="async"
+            className="nds-patterns-hero__bg-img"
+          />
+          <div className="nds-patterns-hero__scrim" aria-hidden="true" />
+        </div>
+      ) : null}
       <div className="nds-container nds-patterns-hero__overlay-inner">
         <div className="nds-patterns-hero__overlay-copy">
           {eyebrow ? <p className="nds-patterns-eyebrow nds-patterns-eyebrow--inverse">{eyebrow}</p> : null}

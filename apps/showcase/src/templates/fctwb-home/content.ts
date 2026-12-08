@@ -244,16 +244,22 @@ export const fctwbUtilityServices = [
   {
     title: 'Water connection service',
     body: 'Technical inspection and tie-in to FCT distribution mains for new buildings and estates.',
+    imageSrc: '/templates/fctwb-home/connection-800.webp',
+    imageAlt: 'Water distribution pipe fittings prepared for municipal service connection',
     href: '/templates/fctwb-home/service/apply-meter',
   },
   {
     title: 'Urban borehole regulation',
     body: 'Permitting, hydro-geological compliance, and groundwater protection across the Federal Capital Territory.',
+    imageSrc: '/templates/fctwb-home/borehole-800.webp',
+    imageAlt: 'Green manual borehole water pump installation in daylight',
     href: '/templates/fctwb-home/service/validate-account',
   },
   {
     title: 'Raw water supply',
     body: 'Regulated raw water abstraction and supply agreements for industrial and agricultural users.',
+    imageSrc: '/templates/fctwb-home/raw-water-800.webp',
+    imageAlt: 'Raw water reservoir spillway flowing into supply channels',
     href: '/templates/fctwb-home/service/online-account',
   },
 ];

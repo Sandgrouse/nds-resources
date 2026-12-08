@@ -152,10 +152,24 @@ export const fmafsServices: TemplateServiceStub[] = [
 ];
 
 export const fmafsHero: HeroSectionProps = {
-  tone: 'overlay',
+  tone: 'split',
   eyebrow: 'Federal Ministry of Agriculture and Food Security',
   title: 'Feeding Nigeria, growing prosperity',
   lead: 'Established in 1966 (formerly FMARD), the ministry empowers smallholder farmers, strengthens seed systems, and builds resilient national food supply chains.',
+  stat: {
+    value: '34 million',
+    label: 'hectares of arable land under cultivation (sample data)',
+  },
+  actions: [
+    { label: 'Find a programme', href: '#programmes', variant: 'primary' },
+    { label: 'Latest updates', href: '#news', variant: 'secondary' },
+  ],
+};
+
+export const fmafsFarmerSpotlight = {
+  eyebrow: 'On the ground with Nigerian farmers',
+  heading: 'Backing every harvest from field to market',
+  body: 'Across all 36 states and the FCT, federal extension teams, research institutes, and cooperative support programmes help smallholder and commercial growers raise yields, cut post-harvest losses, and access reliable markets.',
   image: {
     src: '/templates/fmafs-home/hero-1600.webp',
     srcSet: '/templates/fmafs-home/hero-800.webp 800w, /templates/fmafs-home/hero-1600.webp 1600w',
@@ -163,10 +177,8 @@ export const fmafsHero: HeroSectionProps = {
     width: 1600,
     height: 900,
   },
-  actions: [
-    { label: 'Find a programme', href: '#programmes', variant: 'primary' },
-    { label: 'Latest updates', href: '#news', variant: 'secondary' },
-  ],
+  cta: { label: 'Explore farmer support', href: '/templates/fmafs-home/service/farmers' },
+  secondary: { label: 'View flagship programmes', href: '#programmes' },
 };
 
 export const fmafsFarmlandInfographic: PhotoInfographicProps = {
@@ -189,45 +201,45 @@ export const fmafsFarmlandInfographic: PhotoInfographicProps = {
     {
       value: '11.2M ha',
       label: 'Grazing & livestock',
-      detail: 'Pasture reserves and dairy corridors',
-      x: 24,
-      y: 44,
+      detail: 'Pasture & dairy',
+      x: 4,
+      y: 38,
       align: 'left',
       tone: 'dark',
     },
     {
       value: '36 states',
-      label: 'Storage & processing hubs',
-      detail: 'Strategic silos and agro-industrial centres',
-      x: 52,
-      y: 19,
+      label: 'Storage & processing',
+      detail: 'Strategic silos',
+      x: 50,
+      y: 13,
       align: 'center',
       tone: 'light',
     },
     {
       value: '9.4M ha',
       label: 'Maize',
-      detail: 'Savannah and rainforest production belts',
-      x: 78,
-      y: 34,
+      detail: 'Savannah belt',
+      x: 96,
+      y: 28,
       align: 'right',
       tone: 'accent',
     },
     {
       value: '6.8M ha',
       label: 'Rice',
-      detail: 'Irrigated Fadama and lowland paddies',
-      x: 47,
-      y: 78,
+      detail: 'Irrigated paddies',
+      x: 34,
+      y: 86,
       align: 'center',
       tone: 'accent',
     },
     {
       value: '6.6M ha',
       label: 'Sorghum',
-      detail: 'Drought-tolerant northern grain belt',
-      x: 78,
-      y: 66,
+      detail: 'Northern belt',
+      x: 96,
+      y: 78,
       align: 'right',
       tone: 'dark',
     },
@@ -253,21 +265,37 @@ export const fmafsTasks: TaskItem[] = [
     title: 'For farmers',
     description: 'Apply for subsidised inputs, tractor hiring, and local extension officer support.',
     href: '/templates/fmafs-home/service/farmers',
+    image: {
+      src: '/templates/fmafs-home/task-farmers-800.webp',
+      alt: 'Expansive green agricultural crop field under open sky',
+    },
   },
   {
     title: 'For agribusiness & investors',
     description: 'Explore agro-industrial processing zones, credit guarantees, and export clearance.',
     href: '/templates/fmafs-home/service/investors',
+    image: {
+      src: '/templates/fmafs-home/task-investors-800.webp',
+      alt: 'Agricultural tractor operating across a wide cultivated field',
+    },
   },
   {
     title: 'For researchers',
     description: 'Download food security assessments, soil surveys, and annual agricultural reports.',
     href: '/templates/fmafs-home/service/researchers',
+    image: {
+      src: '/templates/fmafs-home/task-researchers-800.webp',
+      alt: 'Young green seedling sprouting from dark agricultural soil',
+    },
   },
   {
     title: 'For citizens',
     description: 'Check food price stabilisation measures and report suspected counterfeit seeds.',
     href: '/templates/fmafs-home/service/citizens',
+    image: {
+      src: '/templates/fmafs-home/task-citizens-800.webp',
+      alt: 'Woven basket of golden harvested grain stems',
+    },
   },
 ];
 

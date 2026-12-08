@@ -95,3 +95,9 @@
   color: var(--nds-color-text-secondary);
   line-height: var(--nds-typography-body-medium-line-height);
 }
+
+.fctwb-app-btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nds-spacing-100);
+}

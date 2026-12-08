@@ -1,10 +1,28 @@
+import {
+  Calculator,
+  Drop,
+  Gauge,
+  PhoneCall,
+  Plant,
+  Receipt,
+  SealCheck,
+  SlidersHorizontal,
+  UserCircle,
+  Wrench,
+} from '@phosphor-icons/react';
 import { Badge, Button, Card, Link, TextInput } from '@nigerian-design-system/react';
 import {
   FaqSection,
   HeroSection,
   ImpactFigures,
+  IsoDistrictNetwork,
+  IsoEmergencyValve,
+  IsoMeteredHome,
+  IsoTreatmentBasin,
   NewsList,
   OfficeLocation,
+  OfficialAndroidIcon,
+  OfficialAppleIcon,
   PageShell,
   StorySteps,
   TaskGrid,
@@ -25,7 +43,48 @@ import {
 } from './content';
 import './styles.css';
 
+const TASK_ICONS = [
+  <UserCircle key="account" size={24} weight="fill" aria-hidden="true" />,
+  <Receipt key="bill" size={24} weight="fill" aria-hidden="true" />,
+  <SealCheck key="rrr" size={24} weight="fill" aria-hidden="true" />,
+  <Calculator key="calc" size={24} weight="fill" aria-hidden="true" />,
+  <Gauge key="meter" size={24} weight="fill" aria-hidden="true" />,
+  <Wrench key="leak" size={24} weight="fill" aria-hidden="true" />,
+];
+
+const IMPACT_ILLUSTRATIONS = [
+  <IsoTreatmentBasin key="basin" />,
+  <IsoMeteredHome key="meter" />,
+  <IsoEmergencyValve key="valve" />,
+  <IsoDistrictNetwork key="network" />,
+];
+
+const STEP_ICONS = [
+  <Drop key="tap" size={22} weight="fill" aria-hidden="true" />,
+  <SlidersHorizontal key="cistern" size={22} weight="fill" aria-hidden="true" />,
+  <Plant key="garden" size={22} weight="fill" aria-hidden="true" />,
+  <PhoneCall key="call" size={22} weight="fill" aria-hidden="true" />,
+];
+
 export default function FctwbHomePage() {
+  const tasksWithIcons = fctwbTasks.map((task, idx) => ({
+    ...task,
+    icon: TASK_ICONS[idx],
+  }));
+
+  const illustratedImpact = {
+    ...fctwbImpact,
+    figures: fctwbImpact.figures.map((fig, idx) => ({
+      ...fig,
+      illustration: IMPACT_ILLUSTRATIONS[idx],
+    })),
+  };
+
+  const stepsWithIcons = fctwbWaterSavingSteps.map((step, idx) => ({
+    ...step,
+    icon: STEP_ICONS[idx],
+  }));
+
   return (
     <PageShell {...fctwbShell}>
       <HeroSection {...fctwbHero}>
@@ -62,7 +121,8 @@ export default function FctwbHomePage() {
         id="tasks"
         heading="How can we help you today?"
         intro="Direct self-service tools for Abuja residents, businesses, and property developers."
-        tasks={fctwbTasks}
+        tasks={tasksWithIcons}
+        columns={3}
       />
 
       <section
@@ -147,7 +207,7 @@ export default function FctwbHomePage() {
         </div>
       </section>
 
-      <ImpactFigures {...fctwbImpact} />
+      <ImpactFigures {...illustratedImpact} />
 
       <NewsList
         id="news"
@@ -160,7 +220,7 @@ export default function FctwbHomePage() {
         id="save-water"
         heading="Save water at home"
         intro="Simple daily habits that keep household water bills lower and protect FCT reservoirs."
-        steps={fctwbWaterSavingSteps}
+        steps={stepsWithIcons}
       />
 
       <section id="about" aria-labelledby="app-promo-heading" className="nds-patterns-section">
@@ -175,10 +235,16 @@ export default function FctwbHomePage() {
             </p>
             <div className="nds-patterns-hero__actions">
               <Button href="/templates/fctwb-home/service/online-account" variant="primary">
-                Android (Google Play)
+                <span className="fctwb-app-btn-label">
+                  <OfficialAndroidIcon />
+                  <span>Android (Google Play)</span>
+                </span>
               </Button>
               <Button href="/templates/fctwb-home/service/online-account" variant="outline">
-                iOS (App Store)
+                <span className="fctwb-app-btn-label">
+                  <OfficialAppleIcon />
+                  <span>iOS (App Store)</span>
+                </span>
               </Button>
             </div>
           </div>
@@ -203,6 +269,7 @@ export default function FctwbHomePage() {
         idPrefix="fctwb-faq"
         heading="Frequently asked questions"
         intro="Quick answers on paying bills, validating RRR codes, meter requests, and leak reporting."
+        supportPrompt="24/7 emergency desk: +234 805 971 0600 or customercare@fctwb.gov.ng."
         items={fctwbFaqs}
       />
 
