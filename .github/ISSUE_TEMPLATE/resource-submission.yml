@@ -1,0 +1,53 @@
+name: Community Resource Submission
+description: Suggest an open-source Figma kit, template, framework port, tool, or skill for the Nigerian Design System.
+title: "[Resource]: "
+labels: ["resource"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+      placeholder: e.g. NDS Figma Component Kit
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Resource type
+      options:
+        - figma
+        - template
+        - skill
+        - tool
+        - port
+        - article
+        - official
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: HTTPS URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author / Maintainer
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: MIT
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: Explain what it does and who it helps.
+    validations:
+      required: true

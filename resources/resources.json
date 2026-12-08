@@ -1,0 +1,114 @@
+[
+  {
+    "name": "Nigerian Design System (Official Docs)",
+    "type": "official",
+    "url": "https://www.design.gov.ng/",
+    "author": "NITDA / Federal Government of Nigeria",
+    "license": "MIT",
+    "description": "Official portal for the Nigerian Design System: principles, foundations, components, and kits."
+  },
+  {
+    "name": "@nigerian-design-system/react",
+    "type": "official",
+    "url": "https://www.npmjs.com/package/@nigerian-design-system/react",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "Official React 18/19 component library matching NDS HTML and WordPress markup contracts."
+  },
+  {
+    "name": "@nigerian-design-system/styles",
+    "type": "official",
+    "url": "https://www.npmjs.com/package/@nigerian-design-system/styles",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "Framework-agnostic NDS CSS stylesheet built from official design tokens."
+  },
+  {
+    "name": "@nigerian-design-system/tokens",
+    "type": "official",
+    "url": "https://www.npmjs.com/package/@nigerian-design-system/tokens",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "NDS design tokens exported for CSS variables, SCSS, JS, JSON, and PHP."
+  },
+  {
+    "name": "@nigerian-design-system/component-spec",
+    "type": "official",
+    "url": "https://www.npmjs.com/package/@nigerian-design-system/component-spec",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "Machine-readable JSON specs and schema for all 38 NDS components."
+  },
+  {
+    "name": "@nigerian-design-system/templates",
+    "type": "official",
+    "url": "https://www.npmjs.com/package/@nigerian-design-system/templates",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "Canonical HTML markup contracts for NDS components and page patterns."
+  },
+  {
+    "name": "@nigerian-design-system/icons",
+    "type": "official",
+    "url": "https://www.npmjs.com/package/@nigerian-design-system/icons",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "Official NDS SVG icon sprite."
+  },
+  {
+    "name": "@nigerian-design-system/a11y-tests",
+    "type": "official",
+    "url": "https://www.npmjs.com/package/@nigerian-design-system/a11y-tests",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "Shared axe-core and contrast checks for NDS markup."
+  },
+  {
+    "name": "NDS React Kit Guide",
+    "type": "official",
+    "url": "https://www.design.gov.ng/getting-started/react-kit/",
+    "author": "NITDA",
+    "license": "MIT",
+    "description": "Official installation and setup guide for using NDS in React, Vite, and Next.js apps."
+  },
+  {
+    "name": "NDS WordPress Kit",
+    "type": "official",
+    "url": "https://www.design.gov.ng/wordpress-kit/",
+    "author": "NITDA",
+    "license": "MIT",
+    "description": "Official WordPress theme and blocks for Nigerian ministries and agencies (requires NITDA access request)."
+  },
+  {
+    "name": "nds-ng/nigerian-design-standards",
+    "type": "official",
+    "url": "https://github.com/nds-ng/nigerian-design-standards",
+    "author": "nds-ng",
+    "license": "MIT",
+    "description": "Core monorepo for Nigerian Design System tokens, styles, templates, and accessibility tests."
+  },
+  {
+    "name": "FMAFS Homepage Template",
+    "type": "template",
+    "url": "https://github.com/OWNER/nds-resources/tree/main/apps/showcase/src/templates/fmafs-home",
+    "author": "NDS Resources contributors",
+    "license": "MIT",
+    "description": "Data-led homepage template redesigning the Federal Ministry of Agriculture and Food Security with PhotoInfographic sections."
+  },
+  {
+    "name": "FCT Water Board Homepage Template",
+    "type": "template",
+    "url": "https://github.com/OWNER/nds-resources/tree/main/apps/showcase/src/templates/fctwb-home",
+    "author": "NDS Resources contributors",
+    "license": "MIT",
+    "description": "Task-first utility portal template redesigning the FCT Water Board with a 24/7 emergency banner, quick tasks, and district supply status."
+  },
+  {
+    "name": "nds-builder Agent Skill",
+    "type": "skill",
+    "url": "https://github.com/OWNER/nds-resources/tree/main/skills/nds-builder",
+    "author": "NDS Resources contributors",
+    "license": "MIT",
+    "description": "AI coding agent skill for Claude Code, Cursor, Codex, and Antigravity backed by all 38 NDS component specs."
+  }
+]
