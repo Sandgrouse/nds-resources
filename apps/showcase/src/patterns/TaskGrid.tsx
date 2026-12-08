@@ -1,0 +1,51 @@
+import { Card } from '@nigerian-design-system/react';
+
+export type TaskItem = {
+  title: string;
+  description: string;
+  href: string;
+};
+
+export type TaskGridProps = {
+  id?: string;
+  heading: string;
+  intro?: string;
+  tasks: TaskItem[];
+  headingLevel?: 2 | 3;
+};
+
+export function TaskGrid({
+  id = 'tasks',
+  heading,
+  intro,
+  tasks,
+  headingLevel = 2,
+}: TaskGridProps) {
+  const headingId = `${id}-heading`;
+  const HeadingTag = headingLevel === 2 ? 'h2' : 'h3';
+  const cardHeadingLevel = (headingLevel + 1) as 3 | 4;
+
+  return (
+    <section id={id} aria-labelledby={headingId} className="nds-patterns-section nds-patterns-tasks">
+      <div className="nds-container">
+        <header className="nds-patterns-section-header">
+          <HeadingTag id={headingId} className="nds-patterns-section-title">
+            {heading}
+          </HeadingTag>
+          {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
+        </header>
+        <div className="nds-patterns-card-grid">
+          {tasks.map((task) => (
+            <Card
+              key={task.href + task.title}
+              href={task.href}
+              title={task.title}
+              body={task.description}
+              headingLevel={cardHeadingLevel}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

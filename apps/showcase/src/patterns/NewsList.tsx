@@ -1,0 +1,70 @@
+import { Card, Link } from '@nigerian-design-system/react';
+import { formatNigeriaDate } from './dates';
+
+export type NewsItem = {
+  title: string;
+  date: string;
+  summary?: string;
+  href: string;
+  tag?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width?: number;
+    height?: number;
+  };
+};
+
+export type NewsListProps = {
+  id?: string;
+  heading: string;
+  intro?: string;
+  items: NewsItem[];
+  viewAll?: {
+    label: string;
+    href: string;
+  };
+};
+
+export function NewsList({ id = 'news', heading, intro, items, viewAll }: NewsListProps) {
+  const headingId = `${id}-heading`;
+
+  return (
+    <section id={id} aria-labelledby={headingId} className="nds-patterns-section nds-patterns-news">
+      <div className="nds-container">
+        <div className="nds-patterns-section-row">
+          <header className="nds-patterns-section-header">
+            <h2 id={headingId} className="nds-patterns-section-title">
+              {heading}
+            </h2>
+            {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
+          </header>
+          {viewAll ? (
+            <Link href={viewAll.href} standalone size="md">
+              {viewAll.label}
+            </Link>
+          ) : null}
+        </div>
+        <div className="nds-patterns-card-grid">
+          {items.map((item) => (
+            <Card
+              key={item.href + item.title}
+              href={item.href}
+              title={item.title}
+              body={item.summary ?? ''}
+              imageSrc={item.image?.src}
+              imageAlt={item.image?.alt}
+              headingLevel={3}
+              caption={
+                <span className="nds-patterns-news__meta">
+                  <time dateTime={item.date}>{formatNigeriaDate(item.date)}</time>
+                  {item.tag ? <span className="nds-patterns-news__tag"> · {item.tag}</span> : null}
+                </span>
+              }
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

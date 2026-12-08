@@ -1,0 +1,83 @@
+import { KeyFigures } from '@nigerian-design-system/react';
+import type { HeroImage } from './HeroSection';
+
+export type ImpactFigureItem = {
+  value: string;
+  label: string;
+};
+
+export type ImpactFiguresProps = {
+  id?: string;
+  heading: string;
+  intro?: string;
+  figures: ImpactFigureItem[];
+  source: string;
+  backgroundImage?: HeroImage;
+};
+
+export function ImpactFigures({
+  id = 'impact-figures',
+  heading,
+  intro,
+  figures,
+  source,
+  backgroundImage,
+}: ImpactFiguresProps) {
+  const headingId = `${id}-heading`;
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={
+        backgroundImage
+          ? 'nds-patterns-section nds-patterns-impact nds-patterns-impact--with-bg'
+          : 'nds-patterns-section nds-patterns-section--subtle nds-patterns-impact'
+      }
+    >
+      {backgroundImage ? (
+        <div className="nds-patterns-impact__backdrop" aria-hidden="true">
+          <img
+            src={backgroundImage.src}
+            srcSet={backgroundImage.srcSet}
+            sizes="100vw"
+            alt=""
+            width={backgroundImage.width}
+            height={backgroundImage.height}
+            loading="lazy"
+            decoding="async"
+            className="nds-patterns-impact__bg-img"
+          />
+          <div className="nds-patterns-impact__scrim" />
+        </div>
+      ) : null}
+      <div className="nds-container nds-patterns-impact__inner">
+        <header className="nds-patterns-section-header">
+          <h2 id={headingId} className="nds-patterns-section-title">
+            {heading}
+          </h2>
+          {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
+        </header>
+        <KeyFigures
+          align="left"
+          countUp={false}
+          mobileFour={figures.length === 4}
+          items={figures.map((fig) => (
+            <li key={fig.label} className="nds-key-figures__item">
+              <span className="nds-sr-only">
+                {fig.value} {fig.label}
+              </span>
+              <p className="nds-key-figures__value nds-key-figures__value--display" aria-hidden="true">
+                {fig.value}
+              </p>
+              <p className="nds-key-figures__label" aria-hidden="true">
+                {fig.label}
+              </p>
+            </li>
+          ))}
+          source={<p className="nds-key-figures__source">{source}</p>}
+        />
+      </div>
+    </section>
+  );
+}

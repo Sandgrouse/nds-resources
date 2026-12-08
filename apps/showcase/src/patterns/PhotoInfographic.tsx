@@ -1,0 +1,112 @@
+export type InfographicCallout = {
+  value: string;
+  label: string;
+  detail?: string;
+  x: number;
+  y: number;
+  align?: 'left' | 'right' | 'center';
+  tone?: 'accent' | 'dark' | 'light';
+};
+
+export type PhotoInfographicProps = {
+  id: string;
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  headline?: { value: string; label: string };
+  image: {
+    src: string;
+    srcSet?: string;
+    width: number;
+    height: number;
+  };
+  callouts: InfographicCallout[];
+  source: string;
+  layout?: 'stacked' | 'split';
+};
+
+export function PhotoInfographic({
+  id,
+  eyebrow,
+  heading,
+  intro,
+  headline,
+  image,
+  callouts,
+  source,
+  layout = 'stacked',
+}: PhotoInfographicProps) {
+  const headingId = `${id}-heading`;
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={`nds-patterns-section nds-patterns-infographic nds-patterns-infographic--${layout}`}
+    >
+      <div className="nds-container">
+        <div className="nds-patterns-infographic__grid">
+          <div className="nds-patterns-infographic__header">
+            {eyebrow ? <p className="nds-patterns-eyebrow">{eyebrow}</p> : null}
+            <h2 id={headingId} className="nds-patterns-section-title">
+              {heading}
+            </h2>
+            {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
+            {headline ? (
+              <p className="nds-patterns-infographic__headline">
+                <span className="nds-patterns-infographic__headline-value">{headline.value}</span>
+                <span className="nds-patterns-infographic__headline-label">{headline.label}</span>
+              </p>
+            ) : null}
+          </div>
+
+          <figure className="nds-patterns-infographic__figure">
+            <div className="nds-patterns-infographic__canvas">
+              <div
+                className="nds-patterns-infographic__media"
+                style={{ aspectRatio: `${image.width} / ${image.height}` }}
+                aria-hidden="true"
+              >
+                <img
+                  src={image.src}
+                  srcSet={image.srcSet}
+                  sizes={layout === 'split' ? '(min-width: 1024px) 62vw, 100vw' : '(min-width: 1024px) 1200px, 100vw'}
+                  width={image.width}
+                  height={image.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="nds-patterns-infographic__img"
+                />
+              </div>
+
+              <ul className="nds-patterns-infographic__callouts">
+                {callouts.map((callout) => {
+                  const align = callout.align ?? 'center';
+                  const tone = callout.tone ?? 'accent';
+                  return (
+                    <li
+                      key={`${callout.label}-${callout.x}-${callout.y}`}
+                      className={`nds-patterns-infographic__callout nds-patterns-infographic__callout--align-${align} nds-patterns-infographic__callout--tone-${tone}`}
+                      style={{ left: `${callout.x}%`, top: `${callout.y}%` }}
+                    >
+                      <span className="nds-patterns-infographic__dot" aria-hidden="true" />
+                      <div className="nds-patterns-infographic__box">
+                        <span className="nds-patterns-infographic__value">{callout.value}</span>
+                        <span className="nds-patterns-infographic__label">{callout.label}</span>
+                        {callout.detail ? (
+                          <span className="nds-patterns-infographic__detail">{callout.detail}</span>
+                        ) : null}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            <figcaption className="nds-patterns-infographic__source">{source}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  );
+}
