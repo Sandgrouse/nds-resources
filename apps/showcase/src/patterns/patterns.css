@@ -1,0 +1,68 @@
+/* Composed NDS patterns — built strictly from NDS design tokens (no .nds-* overrides). */
+
+.nds-patterns-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--nds-color-surface-canvas);
+  color: var(--nds-color-text-primary);
+  font-family: var(--nds-typography-family-sans);
+}
+
+.nds-patterns-shell[data-accent='green'],
+.nds-patterns-shell:not([data-accent]) {
+  --template-accent: var(--nds-color-brand-600);
+  --template-accent-strong: var(--nds-color-brand-700);
+  --template-accent-subtle: var(--nds-color-brand-50);
+  --template-accent-border: var(--nds-color-brand-200);
+}
+
+.nds-patterns-shell[data-accent='blue'] {
+  --template-accent: var(--nds-color-status-info-surface);
+  --template-accent-strong: var(--nds-color-status-info-hover);
+  --template-accent-subtle: var(--nds-color-status-info-bg);
+  --template-accent-border: var(--nds-color-status-info-border);
+}
+
+.nds-patterns-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--nds-spacing-100);
+  z-index: 1000;
+  padding: var(--nds-spacing-150) var(--nds-spacing-200);
+  background: var(--nds-color-action-primary-default);
+  color: var(--nds-color-text-white);
+  font-family: var(--nds-typography-family-sans);
+  font-size: var(--nds-typography-label-medium-size);
+  font-weight: var(--nds-typography-label-medium-emphasized-weight);
+  line-height: var(--nds-typography-label-medium-line-height);
+  text-decoration: none;
+  border-radius: var(--nds-radius-050);
+}
+
+.nds-patterns-skip-link:focus {
+  left: var(--nds-spacing-200);
+  outline: var(--nds-border-width-thick) solid var(--nds-color-border-focus);
+  outline-offset: var(--nds-spacing-025);
+}
+
+.nds-patterns-header-wrap {
+  background-color: var(--nds-color-surface-canvas);
+}
+
+.nds-patterns-main {
+  flex: 1 0 auto;
+  outline: none;
+}
+
+.nds-patterns-section {
+  padding-block: var(--nds-layout-section-gap);
+}
+
+.nds-patterns-section--subtle {
+  background-color: var(--nds-color-surface-subtle);
+}
+
+.nds-patterns-section--muted {
+  background-color: var(--nds-color-surface-muted);
+}
