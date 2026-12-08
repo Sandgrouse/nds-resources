@@ -1,0 +1,20 @@
+{
+  "name": "nds-resources",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source templates, patterns, agent skills, and community resources for the Nigerian Design System (NDS).",
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter showcase dev",
+    "build": "pnpm --filter showcase build",
+    "test": "pnpm --filter showcase test",
+    "typecheck": "pnpm --filter showcase typecheck",
+    "lint": "pnpm --filter showcase lint",
+    "skills:build": "node scripts/build-skill-references.mjs",
+    "resources:render": "node scripts/render-resources.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.33.2"
+}
