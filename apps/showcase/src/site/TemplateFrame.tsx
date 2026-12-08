@@ -24,17 +24,14 @@ export function TemplateFrame() {
   }
 
   return (
-    <>
-      <Suspense
-        fallback={
-          <main id="main-content" className="nds-container site-section">
-            <p>Loading {meta.name} template…</p>
-          </main>
-        }
-      >
-        <LazyPage />
-      </Suspense>
-
+    <Suspense
+      fallback={
+        <main id="main-content" className="nds-container site-section">
+          <p>Loading {meta.name} template…</p>
+        </main>
+      }
+    >
+      <LazyPage />
       <aside className="site-preview-bar" aria-label="Template preview controls">
         <Link to="/">← All templates</Link>
         <span aria-hidden="true">·</span>
@@ -46,6 +43,6 @@ export function TemplateFrame() {
           View source on GitHub
         </a>
       </aside>
-    </>
+    </Suspense>
   );
 }

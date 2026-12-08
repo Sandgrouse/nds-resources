@@ -9,6 +9,8 @@
   font-family: var(--nds-typography-family-sans);
 }
 
+:root,
+[data-accent='green'],
 .nds-patterns-shell[data-accent='green'],
 .nds-patterns-shell:not([data-accent]) {
   --template-accent: var(--nds-color-brand-600);
@@ -17,6 +19,7 @@
   --template-accent-border: var(--nds-color-brand-200);
 }
 
+[data-accent='blue'],
 .nds-patterns-shell[data-accent='blue'] {
   --template-accent: var(--nds-color-status-info-surface);
   --template-accent-strong: var(--nds-color-status-info-hover);
