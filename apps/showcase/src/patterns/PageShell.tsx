@@ -72,7 +72,13 @@ export function PageShell({
 
       {showCookieBanner && !cookieDismissed ? (
         <CookieBanner
+          title="Cookies on this website"
+          messageLead="We use essential cookies to make this service work. Read our "
           privacyHref={privacyHref}
+          privacyLinkText="privacy notice"
+          messageTail=" for more details."
+          acceptLabel="Accept cookies"
+          rejectLabel="Reject non-essential"
           onAccept={() => setCookieDismissed(true)}
           onReject={() => setCookieDismissed(true)}
         />

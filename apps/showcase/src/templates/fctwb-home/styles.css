@@ -1,0 +1,97 @@
+/* FCT Water Board template-specific layout helpers using NDS tokens only */
+
+.fctwb-hero-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nds-spacing-150);
+  padding: var(--nds-spacing-200);
+  background-color: var(--nds-color-surface-canvas);
+  color: var(--nds-color-text-primary);
+  border-radius: var(--nds-radius-100);
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+}
+
+.fctwb-hero-bar__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--nds-spacing-150);
+}
+
+.fctwb-hero-bar__search > div {
+  flex: 1 1 16rem;
+}
+
+.fctwb-hero-bar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nds-spacing-100);
+}
+
+.fctwb-status-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  border-radius: var(--nds-radius-100);
+  background-color: var(--nds-color-surface-canvas);
+}
+
+.fctwb-status-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--nds-typography-body-medium-size);
+}
+
+.fctwb-status-table th,
+.fctwb-status-table td {
+  padding: var(--nds-spacing-150) var(--nds-spacing-200);
+  border-block-end: var(--nds-border-width-thin) solid var(--nds-color-border-divider);
+}
+
+.fctwb-status-table thead th {
+  background-color: var(--nds-color-surface-subtle);
+  font-size: var(--nds-typography-label-medium-emphasized-size);
+  font-weight: var(--nds-typography-label-medium-emphasized-weight);
+  color: var(--nds-color-text-secondary);
+}
+
+.fctwb-status-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.fctwb-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--nds-spacing-400);
+}
+
+@media (min-width: 768px) {
+  .fctwb-two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fctwb-promo-card,
+.fctwb-about-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nds-spacing-150);
+  padding: var(--nds-spacing-300);
+  border-radius: var(--nds-radius-200);
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  background-color: var(--nds-color-surface-subtle);
+}
+
+.fctwb-about-card__title {
+  margin: 0;
+  font-size: var(--nds-typography-headline-small-size);
+  font-weight: var(--nds-typography-headline-small-weight);
+  line-height: var(--nds-typography-headline-small-line-height);
+}
+
+.fctwb-about-card p {
+  margin: 0;
+  color: var(--nds-color-text-secondary);
+  line-height: var(--nds-typography-body-medium-line-height);
+}
