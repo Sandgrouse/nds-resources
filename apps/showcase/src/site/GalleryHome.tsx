@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Button, Card, Link as NdsLink } from '@nigerian-design-system/react';
+import { Books, Layout, Robot } from '@phosphor-icons/react';
+import { Badge, Button, Card, Link as NdsLink } from '@nigerian-design-system/react';
 import { templates } from '../templates/registry';
 import { REPO_URL } from './config';
 import { SiteLayout } from './SiteLayout';
@@ -11,12 +12,15 @@ export function GalleryHome() {
 
   return (
     <SiteLayout>
-      <section className="site-hero" aria-labelledby="gallery-hero-heading">
+      <section className="site-hero" aria-labelledby="gallery-hero-heading" data-animate="hero">
         <div className="nds-container site-hero__inner">
-          <h1 id="gallery-hero-heading" className="site-hero__title">
+          <div data-hero-support="">
+            <Badge label="Open-source MDA starter kit" variant="success" />
+          </div>
+          <h1 id="gallery-hero-heading" className="site-hero__title" data-hero-lead="">
             Templates, patterns, and AI skills for the Nigerian Design System
           </h1>
-          <p className="site-hero__lead">
+          <p className="site-hero__lead" data-hero-support="">
             Open-source developer resources built on{' '}
             <NdsLink href="https://www.design.gov.ng/" target="_blank" rel="noopener noreferrer">
               design.gov.ng
@@ -24,10 +28,10 @@ export function GalleryHome() {
             so Nigerian ministries, departments, and agencies can ship fast, accessible, low-bandwidth websites
             without starting from scratch.
           </p>
-          <p className="site-section__intro">
+          <p className="site-hero__meta-note" data-hero-support="">
             Community open-source project — not an official Government of Nigeria or NITDA website.
           </p>
-          <div className="site-hero__actions">
+          <div className="site-hero__actions" data-hero-support="">
             <Button href="#templates" variant="primary">
               Browse templates
             </Button>
@@ -43,7 +47,7 @@ export function GalleryHome() {
 
       <section id="templates" className="site-section" aria-labelledby="templates-heading">
         <div className="nds-container">
-          <header className="site-section__header">
+          <header className="site-section__header" data-animate="reveal">
             <h2 id="templates-heading" className="site-section__title">
               MDA website templates
             </h2>
@@ -52,19 +56,20 @@ export function GalleryHome() {
               template&apos;s <code>content.ts</code> file so teams can adapt and deploy rapidly.
             </p>
           </header>
-          <div className="site-grid">
+          <div className="site-grid" data-animate="stagger">
             {templates.map((tpl) => (
-              <Card
-                key={tpl.slug}
-                href={`/templates/${tpl.slug}`}
-                title={tpl.name}
-                caption={tpl.organisation}
-                body={tpl.summary}
-                imageSrc={tpl.thumbnail}
-                imageAlt={`${tpl.name} template preview`}
-                imageRatio="16:9"
-                headingLevel={3}
-              />
+              <div key={tpl.slug} className="site-card-slot" data-animate-item="">
+                <Card
+                  href={`/templates/${tpl.slug}`}
+                  title={tpl.name}
+                  caption={tpl.organisation}
+                  body={tpl.summary}
+                  imageSrc={tpl.thumbnail}
+                  imageAlt={`${tpl.name} template preview`}
+                  imageRatio="16:9"
+                  headingLevel={3}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -72,7 +77,7 @@ export function GalleryHome() {
 
       <section className="site-section site-section--subtle" aria-labelledby="resources-heading">
         <div className="nds-container">
-          <header className="site-section__header">
+          <header className="site-section__header" data-animate="reveal">
             <h2 id="resources-heading" className="site-section__title">
               Build faster with patterns, skills, and community tools
             </h2>
@@ -81,25 +86,46 @@ export function GalleryHome() {
               guides and proposed MDA icons.
             </p>
           </header>
-          <div className="site-grid--3">
-            <Card
-              href="/patterns"
-              title="Page & section patterns"
-              body="Copyable PageShell, HeroSection, ImpactFigures, PhotoInfographic, TaskGrid, StorySteps, NewsList, FAQ, Leadership, and OfficeLocation."
-              headingLevel={3}
-            />
-            <Card
-              href="/skills/nds-builder"
-              title="nds-builder agent skill"
-              body="Learn what the skill teaches coding agents, copy install commands for Claude Code, Cursor, Codex, and Antigravity, and inspect the 38 component specs."
-              headingLevel={3}
-            />
-            <Card
-              href="/resources"
-              title="Community resource directory"
-              body="Browse official NDS packages, community templates, developer tools, and our proposed Phosphor Fill MDA icon set — or submit yours via GitHub."
-              headingLevel={3}
-            />
+          <div className="site-grid--3" data-animate="stagger">
+            <div className="site-card-slot" data-animate-item="">
+              <Card
+                href="/patterns"
+                title="Page & section patterns"
+                caption={
+                  <span className="nds-patterns-task-icon" aria-hidden="true">
+                    <Layout size={24} weight="fill" aria-hidden="true" />
+                  </span>
+                }
+                body="Copyable PageShell, HeroSection, ImpactFigures, PhotoInfographic, TaskGrid, StorySteps, NewsList, FAQ, Leadership, and OfficeLocation."
+                headingLevel={3}
+              />
+            </div>
+            <div className="site-card-slot" data-animate-item="">
+              <Card
+                href="/skills/nds-builder"
+                title="nds-builder agent skill"
+                caption={
+                  <span className="nds-patterns-task-icon" aria-hidden="true">
+                    <Robot size={24} weight="fill" aria-hidden="true" />
+                  </span>
+                }
+                body="Learn what the skill teaches coding agents, copy install commands for Claude Code, Cursor, Codex, and Antigravity, and inspect the 38 component specs."
+                headingLevel={3}
+              />
+            </div>
+            <div className="site-card-slot" data-animate-item="">
+              <Card
+                href="/resources"
+                title="Community resource directory"
+                caption={
+                  <span className="nds-patterns-task-icon" aria-hidden="true">
+                    <Books size={24} weight="fill" aria-hidden="true" />
+                  </span>
+                }
+                body="Browse official NDS packages, community templates, developer tools, and our proposed Phosphor Fill MDA icon set — or submit yours via GitHub."
+                headingLevel={3}
+              />
+            </div>
           </div>
           <p className="site-section__note">
             Want to contribute a template, Figma kit, or skill?{' '}

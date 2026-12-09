@@ -20,6 +20,7 @@ import {
   Tractor,
   Truck,
   UserCircle,
+  UsersThree,
   Warehouse,
   Wrench,
 } from '@phosphor-icons/react';
@@ -75,10 +76,48 @@ const MISSING_ICONS: MissingIconSpec[] = [
 
 const FILTER_TYPES = ['all', 'official', 'template', 'skill'] as const;
 
+function renderResourceCard(item: ResourceEntry, headingLevel: 2 | 3) {
+  const isOfficial = item.type === 'official';
+  return (
+    <div key={item.name} className="site-card-slot" data-animate-item="">
+      <Card
+        href={item.url}
+        title={item.name}
+        caption={
+          <span className="site-resource-meta">
+            {isOfficial ? (
+              <span className="site-badge-official">
+                <img
+                  src="/images/coat-of-arms.png"
+                  alt=""
+                  width={16}
+                  height={14}
+                  aria-hidden="true"
+                  className="site-badge-official__crest"
+                />
+                <span>Official NDS</span>
+              </span>
+            ) : (
+              <span className="site-badge-community">Community · {item.type.toUpperCase()}</span>
+            )}
+            <span>
+              {item.author} · {item.license}
+            </span>
+          </span>
+        }
+        body={item.description}
+        headingLevel={headingLevel}
+      />
+    </div>
+  );
+}
+
 export function ResourcesPage() {
   const [filter, setFilter] = useState<(typeof FILTER_TYPES)[number]>('all');
   const resources = resourcesData as ResourceEntry[];
   const filtered = filter === 'all' ? resources : resources.filter((item) => item.type === filter);
+  const officialItems = filtered.filter((item) => item.type === 'official');
+  const communityItems = filtered.filter((item) => item.type !== 'official');
 
   useEffect(() => {
     document.title = 'Community Resources & Missing Icons — NDS Resources';
@@ -90,14 +129,14 @@ export function ResourcesPage() {
         <div className="nds-container site-detail-stack">
           <Breadcrumb items={[{ label: 'Home', href: '/' }]} current="Resources & icons" />
 
-          <div className="site-detail-header">
+          <div className="site-detail-header" data-animate="reveal">
             <Badge label={`${resources.length} indexed resources`} variant="info" />
             <h1 id="resources-page-heading" className="site-hero__title">
               Community resource directory &amp; missing MDA icons
             </h1>
             <p className="site-hero__lead">
-              Official Nigerian Design System packages, templates, skills, and a proposed Phosphor Fill icon expansion
-              for ministry and agency portals.
+              Official Nigerian Design System packages alongside community templates, AI coding skills, and a
+              proposed Phosphor Fill icon expansion for ministry and agency portals.
             </p>
             <div className="site-detail-actions">
               <Button
@@ -133,18 +172,60 @@ export function ResourcesPage() {
             ))}
           </div>
 
-          <div className="site-grid--3">
-            {filtered.map((item) => (
-              <Card
-                key={item.name}
-                href={item.url}
-                title={item.name}
-                caption={`${item.type.toUpperCase()} · ${item.author} · ${item.license}`}
-                body={item.description}
-                headingLevel={2}
-              />
-            ))}
-          </div>
+          {officialItems.length > 0 ? (
+            <section className="site-resource-group" aria-labelledby="official-resources-heading">
+              <header className="site-resource-group__header" data-animate="reveal">
+                <img
+                  src="/images/coat-of-arms.png"
+                  alt=""
+                  width={36}
+                  height={31}
+                  aria-hidden="true"
+                  className="site-official-crest"
+                />
+                <div className="site-resource-group__title-wrap">
+                  <div className="site-resource-group__title-row">
+                    <h2 id="official-resources-heading" className="site-resource-group__title">
+                      Official Nigerian Design System
+                    </h2>
+                    <Badge label={`${officialItems.length} official`} variant="success" />
+                  </div>
+                  <p className="site-section__intro">
+                    Official packages, component specs, tokens, and documentation maintained by NITDA and the
+                    core <code>nds-ng</code> team at design.gov.ng.
+                  </p>
+                </div>
+              </header>
+              <div className="site-grid--3" data-animate="stagger">
+                {officialItems.map((item) => renderResourceCard(item, 3))}
+              </div>
+            </section>
+          ) : null}
+
+          {communityItems.length > 0 ? (
+            <section className="site-resource-group" aria-labelledby="community-resources-heading">
+              <header className="site-resource-group__header" data-animate="reveal">
+                <span className="nds-patterns-task-icon" aria-hidden="true">
+                  <UsersThree size={24} weight="fill" aria-hidden="true" />
+                </span>
+                <div className="site-resource-group__title-wrap">
+                  <div className="site-resource-group__title-row">
+                    <h2 id="community-resources-heading" className="site-resource-group__title">
+                      Community templates, skills &amp; tools
+                    </h2>
+                    <Badge label={`${communityItems.length} community`} variant="info" />
+                  </div>
+                  <p className="site-section__intro">
+                    Open-source MDA homepage templates, AI coding skills, and tooling maintained by community
+                    contributors — not affiliated with NITDA or FGN.
+                  </p>
+                </div>
+              </header>
+              <div className="site-grid--3" data-animate="stagger">
+                {communityItems.map((item) => renderResourceCard(item, 3))}
+              </div>
+            </section>
+          ) : null}
         </div>
       </section>
 
@@ -154,7 +235,7 @@ export function ResourcesPage() {
         className="site-section site-section--subtle"
       >
         <div className="nds-container site-detail-stack">
-          <header className="site-section__header">
+          <header className="site-section__header" data-animate="reveal">
             <h2 id="missing-icons-heading" className="site-section__title">
               Proposed missing MDA icons (Phosphor Fill)
             </h2>
@@ -165,9 +246,9 @@ export function ResourcesPage() {
             </p>
           </header>
 
-          <ul className="site-icons-grid">
+          <ul className="site-icons-grid" data-animate="stagger">
             {MISSING_ICONS.map((entry) => (
-              <li key={entry.id} className="site-icon-card">
+              <li key={entry.id} className="site-icon-card" data-animate-item="">
                 <span className="site-icon-card__glyph">{entry.icon}</span>
                 <div className="site-icon-card__copy">
                   <strong className="site-icon-card__name">{entry.phosphorName}</strong>

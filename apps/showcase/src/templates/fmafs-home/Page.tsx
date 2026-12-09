@@ -4,10 +4,6 @@ import {
   HeroSection,
   ImpactFigures,
   InfographicFigure,
-  IsoExtensionField,
-  IsoFarmlandPlot,
-  IsoResearchSilos,
-  IsoSeedVariety,
   LeadershipSection,
   NewsList,
   OfficeLocation,
@@ -34,22 +30,7 @@ import {
 } from './content';
 import './styles.css';
 
-const IMPACT_ILLUSTRATIONS = [
-  <IsoFarmlandPlot key="farmland" />,
-  <IsoSeedVariety key="seed" />,
-  <IsoExtensionField key="extension" />,
-  <IsoResearchSilos key="silos" />,
-];
-
 export default function FmafsHomePage() {
-  const illustratedImpact = {
-    ...fmafsImpact,
-    figures: fmafsImpact.figures.map((fig, index) => ({
-      ...fig,
-      illustration: IMPACT_ILLUSTRATIONS[index],
-    })),
-  };
-
   return (
     <PageShell {...fmafsShell}>
       <HeroSection
@@ -66,7 +47,7 @@ export default function FmafsHomePage() {
       />
 
       <section id="farmland" aria-labelledby="farmland-heading" className="nds-patterns-section">
-        <div className="nds-container fmafs-spotlight">
+        <div className="nds-container fmafs-spotlight" data-animate="reveal">
           <div className="fmafs-spotlight__media">
             <img
               src={fmafsFarmerSpotlight.image.src}
@@ -81,7 +62,6 @@ export default function FmafsHomePage() {
             />
           </div>
           <div className="fmafs-spotlight__copy">
-            <p className="nds-patterns-eyebrow">{fmafsFarmerSpotlight.eyebrow}</p>
             <h2 id="farmland-heading" className="nds-patterns-section-title">
               {fmafsFarmerSpotlight.heading}
             </h2>
@@ -98,7 +78,7 @@ export default function FmafsHomePage() {
         </div>
       </section>
 
-      <ImpactFigures {...illustratedImpact} />
+      <ImpactFigures {...fmafsImpact} />
 
       <TaskGrid
         id="tasks"
@@ -110,9 +90,13 @@ export default function FmafsHomePage() {
 
       <PhotoInfographic {...fmafsProduceInfographic} />
 
-      <section id="programmes" aria-labelledby="programmes-heading" className="nds-patterns-section nds-patterns-section--subtle">
+      <section
+        id="programmes"
+        aria-labelledby="programmes-heading"
+        className="nds-patterns-section nds-patterns-section--editorial"
+      >
         <div className="nds-container">
-          <header className="nds-patterns-section-header">
+          <header className="nds-patterns-section-header" data-animate="reveal">
             <h2 id="programmes-heading" className="nds-patterns-section-title">
               Flagship programmes
             </h2>
@@ -120,17 +104,18 @@ export default function FmafsHomePage() {
               Targeted federal initiatives improving farm yields, rural infrastructure, and food supply chains.
             </p>
           </header>
-          <div className="nds-patterns-card-grid">
+          <div className="nds-patterns-card-grid" data-animate="stagger">
             {fmafsProgrammes.map((prog) => (
-              <Card
-                key={prog.title}
-                href={prog.href}
-                title={prog.title}
-                body={prog.body}
-                imageSrc={prog.imageSrc}
-                imageAlt={prog.imageAlt}
-                headingLevel={3}
-              />
+              <div key={prog.title} className="nds-patterns-card-slot" data-animate-item="">
+                <Card
+                  href={prog.href}
+                  title={prog.title}
+                  body={prog.body}
+                  imageSrc={prog.imageSrc}
+                  imageAlt={prog.imageAlt}
+                  headingLevel={3}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -148,14 +133,14 @@ export default function FmafsHomePage() {
 
       <section aria-labelledby="events-heading" className="nds-patterns-section nds-patterns-section--subtle">
         <div className="nds-container">
-          <header className="nds-patterns-section-header">
+          <header className="nds-patterns-section-header" data-animate="reveal">
             <h2 id="events-heading" className="nds-patterns-section-title">
               Recent and upcoming events
             </h2>
           </header>
-          <ul className="fmafs-events-list">
+          <ul className="fmafs-events-list" data-animate="stagger">
             {fmafsEvents.map((ev) => (
-              <li key={ev.title} className="fmafs-events-item">
+              <li key={ev.title} className="fmafs-events-item" data-animate-item="">
                 <div>
                   <h3 className="fmafs-events-title">{ev.title}</h3>
                   <p className="fmafs-events-meta">
@@ -172,13 +157,13 @@ export default function FmafsHomePage() {
       <LeadershipSection
         id="leadership"
         heading="Ministry leadership"
-        lead="Replace placeholder names with verified officials before publishing live."
+        lead="Replace placeholder names and sample portraits with verified officials before publishing live."
         people={fmafsLeadership}
       />
 
       <section id="agencies" aria-labelledby="agencies-heading" className="nds-patterns-section nds-patterns-section--subtle">
         <div className="nds-container">
-          <header className="nds-patterns-section-header">
+          <header className="nds-patterns-section-header" data-animate="reveal">
             <h2 id="agencies-heading" className="nds-patterns-section-title">
               Agencies and parastatals
             </h2>
@@ -186,9 +171,9 @@ export default function FmafsHomePage() {
               Research councils, seed regulators, and finance institutions operating under FMAFS.
             </p>
           </header>
-          <ul className="fmafs-agencies-grid">
+          <ul className="fmafs-agencies-grid" data-animate="stagger">
             {fmafsAgencies.map((agency) => (
-              <li key={agency.name} className="fmafs-agency-item">
+              <li key={agency.name} className="fmafs-agency-item" data-animate-item="">
                 <a className="nds-link nds-link--md nds-link--standalone" href={agency.href}>
                   {agency.name}
                 </a>

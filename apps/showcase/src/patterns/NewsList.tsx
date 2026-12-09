@@ -32,7 +32,7 @@ export function NewsList({ id = 'news', heading, intro, items, viewAll }: NewsLi
   return (
     <section id={id} aria-labelledby={headingId} className="nds-patterns-section nds-patterns-news">
       <div className="nds-container">
-        <div className="nds-patterns-section-row">
+        <div className="nds-patterns-section-row" data-animate="reveal">
           <header className="nds-patterns-section-header">
             <h2 id={headingId} className="nds-patterns-section-title">
               {heading}
@@ -45,23 +45,24 @@ export function NewsList({ id = 'news', heading, intro, items, viewAll }: NewsLi
             </Link>
           ) : null}
         </div>
-        <div className="nds-patterns-card-grid">
+        <div className="nds-patterns-card-grid" data-animate="stagger">
           {items.map((item) => (
-            <Card
-              key={item.href + item.title}
-              href={item.href}
-              title={item.title}
-              body={item.summary ?? ''}
-              imageSrc={item.image?.src}
-              imageAlt={item.image?.alt}
-              headingLevel={3}
-              caption={
-                <span className="nds-patterns-news__meta">
-                  <time dateTime={item.date}>{formatNigeriaDate(item.date)}</time>
-                  {item.tag ? <span className="nds-patterns-news__tag"> · {item.tag}</span> : null}
-                </span>
-              }
-            />
+            <div key={item.href + item.title} className="nds-patterns-card-slot" data-animate-item="">
+              <Card
+                href={item.href}
+                title={item.title}
+                body={item.summary ?? ''}
+                imageSrc={item.image?.src}
+                imageAlt={item.image?.alt}
+                headingLevel={3}
+                caption={
+                  <span className="nds-patterns-news__meta">
+                    <time dateTime={item.date}>{formatNigeriaDate(item.date)}</time>
+                    {item.tag ? <span className="nds-patterns-news__tag"> · {item.tag}</span> : null}
+                  </span>
+                }
+              />
+            </div>
           ))}
         </div>
       </div>

@@ -16,15 +16,4 @@ export { formatNigeriaDate } from './dates';
 export { FaqSection, type FaqItem, type FaqSectionProps } from './FaqSection';
 export { LeadershipSection, type LeadershipPerson, type LeadershipSectionProps } from './LeadershipSection';
 export { OfficeLocation, type OfficeLocationProps } from './OfficeLocation';
-export {
-  IsoDistrictNetwork,
-  IsoEmergencyValve,
-  IsoExtensionField,
-  IsoFarmlandPlot,
-  IsoMeteredHome,
-  IsoResearchSilos,
-  IsoSeedVariety,
-  IsoTreatmentBasin,
-  OfficialAndroidIcon,
-  OfficialAppleIcon,
-} from './InfographicIllustrations';
+export { OfficialAndroidIcon, OfficialAppleIcon } from './BrandIcons';

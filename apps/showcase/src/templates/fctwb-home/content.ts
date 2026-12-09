@@ -167,17 +167,68 @@ export const fctwbServices: TemplateServiceStub[] = [
 ];
 
 export const fctwbHero: HeroSectionProps = {
-  tone: 'overlay',
+  tone: 'split',
   eyebrow: 'Federal Capital Territory Water Board',
   title: 'Clean water for every home in the FCT',
   lead: 'Delivering safe, reliable potable water across Abuja — manage your account, pay bills, apply for a meter, or report a leak in seconds.',
+};
+
+export const fctwbWaterInfographic = {
   image: {
-    src: '/templates/fctwb-home/hero-1600.webp',
-    srcSet: '/templates/fctwb-home/hero-800.webp 800w, /templates/fctwb-home/hero-1600.webp 1600w',
-    alt: 'Aerial view of a calm turquoise water reservoir and dam surrounded by green hills in Abuja',
+    src: '/templates/fctwb-home/info-water-system-1600.webp',
+    srcSet:
+      '/templates/fctwb-home/info-water-system-800.webp 800w, /templates/fctwb-home/info-water-system-1600.webp 1600w',
     width: 1600,
-    height: 900,
+    height: 1200,
   },
+  callouts: [
+    {
+      value: 'Lower Usuma',
+      label: 'Raw water reservoir',
+      detail: 'Treatment phases I–IV',
+      x: 52,
+      y: 11,
+      align: 'center' as const,
+      tone: 'light' as const,
+    },
+    {
+      value: '720M L/day',
+      label: 'Plant capacity',
+      detail: 'Filtered potable water',
+      x: 4,
+      y: 34,
+      align: 'left' as const,
+      tone: 'accent' as const,
+    },
+    {
+      value: '28 districts',
+      label: 'Distribution mains',
+      detail: 'City & satellite towns',
+      x: 16,
+      y: 84,
+      align: 'left' as const,
+      tone: 'dark' as const,
+    },
+    {
+      value: '145,000+',
+      label: 'Metered connections',
+      detail: 'Homes & estates',
+      x: 82,
+      y: 84,
+      align: 'right' as const,
+      tone: 'accent' as const,
+    },
+    {
+      value: '24/7 Desk',
+      label: 'Emergency dispatch',
+      detail: '+234 805 971 0600',
+      x: 96,
+      y: 35,
+      align: 'right' as const,
+      tone: 'dark' as const,
+    },
+  ],
+  source: 'Sample data for demonstration — replace with official FCT Water Board engineering figures.',
 };
 
 export const fctwbQuickActions = [
@@ -287,10 +338,26 @@ export const fctwbImpact: ImpactFiguresProps = {
   heading: 'Service delivery overview',
   intro: 'Sample operational metrics — replace with live figures from FCT Water Board engineering reports.',
   figures: [
-    { value: '720M L', label: 'daily treatment plant capacity' },
-    { value: '145,000+', label: 'active metered and billed connections' },
-    { value: '< 24 hrs', label: 'target emergency leak response' },
-    { value: '28', label: 'FCT districts and satellite towns covered' },
+    {
+      value: '720M L',
+      label: 'daily treatment plant capacity',
+      image: { src: '/templates/fctwb-home/impact-treatment-400.webp', width: 400, height: 300 },
+    },
+    {
+      value: '145,000+',
+      label: 'active metered and billed connections',
+      image: { src: '/templates/fctwb-home/impact-meters-400.webp', width: 400, height: 300 },
+    },
+    {
+      value: '< 24 hrs',
+      label: 'target emergency leak response',
+      image: { src: '/templates/fctwb-home/impact-response-400.webp', width: 400, height: 300 },
+    },
+    {
+      value: '28',
+      label: 'FCT districts and satellite towns covered',
+      image: { src: '/templates/fctwb-home/impact-districts-400.webp', width: 400, height: 300 },
+    },
   ],
   source: 'Sample data for demonstration — replace with official figures.',
 };

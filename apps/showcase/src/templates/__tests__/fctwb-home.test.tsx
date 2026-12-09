@@ -19,15 +19,23 @@ describe('FCT Water Board template (fctwb-home)', () => {
     expect(taskLinks).toHaveLength(6);
     expect(container.querySelectorAll('#tasks .nds-patterns-task-icon svg')).toHaveLength(6);
 
+    const heroFigures = container.querySelectorAll('figure.nds-patterns-infographic__figure');
+    expect(heroFigures).toHaveLength(1);
+    expect(heroFigures[0].querySelectorAll('ul li')).toHaveLength(5);
+
     const serviceImgs = container.querySelectorAll('#services img');
     expect(serviceImgs).toHaveLength(6);
 
-    expect(container.querySelectorAll('#impact .nds-patterns-impact-card svg')).toHaveLength(4);
+    expect(container.querySelectorAll('#impact .nds-patterns-impact-card img')).toHaveLength(4);
     expect(container.querySelectorAll('#save-water .nds-patterns-steps__icon svg')).toHaveLength(4);
     expect(container.querySelectorAll('#about .fctwb-app-btn-label svg')).toHaveLength(2);
 
     const contentImgs = Array.from(container.querySelectorAll('img')).filter(
-      (img) => !img.closest('.nds-lockup') && !img.closest('.nds-footer'),
+      (img) =>
+        !img.closest('figure.nds-patterns-infographic__figure') &&
+        !img.closest('.nds-patterns-impact-card__art') &&
+        !img.closest('.nds-lockup') &&
+        !img.closest('.nds-footer'),
     );
     expect(contentImgs.length).toBeGreaterThan(0);
     contentImgs.forEach((img) => {

@@ -37,6 +37,14 @@ describe('Showcase routing', () => {
       );
 
       expect(screen.getByRole('heading', { level: 1, name: headingPattern })).toBeInTheDocument();
+      if (path === '/resources') {
+        expect(
+          screen.getByRole('heading', { level: 2, name: /Official Nigerian Design System/i }),
+        ).toBeInTheDocument();
+        expect(
+          screen.getByRole('heading', { level: 2, name: /Community templates, skills & tools/i }),
+        ).toBeInTheDocument();
+      }
       unmount();
     }
   });

@@ -78,7 +78,7 @@ export function SkillDetailPage() {
             current={skill.name}
           />
 
-          <div className="site-detail-header">
+          <div className="site-detail-header" data-animate="reveal">
             <Badge label="Agent Skill · SKILL.md" variant="success" />
             <h1 id="skill-title" className="site-hero__title">
               {skill.name}
@@ -100,8 +100,8 @@ export function SkillDetailPage() {
             </div>
           </div>
 
-          <div className="site-grid">
-            <article className="site-panel">
+          <div className="site-grid" data-animate="stagger">
+            <article className="site-panel" data-animate-item="">
               <h2>What the skill teaches agents</h2>
               <ul className="site-list">
                 {skill.highlights.map((item) => (
@@ -110,7 +110,7 @@ export function SkillDetailPage() {
               </ul>
             </article>
 
-            <article className="site-panel">
+            <article className="site-panel" data-animate-item="">
               <h2>Bundled references</h2>
               <ul className="site-list">
                 {skill.references.map((ref) => (

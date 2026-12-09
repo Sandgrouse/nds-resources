@@ -25,7 +25,6 @@ export type InfographicFigureProps = {
 
 export type PhotoInfographicProps = {
   id: string;
-  eyebrow?: string;
   heading: string;
   intro?: string;
   headline?: { value: string; label: string };
@@ -94,7 +93,6 @@ export function InfographicFigure({
 
 export function PhotoInfographic({
   id,
-  eyebrow,
   heading,
   intro,
   headline,
@@ -110,11 +108,11 @@ export function PhotoInfographic({
       id={id}
       aria-labelledby={headingId}
       className={`nds-patterns-section nds-patterns-infographic nds-patterns-infographic--${layout}`}
+      data-animate="infographic"
     >
       <div className="nds-container">
         <div className="nds-patterns-infographic__grid">
-          <div className="nds-patterns-infographic__header">
-            {eyebrow ? <p className="nds-patterns-eyebrow">{eyebrow}</p> : null}
+          <div className="nds-patterns-infographic__header" data-animate="reveal">
             <h2 id={headingId} className="nds-patterns-section-title">
               {heading}
             </h2>

@@ -4,11 +4,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--nds-spacing-150);
-  padding: var(--nds-spacing-200);
+  padding: var(--nds-spacing-250);
   background-color: var(--nds-color-surface-canvas);
   color: var(--nds-color-text-primary);
-  border-radius: var(--nds-radius-100);
+  border-radius: var(--nds-radius-200);
   border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  box-shadow: var(--surface-shadow-sm);
 }
 
 .fctwb-hero-bar__search {
@@ -32,8 +33,9 @@
   width: 100%;
   overflow-x: auto;
   border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
-  border-radius: var(--nds-radius-100);
+  border-radius: var(--nds-radius-200);
   background-color: var(--nds-color-surface-canvas);
+  box-shadow: var(--surface-shadow-sm);
 }
 
 .fctwb-status-table {
@@ -41,6 +43,11 @@
   border-collapse: collapse;
   text-align: left;
   font-size: var(--nds-typography-body-medium-size);
+}
+
+.fctwb-status-table__time {
+  font-variant-numeric: tabular-nums;
+  color: var(--nds-color-text-secondary);
 }
 
 .fctwb-status-table th,
@@ -77,10 +84,22 @@
   display: flex;
   flex-direction: column;
   gap: var(--nds-spacing-150);
-  padding: var(--nds-spacing-300);
+  padding: var(--nds-spacing-400);
   border-radius: var(--nds-radius-200);
   border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
   background-color: var(--nds-color-surface-subtle);
+  box-shadow: var(--surface-shadow-sm);
+}
+
+.fctwb-promo-card {
+  background:
+    radial-gradient(
+      90% 90% at 100% 0%,
+      color-mix(in srgb, var(--template-accent) 9%, transparent) 0%,
+      transparent 70%
+    ),
+    var(--nds-color-surface-canvas);
+  border-color: var(--template-accent-border);
 }
 
 .fctwb-about-card__title {
@@ -88,12 +107,14 @@
   font-size: var(--nds-typography-headline-small-size);
   font-weight: var(--nds-typography-headline-small-weight);
   line-height: var(--nds-typography-headline-small-line-height);
+  text-wrap: balance;
 }
 
 .fctwb-about-card p {
   margin: 0;
   color: var(--nds-color-text-secondary);
   line-height: var(--nds-typography-body-medium-line-height);
+  text-wrap: pretty;
 }
 
 .fctwb-app-btn-label {

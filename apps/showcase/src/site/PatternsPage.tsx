@@ -4,8 +4,6 @@ import {
   FaqSection,
   HeroSection,
   ImpactFigures,
-  IsoFarmlandPlot,
-  IsoSeedVariety,
   LeadershipSection,
   NewsList,
   OfficeLocation,
@@ -40,16 +38,24 @@ export function PatternsPage() {
         <ImpactFigures
           id="demo-impact"
           heading="ImpactFigures"
-          intro="Wraps NDS KeyFigures or renders balanced 2-column cards paired with transparent isometric illustrations."
+          intro="Wraps NDS KeyFigures or renders balanced 2-column cards paired with 3D mini-infographic renders."
           figures={[
-            { value: '38', label: 'official NDS component specs', illustration: <IsoFarmlandPlot /> },
-            { value: '2', label: 'MDA homepage templates', illustration: <IsoSeedVariety /> },
+            {
+              value: '38',
+              label: 'official NDS component specs',
+              image: { src: '/templates/fmafs-home/impact-farmers-400.webp', width: 400, height: 300 },
+            },
+            {
+              value: '2',
+              label: 'MDA homepage templates',
+              image: { src: '/templates/fmafs-home/impact-seeds-400.webp', width: 400, height: 300 },
+            },
           ]}
           source="Demo metrics for pattern preview."
         />
         <div className="nds-container">
           <pre className="site-code-block">
-            <code>{`<ImpactFigures heading="By the numbers" figures={[{ value: '38', label: 'specs', illustration: <IsoFarmlandPlot /> }]} source="Source…" />`}</code>
+            <code>{`<ImpactFigures heading="By the numbers" figures={[{ value: '38', label: 'specs', image: { src: '/templates/fmafs-home/impact-farmers-400.webp', width: 400, height: 300 } }]} source="Source…" />`}</code>
           </pre>
         </div>
       </div>
@@ -57,7 +63,6 @@ export function PatternsPage() {
       <div className="site-pattern-demo">
         <PhotoInfographic
           id="demo-infographic"
-          eyebrow="Data visual"
           heading="PhotoInfographic"
           intro="Text-free photoreal 3D artwork paired with semantic HTML callouts that collapse into a readable grid on mobile."
           headline={{ value: '100%', label: 'HTML-authored labels and accessible figures' }}

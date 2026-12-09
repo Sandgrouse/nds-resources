@@ -9,7 +9,7 @@ export const templates: TemplateMeta[] = [
     organisation: 'FMAFS',
     summary:
       'Data-led ministry homepage with photoreal 3D farmland and crop infographics, audience task cards, flagship programmes, and news.',
-    thumbnail: '/templates/fmafs-home/hero-800.webp',
+    thumbnail: '/templates/fmafs-home/info-farmland-pie-800.webp',
     tags: ['Ministry', 'Data storytelling', 'PhotoInfographic'],
     sourcePath: 'apps/showcase/src/templates/fmafs-home',
     shell: fmafsShell,
@@ -22,8 +22,8 @@ export const templates: TemplateMeta[] = [
     organisation: 'FCTWB',
     summary:
       'Task-first utility portal with a 24/7 emergency hotline banner, hero quick-task bar, 6 citizen self-service entry points, and district supply status.',
-    thumbnail: '/templates/fctwb-home/hero-800.webp',
-    tags: ['Utility', 'Citizen services', 'Emergency banner'],
+    thumbnail: '/templates/fctwb-home/info-water-system-800.webp',
+    tags: ['Utility', 'Data storytelling', 'PhotoInfographic'],
     sourcePath: 'apps/showcase/src/templates/fctwb-home',
     shell: fctwbShell,
     services: fctwbServices,

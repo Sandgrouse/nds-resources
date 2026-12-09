@@ -31,10 +31,14 @@ describe('FMAFS template (fmafs-home)', () => {
 
     const impact = container.querySelector('#impact');
     expect(impact).toHaveTextContent(/Sample data/i);
-    expect(impact?.querySelectorAll('.nds-patterns-impact-card svg')).toHaveLength(4);
+    expect(impact?.querySelectorAll('.nds-patterns-impact-card img')).toHaveLength(4);
 
     const taskImages = container.querySelectorAll('#tasks img');
     expect(taskImages).toHaveLength(4);
+
+    expect(container.querySelectorAll('#programmes img')).toHaveLength(3);
+    expect(container.querySelectorAll('#news img')).toHaveLength(4);
+    expect(container.querySelectorAll('#leadership img')).toHaveLength(3);
 
     const newsTimes = container.querySelectorAll('#news time');
     expect(newsTimes).toHaveLength(4);
@@ -42,6 +46,7 @@ describe('FMAFS template (fmafs-home)', () => {
     const nonInfographicImgs = Array.from(container.querySelectorAll('img')).filter(
       (img) =>
         !img.closest('figure.nds-patterns-infographic__figure') &&
+        !img.closest('.nds-patterns-impact-card__art') &&
         !img.closest('.nds-lockup') &&
         !img.closest('.nds-footer'),
     );

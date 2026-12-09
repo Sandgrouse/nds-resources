@@ -10,17 +10,19 @@ export function SkillsPage() {
 
   return (
     <SiteLayout accent="green">
-      <section className="site-hero" aria-labelledby="skills-hero-heading">
+      <section className="site-hero" aria-labelledby="skills-hero-heading" data-animate="hero">
         <div className="nds-container site-hero__inner">
-          <Badge label="AI coding agent tooling" variant="info" />
-          <h1 id="skills-hero-heading" className="site-hero__title">
+          <div data-hero-support="">
+            <Badge label="AI coding agent tooling" variant="info" />
+          </div>
+          <h1 id="skills-hero-heading" className="site-hero__title" data-hero-lead="">
             Agent skills for the Nigerian Design System
           </h1>
-          <p className="site-hero__lead">
+          <p className="site-hero__lead" data-hero-support="">
             Portable instruction packs that teach AI coding assistants how to assemble compliant Nigerian MDA websites
             using official NDS components, tokens, and accessibility rules.
           </p>
-          <div className="site-hero__actions">
+          <div className="site-hero__actions" data-hero-support="">
             <Button href="/skills/nds-builder" variant="primary">
               Explore nds-builder skill
             </Button>
@@ -38,7 +40,7 @@ export function SkillsPage() {
 
       <section className="site-section" aria-labelledby="skills-catalog-heading">
         <div className="nds-container">
-          <header className="site-section__header">
+          <header className="site-section__header" data-animate="reveal">
             <h2 id="skills-catalog-heading" className="site-section__title">
               Available skills
             </h2>
@@ -47,21 +49,25 @@ export function SkillsPage() {
               Cursor, and Codex.
             </p>
           </header>
-          <div className="site-grid">
-            <Card
-              href="/skills/nds-builder"
-              title="nds-builder"
-              caption="Includes all 38 official component specs"
-              body="Teaches agents the mandatory PageShell landmark order, responsive Header device switching, low-bandwidth WebP rules, PhotoInfographic composition, and common MDA anti-patterns to avoid."
-              headingLevel={3}
-            />
-            <Card
-              href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
-              title="Contribute a new skill"
-              caption="Open for PRs"
-              body="Building an accessibility auditor, WordPress block helper, or Next.js migration skill for NDS? Follow the contributing guide to add it to skills/."
-              headingLevel={3}
-            />
+          <div className="site-grid" data-animate="stagger">
+            <div className="site-card-slot" data-animate-item="">
+              <Card
+                href="/skills/nds-builder"
+                title="nds-builder"
+                caption="Includes all 38 official component specs"
+                body="Teaches agents the mandatory PageShell landmark order, responsive Header device switching, low-bandwidth WebP rules, PhotoInfographic composition, and common MDA anti-patterns to avoid."
+                headingLevel={3}
+              />
+            </div>
+            <div className="site-card-slot" data-animate-item="">
+              <Card
+                href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
+                title="Contribute a new skill"
+                caption="Open for PRs"
+                body="Building an accessibility auditor, WordPress block helper, or Next.js migration skill for NDS? Follow the contributing guide to add it to skills/."
+                headingLevel={3}
+              />
+            </div>
           </div>
         </div>
       </section>

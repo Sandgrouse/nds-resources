@@ -29,15 +29,15 @@ export function StorySteps({ id = 'steps', heading, intro, steps }: StoryStepsPr
       className="nds-patterns-section nds-patterns-section--subtle nds-patterns-steps"
     >
       <div className="nds-container">
-        <header className="nds-patterns-section-header">
+        <header className="nds-patterns-section-header" data-animate="reveal">
           <h2 id={headingId} className="nds-patterns-section-title">
             {heading}
           </h2>
           {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
         </header>
-        <ol className="nds-patterns-steps__list">
+        <ol className="nds-patterns-steps__list" data-animate="stagger">
           {steps.map((step, index) => (
-            <li key={step.title} className="nds-patterns-steps__item">
+            <li key={step.title} className="nds-patterns-steps__item" data-animate-item="">
               <div className="nds-patterns-steps__head">
                 <span className="nds-patterns-steps__marker" aria-hidden="true">
                   {String(index + 1).padStart(2, '0')}

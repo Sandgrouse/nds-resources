@@ -40,7 +40,7 @@ export function HeroSection({
 }: HeroSectionProps) {
   if (tone === 'split') {
     return (
-      <section className="nds-patterns-hero nds-patterns-hero--split" aria-labelledby="hero-heading">
+      <section className="nds-patterns-hero nds-patterns-hero--split" aria-labelledby="hero-heading" data-animate="hero">
         <div
           className={
             visual
@@ -49,19 +49,25 @@ export function HeroSection({
           }
         >
           <div className="nds-patterns-hero__content">
-            {eyebrow ? <p className="nds-patterns-eyebrow">{eyebrow}</p> : null}
-            <h1 id="hero-heading" className="nds-patterns-hero__title">
+            {eyebrow ? (
+              <p className="nds-patterns-hero__badge" data-hero-support="">
+                {eyebrow}
+              </p>
+            ) : null}
+            <h1 id="hero-heading" className="nds-patterns-hero__title" data-hero-lead="">
               {title}
             </h1>
-            <p className="nds-patterns-hero__lead">{lead}</p>
+            <p className="nds-patterns-hero__lead" data-hero-support="">
+              {lead}
+            </p>
             {stat ? (
-              <div className="nds-patterns-hero__stat">
+              <div className="nds-patterns-hero__stat" data-hero-support="">
                 <span className="nds-patterns-hero__stat-value">{stat.value}</span>
                 <span className="nds-patterns-hero__stat-label">{stat.label}</span>
               </div>
             ) : null}
             {actions.length > 0 ? (
-              <div className="nds-patterns-hero__actions">
+              <div className="nds-patterns-hero__actions" data-hero-support="">
                 {actions.map((action) => (
                   <Button
                     key={action.href + action.label}
@@ -73,12 +79,18 @@ export function HeroSection({
                 ))}
               </div>
             ) : null}
-            {children ? <div className="nds-patterns-hero__extra">{children}</div> : null}
+            {children ? (
+              <div className="nds-patterns-hero__extra" data-hero-support="">
+                {children}
+              </div>
+            ) : null}
           </div>
           {visual ? (
-            <div className="nds-patterns-hero__visual">{visual}</div>
+            <div className="nds-patterns-hero__visual" data-hero-visual="">
+              {visual}
+            </div>
           ) : image ? (
-            <div className="nds-patterns-hero__media">
+            <div className="nds-patterns-hero__media" data-hero-visual="">
               <img
                 src={image.src}
                 srcSet={image.srcSet}
@@ -98,7 +110,7 @@ export function HeroSection({
   }
 
   return (
-    <section className="nds-patterns-hero nds-patterns-hero--overlay" aria-labelledby="hero-heading">
+    <section className="nds-patterns-hero nds-patterns-hero--overlay" aria-labelledby="hero-heading" data-animate="hero">
       {image ? (
         <div className="nds-patterns-hero__backdrop">
           <img
@@ -117,13 +129,19 @@ export function HeroSection({
       ) : null}
       <div className="nds-container nds-patterns-hero__overlay-inner">
         <div className="nds-patterns-hero__overlay-copy">
-          {eyebrow ? <p className="nds-patterns-eyebrow nds-patterns-eyebrow--inverse">{eyebrow}</p> : null}
-          <h1 id="hero-heading" className="nds-patterns-hero__title nds-patterns-hero__title--inverse">
+          {eyebrow ? (
+            <p className="nds-patterns-hero__badge nds-patterns-hero__badge--inverse" data-hero-support="">
+              {eyebrow}
+            </p>
+          ) : null}
+          <h1 id="hero-heading" className="nds-patterns-hero__title nds-patterns-hero__title--inverse" data-hero-lead="">
             {title}
           </h1>
-          <p className="nds-patterns-hero__lead nds-patterns-hero__lead--inverse">{lead}</p>
+          <p className="nds-patterns-hero__lead nds-patterns-hero__lead--inverse" data-hero-support="">
+            {lead}
+          </p>
           {actions.length > 0 ? (
-            <div className="nds-patterns-hero__actions">
+            <div className="nds-patterns-hero__actions" data-hero-support="">
               {actions.map((action) => (
                 <Button
                   key={action.href + action.label}
@@ -135,7 +153,11 @@ export function HeroSection({
               ))}
             </div>
           ) : null}
-          {children ? <div className="nds-patterns-hero__extra">{children}</div> : null}
+          {children ? (
+            <div className="nds-patterns-hero__extra" data-hero-support="">
+              {children}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

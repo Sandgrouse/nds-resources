@@ -1,6 +1,7 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Link as NdsLink } from '@nigerian-design-system/react';
+import { useScrollNarrative } from '../hooks/useScrollNarrative';
 import { REPO_URL } from './config';
 
 export function SiteLayout({
@@ -10,6 +11,9 @@ export function SiteLayout({
   children: ReactNode;
   accent?: 'green' | 'blue';
 }) {
+  const mainRef = useRef<HTMLElement>(null);
+  useScrollNarrative(mainRef);
+
   return (
     <div className="site-shell" data-accent={accent}>
       <header className="site-header">
@@ -38,7 +42,7 @@ export function SiteLayout({
         </div>
       </header>
 
-      <main id="main-content" className="site-main">
+      <main id="main-content" ref={mainRef} className="site-main">
         {children}
       </main>
 

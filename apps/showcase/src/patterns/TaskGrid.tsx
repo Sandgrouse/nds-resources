@@ -37,30 +37,31 @@ export function TaskGrid({
   return (
     <section id={id} aria-labelledby={headingId} className="nds-patterns-section nds-patterns-tasks">
       <div className="nds-container">
-        <header className="nds-patterns-section-header">
+        <header className="nds-patterns-section-header" data-animate="reveal">
           <HeadingTag id={headingId} className="nds-patterns-section-title">
             {heading}
           </HeadingTag>
           {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
         </header>
-        <div className={`nds-patterns-card-grid nds-patterns-card-grid--${resolvedColumns}`}>
+        <div className={`nds-patterns-card-grid nds-patterns-card-grid--${resolvedColumns}`} data-animate="stagger">
           {tasks.map((task) => (
-            <Card
-              key={task.href + task.title}
-              href={task.href}
-              title={task.title}
-              body={task.description}
-              imageSrc={task.image?.src}
-              imageAlt={task.image?.alt}
-              caption={
-                !task.image && task.icon ? (
-                  <span className="nds-patterns-task-icon" aria-hidden="true">
-                    {task.icon}
-                  </span>
-                ) : undefined
-              }
-              headingLevel={cardHeadingLevel}
-            />
+            <div key={task.href + task.title} className="nds-patterns-card-slot" data-animate-item="">
+              <Card
+                href={task.href}
+                title={task.title}
+                body={task.description}
+                imageSrc={task.image?.src}
+                imageAlt={task.image?.alt}
+                caption={
+                  !task.image && task.icon ? (
+                    <span className="nds-patterns-task-icon" aria-hidden="true">
+                      {task.icon}
+                    </span>
+                  ) : undefined
+                }
+                headingLevel={cardHeadingLevel}
+              />
+            </div>
           ))}
         </div>
       </div>

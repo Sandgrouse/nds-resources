@@ -15,10 +15,7 @@ import {
   FaqSection,
   HeroSection,
   ImpactFigures,
-  IsoDistrictNetwork,
-  IsoEmergencyValve,
-  IsoMeteredHome,
-  IsoTreatmentBasin,
+  InfographicFigure,
   NewsList,
   OfficeLocation,
   OfficialAndroidIcon,
@@ -39,6 +36,7 @@ import {
   fctwbShell,
   fctwbTasks,
   fctwbUtilityServices,
+  fctwbWaterInfographic,
   fctwbWaterSavingSteps,
 } from './content';
 import './styles.css';
@@ -50,13 +48,6 @@ const TASK_ICONS = [
   <Calculator key="calc" size={24} weight="fill" aria-hidden="true" />,
   <Gauge key="meter" size={24} weight="fill" aria-hidden="true" />,
   <Wrench key="leak" size={24} weight="fill" aria-hidden="true" />,
-];
-
-const IMPACT_ILLUSTRATIONS = [
-  <IsoTreatmentBasin key="basin" />,
-  <IsoMeteredHome key="meter" />,
-  <IsoEmergencyValve key="valve" />,
-  <IsoDistrictNetwork key="network" />,
 ];
 
 const STEP_ICONS = [
@@ -72,14 +63,6 @@ export default function FctwbHomePage() {
     icon: TASK_ICONS[idx],
   }));
 
-  const illustratedImpact = {
-    ...fctwbImpact,
-    figures: fctwbImpact.figures.map((fig, idx) => ({
-      ...fig,
-      illustration: IMPACT_ILLUSTRATIONS[idx],
-    })),
-  };
-
   const stepsWithIcons = fctwbWaterSavingSteps.map((step, idx) => ({
     ...step,
     icon: STEP_ICONS[idx],
@@ -87,7 +70,18 @@ export default function FctwbHomePage() {
 
   return (
     <PageShell {...fctwbShell}>
-      <HeroSection {...fctwbHero}>
+      <HeroSection
+        {...fctwbHero}
+        visual={
+          <InfographicFigure
+            priority
+            image={fctwbWaterInfographic.image}
+            callouts={fctwbWaterInfographic.callouts}
+            source={fctwbWaterInfographic.source}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+          />
+        }
+      >
         <div className="fctwb-hero-bar">
           <form
             className="fctwb-hero-bar__search"
@@ -128,10 +122,10 @@ export default function FctwbHomePage() {
       <section
         id="services"
         aria-labelledby="services-heading"
-        className="nds-patterns-section nds-patterns-section--subtle"
+        className="nds-patterns-section nds-patterns-section--editorial"
       >
         <div className="nds-container">
-          <header className="nds-patterns-section-header">
+          <header className="nds-patterns-section-header" data-animate="reveal">
             <h2 id="services-heading" className="nds-patterns-section-title">
               Water and utility services
             </h2>
@@ -139,17 +133,18 @@ export default function FctwbHomePage() {
               Safe potable water supply, bulk tanker delivery, metering, and groundwater regulation across the FCT.
             </p>
           </header>
-          <div className="nds-patterns-card-grid">
+          <div className="nds-patterns-card-grid" data-animate="stagger">
             {fctwbUtilityServices.map((svc) => (
-              <Card
-                key={svc.title}
-                href={svc.href}
-                title={svc.title}
-                body={svc.body}
-                imageSrc={svc.imageSrc}
-                imageAlt={svc.imageAlt}
-                headingLevel={3}
-              />
+              <div key={svc.title} className="nds-patterns-card-slot" data-animate-item="">
+                <Card
+                  href={svc.href}
+                  title={svc.title}
+                  body={svc.body}
+                  imageSrc={svc.imageSrc}
+                  imageAlt={svc.imageAlt}
+                  headingLevel={3}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -157,7 +152,7 @@ export default function FctwbHomePage() {
 
       <section id="supply-status" aria-labelledby="supply-status-heading" className="nds-patterns-section">
         <div className="nds-container">
-          <div className="nds-patterns-section-row">
+          <div className="nds-patterns-section-row" data-animate="reveal">
             <header className="nds-patterns-section-header">
               <h2 id="supply-status-heading" className="nds-patterns-section-title">
                 Water supply in your area
@@ -177,7 +172,7 @@ export default function FctwbHomePage() {
             </Link>
           </div>
 
-          <div className="fctwb-status-table-wrap">
+          <div className="fctwb-status-table-wrap" data-animate="reveal">
             <table className="fctwb-status-table">
               <caption className="nds-sr-only">FCT district water supply status (sample data)</caption>
               <thead>
@@ -198,7 +193,7 @@ export default function FctwbHomePage() {
                     <td>
                       <Badge label={row.status} variant={row.variant} />
                     </td>
-                    <td>{row.updated}</td>
+                    <td className="fctwb-status-table__time">{row.updated}</td>
                   </tr>
                 ))}
               </tbody>
@@ -207,7 +202,7 @@ export default function FctwbHomePage() {
         </div>
       </section>
 
-      <ImpactFigures {...illustratedImpact} />
+      <ImpactFigures {...fctwbImpact} />
 
       <NewsList
         id="news"
@@ -224,9 +219,11 @@ export default function FctwbHomePage() {
       />
 
       <section id="about" aria-labelledby="app-promo-heading" className="nds-patterns-section">
-        <div className="nds-container fctwb-two-col">
-          <div className="fctwb-promo-card">
-            <p className="nds-patterns-eyebrow">FCT Waterboard Mobile App</p>
+        <div className="nds-container fctwb-two-col" data-animate="stagger">
+          <div className="fctwb-promo-card" data-animate-item="">
+            <div>
+              <Badge label="FCT Waterboard Mobile App" variant="info" />
+            </div>
             <h2 id="app-promo-heading" className="nds-patterns-section-title">
               Manage your water account on the go
             </h2>
@@ -249,7 +246,7 @@ export default function FctwbHomePage() {
             </div>
           </div>
 
-          <div className="fctwb-about-card">
+          <div className="fctwb-about-card" data-animate-item="">
             <h2 className="fctwb-about-card__title">About the FCT Water Board</h2>
             <p>
               <strong>Acting General Manager:</strong> {fctwbAbout.actingGm}

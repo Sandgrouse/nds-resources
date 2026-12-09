@@ -153,7 +153,7 @@ export const fmafsServices: TemplateServiceStub[] = [
 
 export const fmafsHero: HeroSectionProps = {
   tone: 'split',
-  eyebrow: 'Federal Ministry of Agriculture and Food Security',
+  eyebrow: 'Federal Republic of Nigeria · FMAFS',
   title: 'Feeding Nigeria, growing prosperity',
   lead: 'Established in 1966 (formerly FMARD), the ministry empowers smallholder farmers, strengthens seed systems, and builds resilient national food supply chains.',
   stat: {
@@ -167,7 +167,6 @@ export const fmafsHero: HeroSectionProps = {
 };
 
 export const fmafsFarmerSpotlight = {
-  eyebrow: 'On the ground with Nigerian farmers',
   heading: 'Backing every harvest from field to market',
   body: 'Across all 36 states and the FCT, federal extension teams, research institutes, and cooperative support programmes help smallholder and commercial growers raise yields, cut post-harvest losses, and access reliable markets.',
   image: {
@@ -183,7 +182,6 @@ export const fmafsFarmerSpotlight = {
 
 export const fmafsFarmlandInfographic: PhotoInfographicProps = {
   id: 'farmland',
-  eyebrow: "Nigeria's farmland at a glance",
   heading: 'How our land feeds the nation',
   headline: {
     value: '34 million',
@@ -252,10 +250,26 @@ export const fmafsImpact: ImpactFiguresProps = {
   heading: 'Ministry reach and output',
   intro: 'Headline indicators across federal input support, seed certification, and advisory services.',
   figures: [
-    { value: '4.2M', label: 'farmers reached with input and advisory support' },
-    { value: '68', label: 'improved climate-resilient seed varieties released' },
-    { value: '12,500', label: 'active extension workers across states and FCT' },
-    { value: '18', label: 'research institutes and regulatory agencies' },
+    {
+      value: '4.2M',
+      label: 'farmers reached with input and advisory support',
+      image: { src: '/templates/fmafs-home/impact-farmers-400.webp', width: 400, height: 300 },
+    },
+    {
+      value: '68',
+      label: 'improved climate-resilient seed varieties released',
+      image: { src: '/templates/fmafs-home/impact-seeds-400.webp', width: 400, height: 300 },
+    },
+    {
+      value: '12,500',
+      label: 'active extension workers across states and FCT',
+      image: { src: '/templates/fmafs-home/impact-extension-400.webp', width: 400, height: 300 },
+    },
+    {
+      value: '18',
+      label: 'research institutes and regulatory agencies',
+      image: { src: '/templates/fmafs-home/impact-institutes-400.webp', width: 400, height: 300 },
+    },
   ],
   source: 'Sample data for demonstration — replace with official figures.',
 };
@@ -301,7 +315,6 @@ export const fmafsTasks: TaskItem[] = [
 
 export const fmafsProduceInfographic: PhotoInfographicProps = {
   id: 'produce',
-  eyebrow: 'Staple crop share',
   heading: 'What Nigeria grows',
   intro: 'Relative annual output across five core food crops supporting national nutrition and agro-industry.',
   layout: 'split',
@@ -341,12 +354,13 @@ export const fmafsProgrammes = [
     title: 'National Food Security Council Initiatives',
     body: 'Coordinates strategic grain reserves, dry-season wheat and rice cultivation, and market price stabilisation across all 36 states and the FCT.',
     href: '/templates/fmafs-home/service/citizens',
+    imageSrc: '/templates/fmafs-home/prog-council-800.webp',
+    imageAlt: 'Two metal grain storage silos standing beside a golden wheat field under open skies',
   },
 ];
 
 export const fmafsSeedToMarketInfographic: PhotoInfographicProps = {
   id: 'seed-to-market',
-  eyebrow: 'Seasonal support',
   heading: 'From seed to market',
   intro: 'How FMAFS programmes and partner agencies back farmers at every stage of the cropping calendar.',
   layout: 'stacked',
@@ -415,6 +429,12 @@ export const fmafsNews: NewsItem[] = [
       'Review teams in Abuja highlighted stronger phytosanitary inspection standards and urged a follow-on phase.',
     href: '/templates/fmafs-home/service/researchers',
     tag: 'Press release',
+    image: {
+      src: '/templates/fmafs-home/news-twinning-800.webp',
+      alt: 'Rows of irrigated tomato plants growing inside a controlled agricultural research greenhouse',
+      width: 800,
+      height: 500,
+    },
   },
   {
     title: 'At SeedConnect Africa 2026, Nigeria pushes regional seed trade and vows crackdown on fake seeds',
@@ -423,6 +443,12 @@ export const fmafsNews: NewsItem[] = [
       'The National Agricultural Seeds Council outlined electronic seed authentication to protect farmers.',
     href: '/templates/fmafs-home/service/citizens',
     tag: 'Seed policy',
+    image: {
+      src: '/templates/fmafs-home/news-seeds-800.webp',
+      alt: 'Certified crop seeds displayed in woven sacks for quality grading',
+      width: 800,
+      height: 600,
+    },
   },
   {
     title: 'Federal Government unveils measures to reduce food prices and strengthen food sovereignty',
@@ -445,6 +471,12 @@ export const fmafsNews: NewsItem[] = [
       'FMAFS reaffirmed data transparency and urged partners to focus on verified state-level nutrition action.',
     href: '/templates/fmafs-home/service/researchers',
     tag: 'Statement',
+    image: {
+      src: '/templates/fmafs-home/news-cadre-800.webp',
+      alt: 'Traders and agricultural enumerators gathered around fresh produce tables in a regional market',
+      width: 800,
+      height: 500,
+    },
   },
 ];
 
@@ -465,20 +497,32 @@ export const fmafsLeadership: LeadershipPerson[] = [
   {
     name: 'Name of Honourable Minister',
     role: 'Honourable Minister of Agriculture and Food Security',
-    badge: 'Placeholder',
+    badge: 'Sample · Placeholder',
     href: '/templates/fmafs-home/service/citizens',
+    photo: {
+      src: '/templates/fmafs-home/leader-1-400.webp',
+      alt: 'Sample executive portrait placeholder for the Honourable Minister',
+    },
   },
   {
     name: 'Name of Minister of State',
     role: 'Honourable Minister of State for Agriculture and Food Security',
-    badge: 'Placeholder',
+    badge: 'Sample · Placeholder',
     href: '/templates/fmafs-home/service/citizens',
+    photo: {
+      src: '/templates/fmafs-home/leader-2-400.webp',
+      alt: 'Sample executive portrait placeholder for the Honourable Minister of State',
+    },
   },
   {
     name: 'Name of Permanent Secretary',
     role: 'Permanent Secretary',
-    badge: 'Placeholder',
+    badge: 'Sample · Placeholder',
     href: '/templates/fmafs-home/service/citizens',
+    photo: {
+      src: '/templates/fmafs-home/leader-3-400.webp',
+      alt: 'Sample executive portrait placeholder for the Permanent Secretary',
+    },
   },
 ];
 

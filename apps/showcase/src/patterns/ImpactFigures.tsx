@@ -6,6 +6,11 @@ export type ImpactFigureItem = {
   value: string;
   label: string;
   illustration?: ReactNode;
+  image?: {
+    src: string;
+    width: number;
+    height: number;
+  };
 };
 
 export type ImpactFiguresProps = {
@@ -26,7 +31,7 @@ export function ImpactFigures({
   backgroundImage,
 }: ImpactFiguresProps) {
   const headingId = `${id}-heading`;
-  const hasIllustrations = figures.some((fig) => Boolean(fig.illustration));
+  const hasVisuals = figures.some((fig) => Boolean(fig.image || fig.illustration));
 
   return (
     <section
@@ -55,23 +60,35 @@ export function ImpactFigures({
         </div>
       ) : null}
       <div className="nds-container nds-patterns-impact__inner">
-        <header className="nds-patterns-section-header">
+        <header className="nds-patterns-section-header" data-animate="reveal">
           <h2 id={headingId} className="nds-patterns-section-title">
             {heading}
           </h2>
           {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
         </header>
 
-        {hasIllustrations ? (
+        {hasVisuals ? (
           <div className="nds-patterns-impact-cards-wrap">
-            <ul className="nds-patterns-impact-cards">
+            <ul className="nds-patterns-impact-cards" data-animate="stagger">
               {figures.map((fig) => (
-                <li key={fig.label} className="nds-patterns-impact-card">
+                <li key={fig.label} className="nds-patterns-impact-card" data-animate-item="">
                   <div className="nds-patterns-impact-card__copy">
                     <span className="nds-patterns-impact-card__value">{fig.value}</span>
                     <span className="nds-patterns-impact-card__label">{fig.label}</span>
                   </div>
-                  {fig.illustration ? (
+                  {fig.image ? (
+                    <div className="nds-patterns-impact-card__art" aria-hidden="true">
+                      <img
+                        src={fig.image.src}
+                        alt=""
+                        width={fig.image.width}
+                        height={fig.image.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="nds-patterns-impact-card__img"
+                      />
+                    </div>
+                  ) : fig.illustration ? (
                     <div className="nds-patterns-impact-card__art" aria-hidden="true">
                       {fig.illustration}
                     </div>

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import {
   Banner,
   CookieBanner,
@@ -11,6 +11,7 @@ import {
   type HeaderOrganisation,
 } from '@nigerian-design-system/react';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useScrollNarrative } from '../hooks/useScrollNarrative';
 import './patterns.css';
 
 export const MOBILE_NAV_QUERY = '(max-width: 1023px)';
@@ -40,6 +41,9 @@ export function PageShell({
 }: PageShellProps) {
   const isMobile = useMediaQuery(MOBILE_NAV_QUERY);
   const [cookieDismissed, setCookieDismissed] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useScrollNarrative(mainRef);
 
   return (
     <div className="nds-patterns-shell" data-accent={accent}>
@@ -64,7 +68,7 @@ export function PageShell({
         </div>
       </div>
 
-      <main id="main-content" tabIndex={-1} className="nds-patterns-main" data-accent={accent}>
+      <main id="main-content" ref={mainRef} tabIndex={-1} className="nds-patterns-main" data-accent={accent}>
         {children}
       </main>
 

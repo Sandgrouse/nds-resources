@@ -48,7 +48,7 @@ export function LeadershipSection({
           className="nds-meet-the-leadership nds-meet-the-leadership--preview"
           aria-labelledby={headingId}
         >
-          <div className="nds-meet-the-leadership__header">
+          <div className="nds-meet-the-leadership__header" data-animate="reveal">
             <div className="nds-meet-the-leadership__intro">
               <h2 className="nds-meet-the-leadership__title" id={headingId}>
                 {heading}
@@ -64,7 +64,7 @@ export function LeadershipSection({
             ) : null}
           </div>
 
-          <ul className="nds-meet-the-leadership__grid">
+          <ul className="nds-meet-the-leadership__grid" data-animate="stagger">
             {people.map((person) => {
               const cardContent = (
                 <>
@@ -100,7 +100,7 @@ export function LeadershipSection({
               );
 
               return (
-                <li key={person.role + person.name} className="nds-meet-the-leadership__item">
+                <li key={person.role + person.name} className="nds-meet-the-leadership__item" data-animate-item="">
                   {person.href ? (
                     <a className="nds-person-card" href={person.href}>
                       {cardContent}
