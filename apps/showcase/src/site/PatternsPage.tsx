@@ -11,6 +11,7 @@ import {
   StorySteps,
   TaskGrid,
 } from '../patterns';
+import { withBase } from './basePath';
 import { SiteLayout } from './SiteLayout';
 
 export function PatternsPage() {
@@ -180,7 +181,7 @@ export function PatternsPage() {
 
       <div className="nds-container site-section">
         <Card
-          href="/skills/nds-builder"
+          href={withBase('/skills/nds-builder')}
           title="Use these patterns with an AI coding agent"
           body="Read the nds-builder skill page to teach Claude Code, Cursor, Codex, or Antigravity these exact patterns."
           headingLevel={2}

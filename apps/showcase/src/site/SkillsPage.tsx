@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Badge, Button, Card } from '@nigerian-design-system/react';
+import { withBase } from './basePath';
 import { REPO_URL } from './config';
 import { SiteLayout } from './SiteLayout';
 
@@ -23,7 +24,7 @@ export function SkillsPage() {
             using official NDS components, tokens, and accessibility rules.
           </p>
           <div className="site-hero__actions" data-hero-support="">
-            <Button href="/skills/nds-builder" variant="primary">
+            <Button href={withBase('/skills/nds-builder')} variant="primary">
               Explore nds-builder skill
             </Button>
             <Button
@@ -52,7 +53,7 @@ export function SkillsPage() {
           <div className="site-grid" data-animate="stagger">
             <div className="site-card-slot" data-animate-item="">
               <Card
-                href="/skills/nds-builder"
+                href={withBase('/skills/nds-builder')}
                 title="nds-builder"
                 caption="Includes all 38 official component specs"
                 body="Teaches agents the mandatory PageShell landmark order, responsive Header device switching, low-bandwidth WebP rules, PhotoInfographic composition, and common MDA anti-patterns to avoid."

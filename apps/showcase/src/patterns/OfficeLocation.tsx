@@ -1,4 +1,5 @@
 import { ContactBlock, ExternalLink, MapPin, type ContactBlockContent } from '@nigerian-design-system/react';
+import { withBase } from '../site/basePath';
 
 export type OfficeLocationProps = {
   id?: string;
@@ -36,7 +37,7 @@ export function OfficeLocation({
               >
                 <img
                   className="nds-map-embed__image"
-                  src={mapImage.src}
+                  src={withBase(mapImage.src)}
                   alt={mapImage.alt}
                   width={640}
                   height={400}

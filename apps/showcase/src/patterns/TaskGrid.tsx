@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Card } from '@nigerian-design-system/react';
+import { withBase } from '../site/basePath';
 
 export type TaskItem = {
   title: string;
@@ -47,10 +48,10 @@ export function TaskGrid({
           {tasks.map((task) => (
             <div key={task.href + task.title} className="nds-patterns-card-slot" data-animate-item="">
               <Card
-                href={task.href}
+                href={withBase(task.href)}
                 title={task.title}
                 body={task.description}
-                imageSrc={task.image?.src}
+                imageSrc={task.image ? withBase(task.image.src) : undefined}
                 imageAlt={task.image?.alt}
                 caption={
                   !task.image && task.icon ? (

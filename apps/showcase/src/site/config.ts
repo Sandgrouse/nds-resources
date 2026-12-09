@@ -1,1 +1,1 @@
-export const REPO_URL = 'https://github.com/OWNER/nds-resources';
+export const REPO_URL = 'https://github.com/Sandgrouse/nds-resources';

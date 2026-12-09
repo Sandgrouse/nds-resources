@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { KeyFigures } from '@nigerian-design-system/react';
+import { withBase, withBaseSrcSet } from '../site/basePath';
 import type { HeroImage } from './HeroSection';
 
 export type ImpactFigureItem = {
@@ -46,8 +47,8 @@ export function ImpactFigures({
       {backgroundImage ? (
         <div className="nds-patterns-impact__backdrop" aria-hidden="true">
           <img
-            src={backgroundImage.src}
-            srcSet={backgroundImage.srcSet}
+            src={withBase(backgroundImage.src)}
+            srcSet={withBaseSrcSet(backgroundImage.srcSet)}
             sizes="100vw"
             alt=""
             width={backgroundImage.width}
@@ -79,7 +80,7 @@ export function ImpactFigures({
                   {fig.image ? (
                     <div className="nds-patterns-impact-card__art" aria-hidden="true">
                       <img
-                        src={fig.image.src}
+                        src={withBase(fig.image.src)}
                         alt=""
                         width={fig.image.width}
                         height={fig.image.height}

@@ -12,6 +12,7 @@ import {
 } from '@nigerian-design-system/react';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useScrollNarrative } from '../hooks/useScrollNarrative';
+import { withBase } from '../site/basePath';
 import './patterns.css';
 
 export const MOBILE_NAV_QUERY = '(max-width: 1023px)';
@@ -45,6 +46,43 @@ export function PageShell({
 
   useScrollNarrative(mainRef);
 
+  const normalizedOrganisation: HeaderOrganisation = {
+    ...organisation,
+    href: organisation.href ? withBase(organisation.href) : undefined,
+    coatOfArmsSrc: organisation.coatOfArmsSrc
+      ? withBase(organisation.coatOfArmsSrc)
+      : withBase('/images/coat-of-arms.png'),
+    logoSrc: organisation.logoSrc ? withBase(organisation.logoSrc) : undefined,
+    sealSrc: organisation.sealSrc ? withBase(organisation.sealSrc) : undefined,
+  };
+
+  const normalizedNav: HeaderNavigationItem[] = navigationItems.map((item) => ({
+    ...item,
+    href: item.href ? withBase(item.href) : undefined,
+    subMenu: item.subMenu
+      ? {
+          ...item.subMenu,
+          links: item.subMenu.links.map((sub) => ({ ...sub, href: withBase(sub.href) })),
+        }
+      : undefined,
+  }));
+
+  const normalizedFooter: FooterData = {
+    ...footer,
+    organisation: {
+      ...footer.organisation,
+      href: withBase(footer.organisation.href),
+      logoSrc: withBase(footer.organisation.logoSrc),
+    },
+    groups: footer.groups?.map((group) => ({
+      ...group,
+      links: group.links.map((link) => ({ ...link, href: withBase(link.href) })),
+    })),
+    legal: footer.legal?.map((entry) =>
+      entry.type === 'link' ? { ...entry, href: withBase(entry.href) } : entry,
+    ),
+  };
+
   return (
     <div className="nds-patterns-shell" data-accent={accent}>
       <a className="nds-patterns-skip-link" href="#main-content">
@@ -60,8 +98,8 @@ export function PageShell({
           <Header
             device={isMobile ? 'mobile' : 'desktop'}
             mobileMenu="dropdown"
-            organisation={organisation}
-            navigationItems={navigationItems}
+            organisation={normalizedOrganisation}
+            navigationItems={normalizedNav}
             showSearch
             showReportGov
           />
@@ -72,13 +110,13 @@ export function PageShell({
         {children}
       </main>
 
-      <Footer layout={footerLayout} size="xl" data={footer} />
+      <Footer layout={footerLayout} size="xl" data={normalizedFooter} />
 
       {showCookieBanner && !cookieDismissed ? (
         <CookieBanner
           title="Cookies on this website"
           messageLead="We use essential cookies to make this service work. Read our "
-          privacyHref={privacyHref}
+          privacyHref={withBase(privacyHref)}
           privacyLinkText="privacy notice"
           messageTail=" for more details."
           acceptLabel="Accept cookies"

@@ -15,6 +15,7 @@ import {
   Wrench,
 } from '@phosphor-icons/react';
 import { Badge, Button, Card, Link, TextInput } from '@nigerian-design-system/react';
+import { withBase, withBaseSrcSet } from '../../site/basePath';
 import {
   FaqSection,
   HeroSection,
@@ -99,7 +100,7 @@ export default function FctwbHomePage() {
             className="fctwb-hero-bar__search"
             role="search"
             aria-label="Search FCT Water Board services"
-            action="/templates/fctwb-home/service/online-account"
+            action={withBase('/templates/fctwb-home/service/online-account')}
             method="get"
           >
             <TextInput
@@ -115,7 +116,7 @@ export default function FctwbHomePage() {
           </form>
           <div className="fctwb-hero-bar__links">
             {fctwbQuickActions.map((act) => (
-              <Button key={act.href} href={act.href} variant={act.variant} size="sm">
+              <Button key={act.href} href={withBase(act.href)} variant={act.variant} size="sm">
                 {act.label}
               </Button>
             ))}
@@ -161,10 +162,10 @@ export default function FctwbHomePage() {
             {fctwbUtilityServices.map((svc) => (
               <div key={svc.title} className="nds-patterns-card-slot" data-animate-item="">
                 <Card
-                  href={svc.href}
+                  href={withBase(svc.href)}
                   title={svc.title}
                   body={svc.body}
-                  imageSrc={svc.imageSrc}
+                  imageSrc={withBase(svc.imageSrc)}
                   imageAlt={svc.imageAlt}
                   headingLevel={3}
                 />
@@ -251,13 +252,13 @@ export default function FctwbHomePage() {
               ))}
             </ul>
             <div className="nds-patterns-hero__actions">
-              <Button href="/templates/fctwb-home/service/online-account" variant="primary">
+              <Button href={withBase('/templates/fctwb-home/service/online-account')} variant="primary">
                 <span className="fctwb-app-btn-label">
                   <OfficialAndroidIcon />
                   <span>Android (Google Play)</span>
                 </span>
               </Button>
-              <Button href="/templates/fctwb-home/service/online-account" variant="outline">
+              <Button href={withBase('/templates/fctwb-home/service/online-account')} variant="outline">
                 <span className="fctwb-app-btn-label">
                   <OfficialAppleIcon />
                   <span>iOS (App Store)</span>
@@ -268,8 +269,8 @@ export default function FctwbHomePage() {
 
           <div className="fctwb-app-showcase__media">
             <img
-              src={fctwbAppShowcase.image.src}
-              srcSet={fctwbAppShowcase.image.srcSet}
+              src={withBase(fctwbAppShowcase.image.src)}
+              srcSet={withBaseSrcSet(fctwbAppShowcase.image.srcSet)}
               sizes="(min-width: 768px) 48vw, 100vw"
               alt={fctwbAppShowcase.image.alt}
               width={fctwbAppShowcase.image.width}

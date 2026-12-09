@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Alert, Breadcrumb, Button } from '@nigerian-design-system/react';
 import { PageShell } from '../patterns';
 import { getTemplate } from '../templates/registry';
+import { withBase } from './basePath';
 import { NotFound } from './NotFound';
 
 export function ServiceStubPage() {
@@ -25,7 +26,7 @@ export function ServiceStubPage() {
       <section className="site-section" aria-labelledby="service-stub-heading">
         <div className="nds-container site-stub-box">
           <Breadcrumb
-            items={[{ label: meta.organisation, href: `/templates/${meta.slug}` }]}
+            items={[{ label: meta.organisation, href: withBase(`/templates/${meta.slug}`) }]}
             current={service.title}
           />
 
@@ -60,7 +61,7 @@ export function ServiceStubPage() {
             <Link to={`/templates/${meta.slug}`} className="nds-button nds-button--primary nds-button--md">
               Back to {meta.organisation}
             </Link>
-            <Button href="/" variant="outline">
+            <Button href={withBase('/')} variant="outline">
               Browse all templates
             </Button>
           </div>

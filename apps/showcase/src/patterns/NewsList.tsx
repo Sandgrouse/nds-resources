@@ -1,4 +1,5 @@
 import { Card, Link } from '@nigerian-design-system/react';
+import { withBase } from '../site/basePath';
 import { formatNigeriaDate } from './dates';
 
 export type NewsItem = {
@@ -40,7 +41,7 @@ export function NewsList({ id = 'news', heading, intro, items, viewAll }: NewsLi
             {intro ? <p className="nds-patterns-section-intro">{intro}</p> : null}
           </header>
           {viewAll ? (
-            <Link href={viewAll.href} standalone size="md">
+            <Link href={withBase(viewAll.href)} standalone size="md">
               {viewAll.label}
             </Link>
           ) : null}
@@ -49,10 +50,10 @@ export function NewsList({ id = 'news', heading, intro, items, viewAll }: NewsLi
           {items.map((item) => (
             <div key={item.href + item.title} className="nds-patterns-card-slot" data-animate-item="">
               <Card
-                href={item.href}
+                href={withBase(item.href)}
                 title={item.title}
                 body={item.summary ?? ''}
-                imageSrc={item.image?.src}
+                imageSrc={item.image ? withBase(item.image.src) : undefined}
                 imageAlt={item.image?.alt}
                 headingLevel={3}
                 caption={

@@ -1,3 +1,5 @@
+import { withBase, withBaseSrcSet } from '../site/basePath';
+
 export type InfographicCallout = {
   value: string;
   label: string;
@@ -50,8 +52,8 @@ export function InfographicFigure({
           aria-hidden="true"
         >
           <img
-            src={image.src}
-            srcSet={image.srcSet}
+            src={withBase(image.src)}
+            srcSet={withBaseSrcSet(image.srcSet)}
             sizes={sizes}
             width={image.width}
             height={image.height}

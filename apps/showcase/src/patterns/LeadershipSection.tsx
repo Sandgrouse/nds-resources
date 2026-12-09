@@ -1,4 +1,5 @@
 import { ArrowRight, Button } from '@nigerian-design-system/react';
+import { withBase } from '../site/basePath';
 
 export type LeadershipPerson = {
   name: string;
@@ -57,7 +58,7 @@ export function LeadershipSection({
             </div>
             {viewAll ? (
               <div className="nds-meet-the-leadership__toolbar">
-                <Button href={viewAll.href} variant="primary" icon={<ArrowRight />}>
+                <Button href={withBase(viewAll.href)} variant="primary" icon={<ArrowRight />}>
                   {viewAll.label}
                 </Button>
               </div>
@@ -72,7 +73,7 @@ export function LeadershipSection({
                     {person.photo ? (
                       <img
                         className="nds-person-card__photo"
-                        src={person.photo.src}
+                        src={withBase(person.photo.src)}
                         alt={person.photo.alt}
                         width={240}
                         height={240}
@@ -102,7 +103,7 @@ export function LeadershipSection({
               return (
                 <li key={person.role + person.name} className="nds-meet-the-leadership__item" data-animate-item="">
                   {person.href ? (
-                    <a className="nds-person-card" href={person.href}>
+                    <a className="nds-person-card" href={withBase(person.href)}>
                       {cardContent}
                     </a>
                   ) : (

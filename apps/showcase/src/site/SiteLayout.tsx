@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Link as NdsLink } from '@nigerian-design-system/react';
 import { useScrollNarrative } from '../hooks/useScrollNarrative';
+import { withBase } from './basePath';
 import { REPO_URL } from './config';
 
 export function SiteLayout({
@@ -19,7 +20,7 @@ export function SiteLayout({
       <header className="site-header">
         <div className="nds-container site-header__inner">
           <Link to="/" className="site-brand">
-            <img src="/images/coat-of-arms.png" alt="" width={36} height={31} aria-hidden="true" />
+            <img src={withBase('/images/coat-of-arms.png')} alt="" width={36} height={31} aria-hidden="true" />
             <span>NDS Resources</span>
           </Link>
           <nav className="site-nav" aria-label="Primary">

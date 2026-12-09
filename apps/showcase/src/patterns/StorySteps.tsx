@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { withBase } from '../site/basePath';
 
 export type StoryStepItem = {
   title: string;
@@ -50,7 +51,7 @@ export function StorySteps({ id = 'steps', heading, intro, steps }: StoryStepsPr
               </div>
               {step.image ? (
                 <img
-                  src={step.image.src}
+                  src={withBase(step.image.src)}
                   alt={step.image.alt}
                   width={step.image.width}
                   height={step.image.height}

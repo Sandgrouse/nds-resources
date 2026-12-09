@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button, type ButtonVariant } from '@nigerian-design-system/react';
+import { withBase, withBaseSrcSet } from '../site/basePath';
 
 export type HeroImage = {
   src: string;
@@ -71,7 +72,7 @@ export function HeroSection({
                 {actions.map((action) => (
                   <Button
                     key={action.href + action.label}
-                    href={action.href}
+                    href={withBase(action.href)}
                     variant={action.variant ?? 'primary'}
                   >
                     {action.label}
@@ -92,8 +93,8 @@ export function HeroSection({
           ) : image ? (
             <div className="nds-patterns-hero__media" data-hero-visual="">
               <img
-                src={image.src}
-                srcSet={image.srcSet}
+                src={withBase(image.src)}
+                srcSet={withBaseSrcSet(image.srcSet)}
                 sizes="(min-width: 768px) 50vw, 100vw"
                 alt={image.alt}
                 width={image.width}
@@ -114,8 +115,8 @@ export function HeroSection({
       {image ? (
         <div className="nds-patterns-hero__backdrop">
           <img
-            src={image.src}
-            srcSet={image.srcSet}
+            src={withBase(image.src)}
+            srcSet={withBaseSrcSet(image.srcSet)}
             sizes="100vw"
             alt={image.alt}
             width={image.width}
@@ -145,7 +146,7 @@ export function HeroSection({
               {actions.map((action) => (
                 <Button
                   key={action.href + action.label}
-                  href={action.href}
+                  href={withBase(action.href)}
                   variant={action.variant ?? 'primary'}
                 >
                   {action.label}

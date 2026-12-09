@@ -1,4 +1,5 @@
 import { Button } from '@nigerian-design-system/react';
+import { withBase } from './basePath';
 import { REPO_URL } from './config';
 import { SiteLayout } from './SiteLayout';
 
@@ -12,7 +13,7 @@ export function NotFound() {
             The template, pattern, skill, or service route you requested does not exist in this showcase.
           </p>
           <div className="site-hero__actions">
-            <Button href="/" variant="primary">
+            <Button href={withBase('/')} variant="primary">
               Back to all templates
             </Button>
             <Button href={REPO_URL} variant="outline" target="_blank" rel="noopener noreferrer">

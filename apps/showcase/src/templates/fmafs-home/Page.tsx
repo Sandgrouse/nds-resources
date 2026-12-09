@@ -1,4 +1,5 @@
 import { Badge, Button, Card } from '@nigerian-design-system/react';
+import { withBase, withBaseSrcSet } from '../../site/basePath';
 import {
   FaqSection,
   HeroSection,
@@ -50,8 +51,8 @@ export default function FmafsHomePage() {
         <div className="nds-container fmafs-spotlight" data-animate="reveal">
           <div className="fmafs-spotlight__media">
             <img
-              src={fmafsFarmerSpotlight.image.src}
-              srcSet={fmafsFarmerSpotlight.image.srcSet}
+              src={withBase(fmafsFarmerSpotlight.image.src)}
+              srcSet={withBaseSrcSet(fmafsFarmerSpotlight.image.srcSet)}
               sizes="(min-width: 768px) 50vw, 100vw"
               alt={fmafsFarmerSpotlight.image.alt}
               width={fmafsFarmerSpotlight.image.width}
@@ -67,10 +68,10 @@ export default function FmafsHomePage() {
             </h2>
             <p className="nds-patterns-section-intro">{fmafsFarmerSpotlight.body}</p>
             <div className="nds-patterns-hero__actions">
-              <Button href={fmafsFarmerSpotlight.cta.href} variant="primary">
+              <Button href={withBase(fmafsFarmerSpotlight.cta.href)} variant="primary">
                 {fmafsFarmerSpotlight.cta.label}
               </Button>
-              <Button href={fmafsFarmerSpotlight.secondary.href} variant="outline">
+              <Button href={withBase(fmafsFarmerSpotlight.secondary.href)} variant="outline">
                 {fmafsFarmerSpotlight.secondary.label}
               </Button>
             </div>
@@ -108,10 +109,10 @@ export default function FmafsHomePage() {
             {fmafsProgrammes.map((prog) => (
               <div key={prog.title} className="nds-patterns-card-slot" data-animate-item="">
                 <Card
-                  href={prog.href}
+                  href={withBase(prog.href)}
                   title={prog.title}
                   body={prog.body}
-                  imageSrc={prog.imageSrc}
+                  imageSrc={prog.imageSrc ? withBase(prog.imageSrc) : undefined}
                   imageAlt={prog.imageAlt}
                   headingLevel={3}
                 />
@@ -174,7 +175,7 @@ export default function FmafsHomePage() {
           <ul className="fmafs-agencies-grid" data-animate="stagger">
             {fmafsAgencies.map((agency) => (
               <li key={agency.name} className="fmafs-agency-item" data-animate-item="">
-                <a className="nds-link nds-link--md nds-link--standalone" href={agency.href}>
+                <a className="nds-link nds-link--md nds-link--standalone" href={withBase(agency.href)}>
                   {agency.name}
                 </a>
                 <p className="fmafs-agency-role">{agency.role}</p>

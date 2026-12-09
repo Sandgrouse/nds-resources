@@ -27,6 +27,7 @@ import {
 import { Badge, Breadcrumb, Button, Card } from '@nigerian-design-system/react';
 import resourcesData from '../../../../resources/resources.json';
 import { OfficialAndroidIcon, OfficialAppleIcon } from '../patterns';
+import { withBase } from './basePath';
 import { REPO_URL } from './config';
 import { SiteLayout } from './SiteLayout';
 
@@ -88,7 +89,7 @@ function renderResourceCard(item: ResourceEntry, headingLevel: 2 | 3) {
             {isOfficial ? (
               <span className="site-badge-official">
                 <img
-                  src="/images/coat-of-arms.png"
+                  src={withBase('/images/coat-of-arms.png')}
                   alt=""
                   width={16}
                   height={14}
@@ -127,7 +128,7 @@ export function ResourcesPage() {
     <SiteLayout accent="green">
       <section className="site-section" aria-labelledby="resources-page-heading">
         <div className="nds-container site-detail-stack">
-          <Breadcrumb items={[{ label: 'Home', href: '/' }]} current="Resources & icons" />
+          <Breadcrumb items={[{ label: 'Home', href: withBase('/') }]} current="Resources & icons" />
 
           <div className="site-detail-header" data-animate="reveal">
             <Badge label={`${resources.length} indexed resources`} variant="info" />
@@ -176,7 +177,7 @@ export function ResourcesPage() {
             <section className="site-resource-group" aria-labelledby="official-resources-heading">
               <header className="site-resource-group__header" data-animate="reveal">
                 <img
-                  src="/images/coat-of-arms.png"
+                  src={withBase('/images/coat-of-arms.png')}
                   alt=""
                   width={36}
                   height={31}

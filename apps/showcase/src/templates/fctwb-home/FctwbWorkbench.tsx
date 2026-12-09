@@ -14,6 +14,7 @@ import {
   TextInput,
   Textarea,
 } from '@nigerian-design-system/react';
+import { withBase } from '../../site/basePath';
 
 export type WorkbenchTabId = 'calculator' | 'meter' | 'validate' | 'report';
 
@@ -255,7 +256,7 @@ export function FctwbWorkbench({ activeTab: controlledTab, onSelectTab }: FctwbW
                         standing charge) — confirm official billing rates on your FCT Water Board statement.
                       </p>
                       <div className="fctwb-calc-result__actions">
-                        <Button href="/templates/fctwb-home/service/pay-bill" variant="primary" size="sm">
+                        <Button href={withBase('/templates/fctwb-home/service/pay-bill')} variant="primary" size="sm">
                           Proceed to pay bill
                         </Button>
                         <Button

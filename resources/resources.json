@@ -90,7 +90,7 @@
   {
     "name": "FMAFS Homepage Template",
     "type": "template",
-    "url": "https://github.com/OWNER/nds-resources/tree/main/apps/showcase/src/templates/fmafs-home",
+    "url": "https://github.com/Sandgrouse/nds-resources/tree/main/apps/showcase/src/templates/fmafs-home",
     "author": "NDS Resources contributors",
     "license": "MIT",
     "description": "Data-led homepage template redesigning the Federal Ministry of Agriculture and Food Security with PhotoInfographic sections."
@@ -98,7 +98,7 @@
   {
     "name": "FCT Water Board Homepage Template",
     "type": "template",
-    "url": "https://github.com/OWNER/nds-resources/tree/main/apps/showcase/src/templates/fctwb-home",
+    "url": "https://github.com/Sandgrouse/nds-resources/tree/main/apps/showcase/src/templates/fctwb-home",
     "author": "NDS Resources contributors",
     "license": "MIT",
     "description": "Task-first utility portal template redesigning the FCT Water Board with a 24/7 emergency banner, quick tasks, and district supply status."
@@ -106,7 +106,7 @@
   {
     "name": "nds-builder Agent Skill",
     "type": "skill",
-    "url": "https://github.com/OWNER/nds-resources/tree/main/skills/nds-builder",
+    "url": "https://github.com/Sandgrouse/nds-resources/tree/main/skills/nds-builder",
     "author": "NDS Resources contributors",
     "license": "MIT",
     "description": "AI coding agent skill for Claude Code, Cursor, Codex, and Antigravity backed by all 38 NDS component specs."

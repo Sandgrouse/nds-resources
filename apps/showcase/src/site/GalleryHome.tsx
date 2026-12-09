@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Books, Layout, Robot } from '@phosphor-icons/react';
 import { Badge, Button, Card, Link as NdsLink } from '@nigerian-design-system/react';
 import { templates } from '../templates/registry';
+import { withBase } from './basePath';
 import { REPO_URL } from './config';
 import { SiteLayout } from './SiteLayout';
 
@@ -35,10 +36,10 @@ export function GalleryHome() {
             <Button href="#templates" variant="primary">
               Browse templates
             </Button>
-            <Button href="/patterns" variant="secondary">
+            <Button href={withBase('/patterns')} variant="secondary">
               Explore patterns
             </Button>
-            <Button href="/skills/nds-builder" variant="outline">
+            <Button href={withBase('/skills/nds-builder')} variant="outline">
               Agent skill
             </Button>
           </div>
@@ -60,11 +61,11 @@ export function GalleryHome() {
             {templates.map((tpl) => (
               <div key={tpl.slug} className="site-card-slot" data-animate-item="">
                 <Card
-                  href={`/templates/${tpl.slug}`}
+                  href={withBase(`/templates/${tpl.slug}`)}
                   title={tpl.name}
                   caption={tpl.organisation}
                   body={tpl.summary}
-                  imageSrc={tpl.thumbnail}
+                  imageSrc={withBase(tpl.thumbnail)}
                   imageAlt={`${tpl.name} template preview`}
                   imageRatio="16:9"
                   headingLevel={3}
@@ -89,7 +90,7 @@ export function GalleryHome() {
           <div className="site-grid--3" data-animate="stagger">
             <div className="site-card-slot" data-animate-item="">
               <Card
-                href="/patterns"
+                href={withBase('/patterns')}
                 title="Page & section patterns"
                 caption={
                   <span className="nds-patterns-task-icon" aria-hidden="true">
@@ -102,7 +103,7 @@ export function GalleryHome() {
             </div>
             <div className="site-card-slot" data-animate-item="">
               <Card
-                href="/skills/nds-builder"
+                href={withBase('/skills/nds-builder')}
                 title="nds-builder agent skill"
                 caption={
                   <span className="nds-patterns-task-icon" aria-hidden="true">
@@ -115,7 +116,7 @@ export function GalleryHome() {
             </div>
             <div className="site-card-slot" data-animate-item="">
               <Card
-                href="/resources"
+                href={withBase('/resources')}
                 title="Community resource directory"
                 caption={
                   <span className="nds-patterns-task-icon" aria-hidden="true">

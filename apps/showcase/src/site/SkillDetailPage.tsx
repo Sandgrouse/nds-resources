@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { Badge, Breadcrumb, Button } from '@nigerian-design-system/react';
+import { withBase } from './basePath';
 import { REPO_URL } from './config';
 import { NotFound } from './NotFound';
 import { SiteLayout } from './SiteLayout';
@@ -72,8 +73,8 @@ export function SkillDetailPage() {
         <div className="nds-container site-detail-stack">
           <Breadcrumb
             items={[
-              { label: 'Home', href: '/' },
-              { label: 'Agent skills', href: '/skills' },
+              { label: 'Home', href: withBase('/') },
+              { label: 'Agent skills', href: withBase('/skills') },
             ]}
             current={skill.name}
           />
@@ -94,7 +95,7 @@ export function SkillDetailPage() {
               >
                 View skill files on GitHub
               </Button>
-              <Button href="/patterns" variant="outline">
+              <Button href={withBase('/patterns')} variant="outline">
                 Preview composed patterns
               </Button>
             </div>
