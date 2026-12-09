@@ -110,5 +110,21 @@
     "author": "NDS Resources contributors",
     "license": "MIT",
     "description": "AI coding agent skill for Claude Code, Cursor, Codex, and Antigravity backed by all 38 NDS component specs."
+  },
+  {
+    "name": "Nigerian Design System — Community Figma Kit",
+    "type": "figma",
+    "url": "https://www.figma.com/community/file/1711848965376680472/nigerian-design-system",
+    "author": "Figma Community contributor",
+    "license": "Figma Community",
+    "description": "Community Figma component library and design tokens for prototyping Nigerian ministry and agency interfaces with the Nigerian Design System."
+  },
+  {
+    "name": "0d-fako/nigerian-design-system-skill",
+    "type": "skill",
+    "url": "https://github.com/0d-fako/nigerian-design-system-skill",
+    "author": "Olumide D. Fakorede (0d-fako)",
+    "license": "MIT",
+    "description": "Unofficial agent skill teaching coding agents all 35 NDS components, 3 patterns, React/HTML/WordPress prop differences, and a built-in nds-check site validator."
   }
 ]

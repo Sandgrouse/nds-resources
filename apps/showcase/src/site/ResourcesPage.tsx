@@ -74,7 +74,7 @@ const MISSING_ICONS: MissingIconSpec[] = [
   { id: 'nds-icon-apple-logo', phosphorName: 'Apple brand mark', category: 'Mobile', useCase: 'App Store download button', icon: <OfficialAppleIcon /> },
 ];
 
-const FILTER_TYPES = ['all', 'official', 'template', 'skill'] as const;
+const FILTER_TYPES = ['all', 'official', 'figma', 'template', 'skill'] as const;
 
 function renderResourceCard(item: ResourceEntry, headingLevel: 2 | 3) {
   const isOfficial = item.type === 'official';

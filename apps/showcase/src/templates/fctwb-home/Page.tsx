@@ -1,6 +1,10 @@
+import { useState } from 'react';
 import {
   Calculator,
+  CheckCircle,
+  Compass,
   Drop,
+  Eye,
   Gauge,
   PhoneCall,
   Plant,
@@ -16,20 +20,24 @@ import {
   HeroSection,
   ImpactFigures,
   InfographicFigure,
+  LeadershipSection,
   NewsList,
   OfficeLocation,
   OfficialAndroidIcon,
   OfficialAppleIcon,
   PageShell,
+  PhotoInfographic,
   StorySteps,
   TaskGrid,
 } from '../../patterns';
 import {
   fctwbAbout,
+  fctwbAppShowcase,
   fctwbDistrictStatus,
   fctwbFaqs,
   fctwbHero,
   fctwbImpact,
+  fctwbLeadership,
   fctwbNews,
   fctwbOffice,
   fctwbQuickActions,
@@ -37,8 +45,10 @@ import {
   fctwbTasks,
   fctwbUtilityServices,
   fctwbWaterInfographic,
+  fctwbWaterJourneyInfographic,
   fctwbWaterSavingSteps,
 } from './content';
+import { FctwbWorkbench, type WorkbenchTabId } from './FctwbWorkbench';
 import './styles.css';
 
 const TASK_ICONS = [
@@ -58,6 +68,8 @@ const STEP_ICONS = [
 ];
 
 export default function FctwbHomePage() {
+  const [workbenchTab, setWorkbenchTab] = useState<WorkbenchTabId>('calculator');
+
   const tasksWithIcons = fctwbTasks.map((task, idx) => ({
     ...task,
     icon: TASK_ICONS[idx],
@@ -107,6 +119,14 @@ export default function FctwbHomePage() {
                 {act.label}
               </Button>
             ))}
+            <Button
+              href="#self-service"
+              variant="outline"
+              size="sm"
+              onClick={() => setWorkbenchTab('calculator')}
+            >
+              Consumption calculator
+            </Button>
           </div>
         </div>
       </HeroSection>
@@ -118,6 +138,10 @@ export default function FctwbHomePage() {
         tasks={tasksWithIcons}
         columns={3}
       />
+
+      <FctwbWorkbench activeTab={workbenchTab} onSelectTab={setWorkbenchTab} />
+
+      <PhotoInfographic {...fctwbWaterJourneyInfographic} />
 
       <section
         id="services"
@@ -204,32 +228,28 @@ export default function FctwbHomePage() {
 
       <ImpactFigures {...fctwbImpact} />
 
-      <NewsList
-        id="news"
-        heading="News, notices, and water advisories"
-        intro="Planned maintenance schedules, billing guides, and water quality updates."
-        items={fctwbNews}
-      />
-
-      <StorySteps
-        id="save-water"
-        heading="Save water at home"
-        intro="Simple daily habits that keep household water bills lower and protect FCT reservoirs."
-        steps={stepsWithIcons}
-      />
-
-      <section id="about" aria-labelledby="app-promo-heading" className="nds-patterns-section">
-        <div className="nds-container fctwb-two-col" data-animate="stagger">
-          <div className="fctwb-promo-card" data-animate-item="">
+      <section
+        id="mobile-app"
+        aria-labelledby="app-promo-heading"
+        className="nds-patterns-section fctwb-app-band"
+      >
+        <div className="nds-container fctwb-app-showcase" data-animate="reveal">
+          <div className="fctwb-app-showcase__copy">
             <div>
-              <Badge label="FCT Waterboard Mobile App" variant="info" />
+              <Badge label={fctwbAppShowcase.badge} variant="info" />
             </div>
             <h2 id="app-promo-heading" className="nds-patterns-section-title">
-              Manage your water account on the go
+              {fctwbAppShowcase.heading}
             </h2>
-            <p className="nds-patterns-section-intro">
-              View monthly bills, validate RRR receipts, and log burst-pipe locations directly from your phone.
-            </p>
+            <p className="nds-patterns-section-intro">{fctwbAppShowcase.lead}</p>
+            <ul className="fctwb-app-highlights">
+              {fctwbAppShowcase.highlights.map((point) => (
+                <li key={point} className="fctwb-app-highlights__item">
+                  <CheckCircle size={20} weight="fill" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
             <div className="nds-patterns-hero__actions">
               <Button href="/templates/fctwb-home/service/online-account" variant="primary">
                 <span className="fctwb-app-btn-label">
@@ -246,20 +266,71 @@ export default function FctwbHomePage() {
             </div>
           </div>
 
-          <div className="fctwb-about-card" data-animate-item="">
-            <h2 className="fctwb-about-card__title">About the FCT Water Board</h2>
-            <p>
-              <strong>Acting General Manager:</strong> {fctwbAbout.actingGm}
-            </p>
-            <p>
-              <strong>Vision:</strong> {fctwbAbout.vision}
-            </p>
-            <p>
-              <strong>Mission:</strong> {fctwbAbout.mission}
-            </p>
+          <div className="fctwb-app-showcase__media">
+            <img
+              src={fctwbAppShowcase.image.src}
+              srcSet={fctwbAppShowcase.image.srcSet}
+              sizes="(min-width: 768px) 48vw, 100vw"
+              alt={fctwbAppShowcase.image.alt}
+              width={fctwbAppShowcase.image.width}
+              height={fctwbAppShowcase.image.height}
+              loading="lazy"
+              decoding="async"
+              className="fctwb-app-showcase__img"
+            />
           </div>
         </div>
       </section>
+
+      <section id="about" aria-labelledby="about-heading" className="nds-patterns-section nds-patterns-section--subtle">
+        <div className="nds-container">
+          <header className="nds-patterns-section-header" data-animate="reveal">
+            <h2 id="about-heading" className="nds-patterns-section-title">
+              {fctwbAbout.heading}
+            </h2>
+            <p className="nds-patterns-section-intro">{fctwbAbout.overview}</p>
+          </header>
+
+          <div className="fctwb-about-grid" data-animate="stagger">
+            <article className="fctwb-statement-card" data-animate-item="">
+              <div className="fctwb-statement-card__head">
+                <Eye size={24} weight="fill" className="fctwb-statement-card__icon" aria-hidden="true" />
+                <h3 className="fctwb-statement-card__title">Vision statement</h3>
+              </div>
+              <p className="fctwb-statement-card__body">{fctwbAbout.vision}</p>
+            </article>
+
+            <article className="fctwb-statement-card" data-animate-item="">
+              <div className="fctwb-statement-card__head">
+                <Compass size={24} weight="fill" className="fctwb-statement-card__icon" aria-hidden="true" />
+                <h3 className="fctwb-statement-card__title">Mission statement</h3>
+              </div>
+              <p className="fctwb-statement-card__body">{fctwbAbout.mission}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <LeadershipSection
+        id="leadership"
+        heading="Board leadership & operations"
+        lead="Led by the Acting General Manager; replace directorate placeholders with verified officials before publishing."
+        people={fctwbLeadership}
+      />
+
+      <NewsList
+        id="news"
+        heading="News, notices, and water advisories"
+        intro="Planned maintenance schedules, billing guides, and water quality updates."
+        items={fctwbNews}
+      />
+
+      <StorySteps
+        id="save-water"
+        heading="Save water at home"
+        intro="Simple daily habits that keep household water bills lower and protect FCT reservoirs."
+        steps={stepsWithIcons}
+      />
 
       <FaqSection
         id="faq"

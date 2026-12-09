@@ -2,8 +2,10 @@ import type {
   FaqItem,
   HeroSectionProps,
   ImpactFiguresProps,
+  LeadershipPerson,
   NewsItem,
   OfficeLocationProps,
+  PhotoInfographicProps,
   StoryStepItem,
   TaskItem,
 } from '../../patterns';
@@ -362,6 +364,68 @@ export const fctwbImpact: ImpactFiguresProps = {
   source: 'Sample data for demonstration — replace with official figures.',
 };
 
+export const fctwbWaterJourneyInfographic: PhotoInfographicProps = {
+  id: 'water-journey',
+  heading: 'From Lower Usuma Dam to your tap',
+  intro: 'Five quality-controlled infrastructure stages bring treated potable water from raw catchment reservoirs to homes and businesses across Abuja.',
+  layout: 'stacked',
+  image: {
+    src: '/templates/fctwb-home/info-water-journey-1600.webp',
+    srcSet:
+      '/templates/fctwb-home/info-water-journey-800.webp 800w, /templates/fctwb-home/info-water-journey-1600.webp 1600w',
+    width: 1600,
+    height: 1200,
+  },
+  callouts: [
+    {
+      value: '01',
+      label: 'Catchment dam',
+      detail: 'Lower Usuma & Gurara raw storage',
+      x: 15,
+      y: 22,
+      align: 'center',
+      tone: 'dark',
+    },
+    {
+      value: '02',
+      label: 'Filtration basins',
+      detail: 'Sedimentation & WHO chlorination',
+      x: 34,
+      y: 72,
+      align: 'center',
+      tone: 'light',
+    },
+    {
+      value: '03',
+      label: 'Laboratory audits',
+      detail: 'Routine turbidity & pH verification',
+      x: 53,
+      y: 24,
+      align: 'center',
+      tone: 'accent',
+    },
+    {
+      value: '04',
+      label: 'District storage',
+      detail: 'Elevated tanks & zonal boosters',
+      x: 74,
+      y: 20,
+      align: 'center',
+      tone: 'dark',
+    },
+    {
+      value: '05',
+      label: 'Metered delivery',
+      detail: '145,000+ connected properties',
+      x: 86,
+      y: 82,
+      align: 'right',
+      tone: 'accent',
+    },
+  ],
+  source: 'Sample infrastructure illustration for template demonstration.',
+};
+
 export const fctwbNews: NewsItem[] = [
   {
     title: 'Planned valve maintenance in Kubwa Phase 3 this weekend',
@@ -369,6 +433,12 @@ export const fctwbNews: NewsItem[] = [
     summary: 'Sample news item: Engineers will replace a trunk valve between 8:00 am and 4:00 pm; tanker support is available.',
     href: '/templates/fctwb-home/service/report-leak',
     tag: 'Sample notice',
+    image: {
+      src: '/templates/fctwb-home/news-valve-800.webp',
+      alt: 'Municipal steel water pipeline valve and industrial fittings during maintenance',
+      width: 800,
+      height: 500,
+    },
   },
   {
     title: 'How to verify your RRR before paying your monthly water bill',
@@ -376,6 +446,12 @@ export const fctwbNews: NewsItem[] = [
     summary: 'Sample news item: Use the official validation portal to confirm your account mapping and prevent payment delays.',
     href: '/templates/fctwb-home/service/validate-rrr',
     tag: 'Sample guide',
+    image: {
+      src: '/templates/fctwb-home/news-billing-800.webp',
+      alt: 'Resident checking utility account billing and payment reference on a smartphone',
+      width: 800,
+      height: 500,
+    },
   },
   {
     title: 'Water quality monitoring report published for Lower Usuma treatment phases',
@@ -383,6 +459,12 @@ export const fctwbNews: NewsItem[] = [
     summary: 'Sample news item: Routine laboratory audits confirm turbidity and chlorine residuals remain within national standards.',
     href: '/templates/fctwb-home/service/validate-account',
     tag: 'Sample report',
+    image: {
+      src: '/templates/fctwb-home/news-lab-800.webp',
+      alt: 'Clean laboratory flasks used to test treated drinking water samples',
+      width: 800,
+      height: 500,
+    },
   },
 ];
 
@@ -405,13 +487,68 @@ export const fctwbWaterSavingSteps: StoryStepItem[] = [
   },
 ];
 
+export const fctwbAppShowcase = {
+  badge: 'FCT Waterboard Mobile App',
+  heading: 'Manage your water account anywhere on the go',
+  lead: 'The FCT Waterboard mobile app puts self-service billing, instant Remita RRR checks, consumption tracking, and street-leak GPS reporting in your pocket.',
+  highlights: [
+    'View monthly statements and track cubic-metre usage over time',
+    'Generate and verify RRR payment codes with instant digital receipts',
+    'Pin burst pipes or low-pressure areas directly for Area 3 field teams',
+  ],
+  image: {
+    src: '/templates/fctwb-home/mobile-app-mockup-1200.webp',
+    srcSet:
+      '/templates/fctwb-home/mobile-app-mockup-800.webp 800w, /templates/fctwb-home/mobile-app-mockup-1200.webp 1200w',
+    alt: 'Studio mockup of a smartphone showing the FCT Water Board blue-and-white utility dashboard app',
+    width: 1200,
+    height: 900,
+  },
+};
+
 export const fctwbAbout = {
+  heading: 'Committed to delivering excellent service',
+  overview:
+    'The Federal Capital Territory Water Board oversees sustainable, equitable access to safe potable water across Abuja municipal districts and satellite towns — working continuously with communities and engineering teams to meet growing urban demand.',
   actingGm: 'Mrs. Chinyere Elechi Arayi',
   vision:
     'To be a world-class water utility which is consistent in excellent service delivery and uncompromising in the quality of its product — potable water.',
   mission:
     'To provide the residents of the Federal Capital Territory with potable water using the best of industry technology and a highly skilled workforce to provide exceptional services.',
 };
+
+export const fctwbLeadership: LeadershipPerson[] = [
+  {
+    name: 'Mrs. Chinyere Elechi Arayi',
+    role: 'Acting General Manager, FCT Water Board',
+    badge: 'FCTWB',
+    href: '#about',
+    photo: {
+      src: '/templates/fctwb-home/leader-gm-400.webp',
+      alt: 'Sample executive placeholder portrait for the Acting General Manager',
+    },
+  },
+  {
+    name: 'Head of Operations & Treatment',
+    role: 'Production, Lower Usuma Dam & Distribution Mains',
+    badge: 'Sample · Placeholder',
+    href: '#services',
+    photo: {
+      src: '/templates/fctwb-home/leader-ops-400.webp',
+      alt: 'Sample placeholder portrait for Operations and Treatment directorate',
+    },
+  },
+  {
+    name: 'Head of Commercial & Customer Care',
+    role: 'Billing, Metering & 24/7 Emergency Desk',
+    badge: 'Sample · Placeholder',
+    href: '#self-service',
+    photo: {
+      src: '/templates/fctwb-home/leader-comm-400.webp',
+      alt: 'Sample placeholder portrait for Commercial and Customer Care directorate',
+    },
+  },
+];
 
 export const fctwbFaqs: FaqItem[] = [
   {

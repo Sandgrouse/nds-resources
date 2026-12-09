@@ -29,5 +29,8 @@ describe('Community resources catalog (resources/resources.json)', () => {
       expect(item.license.trim().length).toBeGreaterThan(0);
       expect(item.description.trim().length).toBeGreaterThan(0);
     }
+
+    expect(names.has('Nigerian Design System — Community Figma Kit')).toBe(true);
+    expect(names.has('0d-fako/nigerian-design-system-skill')).toBe(true);
   });
 });

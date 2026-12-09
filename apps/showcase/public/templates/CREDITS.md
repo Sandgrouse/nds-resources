@@ -27,6 +27,8 @@ All images in `apps/showcase/public/templates/` are optimized WebP assets for de
 ## `fctwb-home`
 
 - `info-water-system-1600.webp`, `info-water-system-800.webp`: AI-generated text-free 3D isometric water supply diorama render for demonstration.
+- `info-water-journey-1600.webp`, `info-water-journey-800.webp`: AI-generated text-free 3D 5-stage municipal water journey strip render for demonstration.
+- `mobile-app-mockup-1200.webp`, `mobile-app-mockup-800.webp`: AI-generated smartphone app showcase render for demonstration.
 - `impact-treatment-400.webp`, `impact-meters-400.webp`, `impact-response-400.webp`, `impact-districts-400.webp`: AI-generated text-free 3D miniature diorama renders for demonstration.
 - `hero-1600.webp`, `hero-800.webp`: AI-generated placeholder imagery for demonstration.
 - `treatment-plant-800.webp`: AI-generated placeholder imagery for demonstration.
@@ -35,3 +37,9 @@ All images in `apps/showcase/public/templates/` are optimized WebP assets for de
 - `connection-800.webp`: Photo by [Compagnons](https://unsplash.com/@sigmund) on [Unsplash](https://unsplash.com/photos/4CNNH2KEjhc) (Unsplash License).
 - `borehole-800.webp`: Photo by [Herbert Goetsch](https://unsplash.com/@hg_photo) on [Unsplash](https://unsplash.com/photos/woy8U7SnWCo) (Unsplash License).
 - `raw-water-800.webp`: Photo by [Anudeep Panja](https://unsplash.com/@anudeeppanja) on [Unsplash](https://unsplash.com/photos/DMunfH6XzrM) (Unsplash License).
+- `news-valve-800.webp`: Photo by [Jahhid Fitrah Alamsyah](https://unsplash.com/@jafsyah14) on [Unsplash](https://unsplash.com/photos/M-9y7WUdH4k) (Unsplash License).
+- `news-billing-800.webp`: Photo by [Ninthgrid](https://unsplash.com/@ninthgrid_) on [Unsplash](https://unsplash.com/photos/aCAxMbGlr2A) (Unsplash License).
+- `news-lab-800.webp`: Photo by [RephiLe water](https://unsplash.com/@revolution_in_filtration) on [Unsplash](https://unsplash.com/photos/cuqp2Jzz_lY) (Unsplash License).
+- `leader-gm-400.webp`: Sample placeholder portrait by [Etty Fidele](https://unsplash.com/@fideletty) on [Unsplash](https://unsplash.com/photos/AzVexpHvuKY) (Unsplash License).
+- `leader-ops-400.webp`: Sample placeholder portrait by [Christian Agbede](https://unsplash.com/@chriscreations__) on [Unsplash](https://unsplash.com/photos/bU3CMH5m2og) (Unsplash License).
+- `leader-comm-400.webp`: Sample placeholder portrait by [Emediong Umoh](https://unsplash.com/@official_umoh) on [Unsplash](https://unsplash.com/photos/WO8CsZmBfDo) (Unsplash License).

@@ -61,6 +61,15 @@ export function SkillsPage() {
             </div>
             <div className="site-card-slot" data-animate-item="">
               <Card
+                href="https://github.com/0d-fako/nigerian-design-system-skill"
+                title="0d-fako/nigerian-design-system-skill"
+                caption="Community skill · MIT · Olumide D. Fakorede (0d-fako)"
+                body="Unofficial agent skill covering 35 NDS components, 3 patterns, React/HTML/WordPress prop differences, lookalike site guardrails, and a built-in nds-check site validator."
+                headingLevel={3}
+              />
+            </div>
+            <div className="site-card-slot" data-animate-item="">
+              <Card
                 href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
                 title="Contribute a new skill"
                 caption="Open for PRs"
