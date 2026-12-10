@@ -11,6 +11,7 @@
     "typecheck": "pnpm --filter showcase typecheck",
     "lint": "pnpm --filter showcase lint",
     "skills:build": "node scripts/build-skill-references.mjs",
+    "llms:build": "node scripts/build-llms-txt.mjs",
     "resources:render": "node scripts/render-resources.mjs"
   },
   "engines": {

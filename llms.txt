@@ -1,0 +1,53 @@
+# NDS Resources
+
+> Open-source React templates, composed patterns, AI agent skills, and machine-readable component specs for the Nigerian Design System (https://www.design.gov.ng/). Community project, not affiliated with NITDA or the Federal Government of Nigeria.
+
+Key non-negotiable rules for AI coding agents building or auditing NDS interfaces:
+
+- Install `@nigerian-design-system/react` and `@nigerian-design-system/styles`; import styles once before custom CSS.
+- Keep official `.nds-*` classes untouched; style custom sections strictly with `--nds-*` CSS custom properties.
+- Valid `--nds-spacing-*` scale steps: `0`, `100`, `150`, `200`, `250`, `300`, `400`, `500`, `600`, `800`, `1000`, `025`, `050`, `075`.
+- Place the skip link (`href="#main-content"`) as the first focusable element, followed by `<Banner type="official" />`, responsive `<Header device={isMobile ? "mobile" : "desktop"}>`, single `<main id="main-content">` with one `<h1>`, and `<Footer>`.
+- NDS `Header` does not switch automatically on resize; toggle `device="mobile"` below `1024px`.
+
+## Full Machine-Readable Spec Bundle
+
+- [llms-full.txt](https://sandgrouse.github.io/nds-resources/llms-full.txt): Single-file context containing all 38 NDS component specs, design tokens CSS variables, composed patterns, nds-builder & nds-auditor guidance, and community resources.
+
+## AI Agent Skills
+
+- [nds-builder Skill Guide](https://sandgrouse.github.io/nds-resources/skills/nds-builder): Build compliant Nigerian MDA web pages ([SKILL.md](https://raw.githubusercontent.com/Sandgrouse/nds-resources/main/skills/nds-builder/SKILL.md)).
+- [nds-auditor Skill Guide](https://sandgrouse.github.io/nds-resources/skills/nds-auditor): Audit live MDA URLs or codebases and migrate to NDS with `@nigerian-design-system/a11y-tests` ([SKILL.md](https://raw.githubusercontent.com/Sandgrouse/nds-resources/main/skills/nds-auditor/SKILL.md)).
+- [NDS Component Specs Reference](https://raw.githubusercontent.com/Sandgrouse/nds-resources/main/skills/nds-builder/references/components.md): Generated reference for all 38 official components.
+- [Legacy MDA Anti-Patterns](https://raw.githubusercontent.com/Sandgrouse/nds-resources/main/skills/nds-builder/references/anti-patterns.md): Common legacy ministry website defects and compliant NDS fixes.
+- [Legacy to NDS Migration Map](https://raw.githubusercontent.com/Sandgrouse/nds-resources/main/skills/nds-auditor/references/migration-map.md): Mapping of 15 legacy UI patterns to NDS React components and patterns.
+
+## Live MDA Templates
+
+- [Federal Ministry of Agriculture & Food Security (fmafs-home)](https://sandgrouse.github.io/nds-resources/templates/fmafs-home): Data-led ministry homepage with 3D farmland infographics and audience tasks ([source](https://github.com/Sandgrouse/nds-resources/tree/main/apps/showcase/src/templates/fmafs-home)).
+- [FCT Water Board (fctwb-home)](https://sandgrouse.github.io/nds-resources/templates/fctwb-home): Utility portal with 24/7 emergency banner, interactive water consumption calculator, meter form, and mobile app showcase ([source](https://github.com/Sandgrouse/nds-resources/tree/main/apps/showcase/src/templates/fctwb-home)).
+
+## Composed Patterns
+
+- [Live Pattern Library](https://sandgrouse.github.io/nds-resources/patterns): Interactive previews of all 10 composed React page patterns.
+- [PageShell](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/PageShell.tsx): Mandatory landmark wrapper with skip link, official Banner, responsive Header, main#main-content, Footer, and CookieBanner.
+- [HeroSection](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/HeroSection.tsx): Split or overlay hero supporting photography, InfographicFigure, stat callouts, and task search bars.
+- [ImpactFigures](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/ImpactFigures.tsx): Renders NDS KeyFigures or 2-column metric cards paired with 3D mini-infographic renders and source notes.
+- [PhotoInfographic](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/PhotoInfographic.tsx): Text-free 3D/photo imagery paired with semantic HTML callouts that collapse into a readable grid on mobile.
+- [TaskGrid](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/TaskGrid.tsx): Citizen task-first entry grid using clickable NDS Card components with icons or images.
+- [StorySteps](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/StorySteps.tsx): Ordered guidance steps arranged horizontally on desktop and stacked cleanly on mobile.
+- [NewsList](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/NewsList.tsx): Formatted news, press releases, and advisories with Nigeria-formatted dates and category tags.
+- [LeadershipSection](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/LeadershipSection.tsx): Uses official .nds-meet-the-leadership and .nds-person-card markup contracts for officials.
+- [FaqSection](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/FaqSection.tsx): Balanced two-column FAQ split pairing help guidance with the official NDS Accordion component.
+- [OfficeLocation](https://github.com/Sandgrouse/nds-resources/blob/main/apps/showcase/src/patterns/OfficeLocation.tsx): Wraps ContactBlock with email, phones, regional addresses, hours, and OpenStreetMap directions.
+
+## Official NDS Packages & Community Directory
+
+- [Nigerian Design System Official Docs](https://www.design.gov.ng/): Principles, foundations, components, and kits.
+- [@nigerian-design-system/react](https://www.npmjs.com/package/@nigerian-design-system/react): Official React 18/19 component library.
+- [@nigerian-design-system/styles](https://www.npmjs.com/package/@nigerian-design-system/styles): Token-driven framework-agnostic CSS.
+- [@nigerian-design-system/tokens](https://www.npmjs.com/package/@nigerian-design-system/tokens): Design tokens (CSS, SCSS, JS, JSON, PHP).
+- [@nigerian-design-system/component-spec](https://www.npmjs.com/package/@nigerian-design-system/component-spec): Machine-readable schemas for all 38 components.
+- [@nigerian-design-system/a11y-tests](https://www.npmjs.com/package/@nigerian-design-system/a11y-tests): Official axe-core and WCAG contrast verification helpers.
+- [Community Resource Directory](https://sandgrouse.github.io/nds-resources/resources): Filterable catalog of 18 official and community resources ([resources.json](https://raw.githubusercontent.com/Sandgrouse/nds-resources/main/resources/resources.json)).
+- [Proposed Missing MDA Icons](https://raw.githubusercontent.com/Sandgrouse/nds-resources/main/resources/missing-icons.md): Specification of 24 Phosphor Fill icons for public-sector portals.

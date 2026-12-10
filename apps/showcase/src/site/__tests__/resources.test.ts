@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import resources from '../../../../../resources/resources.json';
+import rootLlms from '../../../../../llms.txt?raw';
+import publicLlms from '../../../public/llms.txt?raw';
+import publicFull from '../../../public/llms-full.txt?raw';
 
 const ALLOWED_TYPES = new Set([
   'official',
@@ -32,5 +35,18 @@ describe('Community resources catalog (resources/resources.json)', () => {
 
     expect(names.has('Nigerian Design System — Community Figma Kit')).toBe(true);
     expect(names.has('0d-fako/nigerian-design-system-skill')).toBe(true);
+    expect(names.has('nds-auditor Agent Skill')).toBe(true);
+    expect(names.has('NDS llms.txt & Full Spec Bundle')).toBe(true);
+  });
+
+  it('keeps llms.txt in sync and embeds all 38 component specs plus tokens in llms-full.txt', () => {
+    expect(publicLlms).toBe(rootLlms);
+    expect(rootLlms).toContain('nds-auditor');
+    expect(rootLlms).toContain('llms-full.txt');
+
+    const specHeadings = [...publicFull.matchAll(/^## `[a-z0-9-]+`$/gm)];
+    expect(specHeadings.length).toBe(38);
+    expect(publicFull).toContain('--nds-color-action-primary-default');
+    expect(publicFull).toContain('--nds-spacing-200');
   });
 });

@@ -112,6 +112,22 @@
     "description": "AI coding agent skill for Claude Code, Cursor, Codex, and Antigravity backed by all 38 NDS component specs."
   },
   {
+    "name": "nds-auditor Agent Skill",
+    "type": "skill",
+    "url": "https://github.com/Sandgrouse/nds-resources/tree/main/skills/nds-auditor",
+    "author": "NDS Resources contributors",
+    "license": "MIT",
+    "description": "AI auditing and migration skill with a CLI URL/repo scanner and @nigerian-design-system/a11y-tests verification recipes."
+  },
+  {
+    "name": "NDS llms.txt & Full Spec Bundle",
+    "type": "tool",
+    "url": "https://sandgrouse.github.io/nds-resources/llms.txt",
+    "author": "NDS Resources contributors",
+    "license": "MIT",
+    "description": "Machine-readable llms.txt and llms-full.txt context files generated from all 38 NDS component specs, design tokens, patterns, and audit rules."
+  },
+  {
     "name": "Nigerian Design System — Community Figma Kit",
     "type": "figma",
     "url": "https://www.figma.com/community/file/1711848965376680472/nigerian-design-system",

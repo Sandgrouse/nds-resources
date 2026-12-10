@@ -64,7 +64,7 @@ Preview templates, composed patterns, agent skill docs, and citizen service stub
       <br />
       <strong><a href="https://sandgrouse.github.io/nds-resources/resources">Community Directory &amp; Missing MDA Icons</a></strong>
       <br />
-      Searchable directory of 16 official and community resources marked with Coat of Arms badges, plus 24 proposed MDA icons.
+      Searchable directory of 18 official and community resources marked with Coat of Arms badges, plus 24 proposed MDA icons.
     </td>
   </tr>
 </table>
@@ -176,7 +176,7 @@ Browse every section in the [live pattern library](https://sandgrouse.github.io/
   </tr>
 </table>
 
-## AI Agent Skill (`nds-builder`)
+## AI Agent Skills &amp; `llms.txt`
 
 <p>
   <img src="https://img.shields.io/badge/Claude_Code-Skill-1a1d1f?style=for-the-badge&logo=claude&logoColor=D97757" alt="Claude Code" />
@@ -185,7 +185,9 @@ Browse every section in the [live pattern library](https://sandgrouse.github.io/
   <img src="https://img.shields.io/badge/Antigravity-Skill-1a1d1f?style=for-the-badge&logo=google&logoColor=4285F4" alt="Antigravity" />
 </p>
 
-[`skills/nds-builder`](skills/nds-builder) teaches coding agents how to scaffold MDA websites using all 38 official `@nigerian-design-system/component-spec` schemas without overriding `.nds-*` styles. Read installation commands and component specs on the [live skill page](https://sandgrouse.github.io/nds-resources/skills/nds-builder).
+- **[`nds-builder`](skills/nds-builder)** ([live guide](https://sandgrouse.github.io/nds-resources/skills/nds-builder)): Teaches coding agents to scaffold MDA websites using all 38 official `@nigerian-design-system/component-spec` schemas without altering `.nds-*` styles.
+- **[`nds-auditor`](skills/nds-auditor)** ([live guide](https://sandgrouse.github.io/nds-resources/skills/nds-auditor)): Audits live MDA URLs or codebases with [`audit-nds.mjs`](skills/nds-auditor/scripts/audit-nds.mjs), maps legacy components to NDS, and verifies fixes with `@nigerian-design-system/a11y-tests`.
+- **[`llms.txt`](https://sandgrouse.github.io/nds-resources/llms.txt)** &amp; **[`llms-full.txt`](https://sandgrouse.github.io/nds-resources/llms-full.txt)**: Generated `llmstxt.org` index and single-file spec bundle covering CSS tokens, all 38 components, patterns, and audit rules ([root copy](llms.txt)).
 
 ## Community Resources & Missing Icons
 

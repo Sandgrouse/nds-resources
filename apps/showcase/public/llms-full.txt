@@ -1,0 +1,1193 @@
+# NDS Resources — Complete LLM Context Bundle
+
+> Self-contained context generated from `@nigerian-design-system/component-spec` (38 components), `@nigerian-design-system/tokens`, `nds-resources` skills, patterns, and community directory.
+
+## 1. NDS Builder Guide (`skills/nds-builder`)
+
+# Nigerian Design System (NDS) Builder
+
+Use this skill when building or redesigning Nigerian Ministry, Department, and Agency (MDA) websites or citizen services using the official Nigerian Design System (`https://www.design.gov.ng/`).
+
+## 1. Install & Setup (React)
+
+```bash
+npm install @nigerian-design-system/react @nigerian-design-system/styles
+```
+
+Import the official styles **once** in your app entry (`src/main.tsx`) before any custom CSS:
+
+```tsx
+import '@nigerian-design-system/styles';
+```
+
+Copy the official Nigerian coat of arms (`/images/coat-of-arms.png`) to `public/images/coat-of-arms.png` so `Lockup` and `Footer` resolve it cleanly.
+
+## 2. Mandatory Page Shell
+
+Every federal MDA page MUST follow this landmark order:
+
+1. **Skip link** as the **first focusable element**, targeting `#main-content`.
+2. **Official government banner**: `<Banner type="official" />`.
+3. **Optional site-wide announcement**: `<Banner type="site-wide" message="..." linkHref="..." linkText="..." />`.
+4. **Header**: `<Header device={isMobile ? 'mobile' : 'desktop'} organisation={...} navigationItems={...} showSearch showReportGov />`.
+   - **Critical:** `Header` does NOT switch automatically on viewport resize. You MUST toggle `device="mobile"` vs `"desktop"` using a media query (e.g. `(max-width: 1023px)`).
+5. **Main landmark**: `<main id="main-content" tabIndex={-1}>` containing **exactly one `<h1>`**.
+6. **Footer**: `<Footer layout="columns" size="xl" data={...} />` with agency contact info, legal links, and copyright.
+
+See [references/page-shell.md](references/page-shell.md) for a complete copy-pasteable `PageShell` implementation.
+
+## 3. Component Chooser
+
+Read [references/components.md](references/components.md) for exact props and allowed values across all 38 official NDS components.
+
+| User / Citizen Need | NDS Component or Repo Pattern |
+|---|---|
+| Official top bar or urgent hotline notice | `Banner` (`type="official"` or `type="site-wide"`) |
+| Coat of arms + ministry/agency identity | `Lockup` (or via `Header` `organisation`) |
+| Primary action or link styled as button | `Button` (`variant="primary" \| "secondary" \| "outline"`) |
+| Task-first entry cards or programme cards | `Card` (`href` for clickable cards) |
+| Key metrics with mandatory source line | `KeyFigures` (`ImpactFigures` pattern) |
+| Photo-real 3D data visual with HTML callouts | `PhotoInfographic` pattern (text-free art + HTML `<ul>`) |
+| Ordered step-by-step instructions | `StorySteps` pattern |
+| Service status tags (`Normal`, `Maintenance`) | `Badge` (`variant="success" \| "warning" \| "error"`) |
+| Inline notices or demo disclaimers | `Alert` (`status="info" \| "warning" \| "success" \| "error"`) |
+| Multi-step citizen application flow | `Stepper` + `ErrorSummary` + form inputs |
+| Searchable or tabular public datasets | `DataTable` + `Pagination` + `SearchField` |
+| Frequently asked questions | `Accordion` (`FaqSection` pattern) |
+| Leadership directory | `LeadershipSection` pattern (`.nds-meet-the-leadership` + `.nds-person-card`) |
+| Physical address, hours, and directions | `ContactBlock` (`OfficeLocation` pattern) |
+| Cookie consent | `CookieBanner` (`privacyHref` required) |
+
+## 4. Non-Negotiable Rules
+
+- **Never restyle `.nds-*` classes:** Do not override NDS component CSS rules. When building custom layout sections (heroes, grids, step lists, infographics), use **only** NDS design tokens (`--nds-color-*`, `--nds-spacing-*`, `--nds-typography-*`, `--nds-radius-*`, `--nds-border-width-*`).
+- **Low bandwidth first:** Export photos as WebP (`hero <= 180 KB` at `1600w`, `infographics <= 120 KB` at `1600w`, `cards <= 60 KB` at `800w`). Always set explicit `width`, `height`, and `loading="lazy"` (except hero `fetchPriority="high"`). Lazy-load route pages.
+- **No text baked into images:** Keep AI/3D visuals text-free and render numbers/labels as semantic HTML overlays (`PhotoInfographic`) that collapse to a grid on mobile.
+- **Content standards:** Write in plain English and sentence case (never ALL-CAPS headlines). Put all ministry copy in a dedicated `content.ts` file and label non-public figures as sample data.
+- **Avoid common MDA anti-patterns:** See [references/anti-patterns.md](references/anti-patterns.md) (fixes for news tickers, duplicate menus, captcha popups, missing SSL, and PDF-only info).
+
+## 5. Verification Checklist Before Done
+
+- [ ] Exactly one `<h1>` on the page; skip link (`href="#main-content"`) is the first focusable element.
+- [ ] `Header` switches to `device="mobile"` below `1024px` and `ReportGov` link is visible.
+- [ ] Zero custom overrides of `.nds-*` classes.
+- [ ] All `<img>` elements have `width`, `height`, and `alt` (empty `alt=""` only for decorative imagery inside `aria-hidden` containers).
+- [ ] `axe` accessibility check passes with zero violations.
+- [ ] Mobile (`390px`) and desktop (`1440px`) viewports have zero horizontal overflow.
+
+## 2. NDS Auditor & Migration Guide (`skills/nds-auditor`)
+
+# Nigerian Design System (NDS) Auditor & Migration Skill
+
+Inspect the real HTML, CSS, HTTP headers, or React/HTML source files before reporting any defect. Never invent findings, and never override `.nds-*` component styles to mimic legacy vendor branding.
+
+## Step 1: Run the Automated Scanner
+
+Run the bundled zero-dependency scanner through `node` against a live URL, HTML file, or React/HTML source directory:
+
+```bash
+node scripts/audit-nds.mjs <url-or-file-or-dir>
+node scripts/audit-nds.mjs <url-or-file-or-dir> --json
+```
+
+If auditing from this repository root, pass `skills/nds-auditor/scripts/audit-nds.mjs`. Exit code `1` means one or more **Blocker** defects exist.
+
+## Step 2: Audit Across 7 NDS Compliance Pillars
+
+Classify every verified issue using three severities: **Blocker** (security, accessibility, or broken core contract), **Major** (navigation, mobile layout, performance, or structural NDS violation), and **Minor** (editorial polish or secondary metadata).
+
+| Pillar | What Must Hold True | Common Legacy Failures |
+|---|---|---|
+| **1. Security & Trust** | Valid HTTPS everywhere, zero `http://` mixed assets, `<Banner type="official" />`, Coat of Arms lockup, official copyright footer | Missing/expired SSL certificate, mixed HTTP scripts/images, `"Web Design Company"` vendor footer credit |
+| **2. Page Shell & Landmarks** | `<a href="#main-content">` is the **first focusable element**, single `<main id="main-content" tabIndex={-1}>`, **exactly one `<h1>`**, `<Header device={isMobile ? 'mobile' : 'desktop'}>` switching below `1024px`, `ReportGov` link, official `<Footer>` | Missing skip link, multiple `<h1>` headings, desktop `Header` left fixed on mobile (`Header` never auto-switches on resize) |
+| **3. NDS Markup & Token Integrity** | Official `@nigerian-design-system/react` + `@nigerian-design-system/styles` untouched; custom layout CSS uses only valid `@nigerian-design-system/tokens` variables (valid `--nds-spacing-*`: `0, 025, 050, 075, 100, 150, 200, 250, 300, 400, 500, 600, 800, 1000`) | Restyling `.nds-button`, `.nds-card`, `.nds-header`, `.nds-footer`, etc. with custom overrides or `!important`; nonexistent tokens like `--nds-spacing-350` |
+| **4. Citizen-First IA** | Clear task entry points (`TaskGrid`), plain labels, accessible forms, HTML content for core services | Duplicate top/side menus, `<marquee>` scrolling news tickers, ALL-CAPS headlines, buried tasks under `"Learn More"`, math-equation captchas, PDF-only core info |
+| **5. Low-Bandwidth Performance** | WebP images (`hero <= 180 KB` at `1600w`, `infographics <= 120 KB`, `cards <= 60 KB` at `800w`), explicit `width`/`height` and `loading="lazy"` (hero `fetchPriority="high"`), lazy-loaded routes | Multi-megabyte unoptimized PNG/JPG uploads, multi-slide auto-playing hero carousels, eager offscreen images |
+| **6. Accessibility (WCAG 2.1 AA)** | Zero `axe` violations, verified colour contrast pairs, visible `--nds-color-border-focus` ring, meaningful `alt`, `<time dateTime>`, text-free visuals paired with HTML callouts (`PhotoInfographic`) | Missing `alt` attributes, text baked into promotional JPEGs, focus outlines removed (`outline: none`), low-contrast custom colours |
+| **7. Content & Governance** | Plain English, sentence case, verified contacts/hours (`ContactBlock`), copy isolated in `content.ts`, sample/demo metrics labeled clearly | Placeholder `"Lorem ipsum"`, dead ministry phone lines, unverified statistics presented as live figures |
+
+## Step 3: Audit Report Contract
+
+Format every audit report in this exact structure:
+
+1. **Summary Scorecard:** Checks passed vs total, plus exact counts of `Blocker`, `Major`, and `Minor` findings.
+2. **Findings Table:** Columns `Severity | Pillar | Evidence (file:line, header, or selector) | NDS Replacement`.
+3. **Phased Migration Plan:**
+   - **Phase 1 — Blockers & PageShell:** Fix TLS/HTTPS, replace chrome with `PageShell` (skip link, official `Banner`, responsive `Header`, `Footer`).
+   - **Phase 2 — Component Replacements:** Swap bespoke widgets for official `@nigerian-design-system/react` components and composed patterns (see [references/migration-map.md](references/migration-map.md)).
+   - **Phase 3 — Bandwidth & Content:** Convert media to WebP within size budgets, replace tickers/flyer JPEGs with semantic HTML, extract copy to `content.ts`.
+   - **Phase 4 — Automated Verification:** Run `@nigerian-design-system/a11y-tests` and `audit-nds.mjs` cleanly.
+
+## Step 4: Incremental Migration Workflow
+
+1. Install `@nigerian-design-system/react`, `@nigerian-design-system/styles`, and dev dependency `@nigerian-design-system/a11y-tests`.
+2. Import `@nigerian-design-system/styles` once in your entry file and copy `coat-of-arms.png` to `public/images/coat-of-arms.png`.
+3. Wrap routes in `PageShell` first so every page shares valid landmarks and responsive navigation.
+4. Replace legacy sections incrementally using [references/migration-map.md](references/migration-map.md). Delete legacy CSS overrides instead of layering fixes on top.
+
+## Step 5: Mandatory Verification with `@nigerian-design-system/a11y-tests`
+
+Never declare a migration compliant from visual inspection alone. Run `checkRendered`, `runContrastCheck`, the official `nds-contrast` binary, and `audit-nds.mjs`:
+
+```ts
+import { readFileSync } from 'node:fs';
+import {
+  checkRendered,
+  loadDefaultPairs,
+  runContrastCheck,
+} from '@nigerian-design-system/a11y-tests';
+
+const renderedHtml = readFileSync('dist/index.html', 'utf8');
+const axeResult = await checkRendered(renderedHtml);
+if (!axeResult.ok) {
+  throw new Error(`Axe violations: ${JSON.stringify(axeResult.violations, null, 2)}`);
+}
+
+const tokensJson = JSON.parse(
+  readFileSync('node_modules/@nigerian-design-system/tokens/dist/tokens.json', 'utf8'),
+);
+const contrastResult = runContrastCheck(tokensJson, loadDefaultPairs());
+if (!contrastResult.ok) {
+  throw new Error(`Contrast failures:\n${contrastResult.failures.join('\n')}`);
+}
+```
+
+Run the CLI checks:
+
+```bash
+npx nds-contrast
+node scripts/audit-nds.mjs src
+```
+
+## Red Flags & Rationalizations to Reject
+
+| Excuse | Reality |
+|---|---|
+| "The ministry wants to keep its scrolling news ticker." | Tickers fail keyboard and screen-reader accessibility. Use `NewsList` (`Card` + `<time dateTime>`). |
+| "I'll override `.nds-button` with `!important` to match old agency colours." | Overrides break token contrast guarantees and future package upgrades. Keep `.nds-*` untouched. |
+| "HTTPS is ops' job, so leave it out of the UI audit." | Missing or expired TLS on `.gov.ng` blocks citizen trust before the DOM renders. Log it as a **Blocker**. |
+| "Colours look fine on my monitor; no need to run `a11y-tests`." | Visual checks miss WCAG contrast math and ARIA errors. Run `checkRendered` and `runContrastCheck`. |
+| "Desktop looks great, so `<Header>` doesn't need `device=`." | NDS `Header` does not auto-switch on resize. Toggle `device="mobile"` below `1024px`. |
+
+## 3. Legacy MDA Anti-Patterns
+
+# MDA Anti-Patterns to Avoid
+
+These anti-patterns were observed directly on live Nigerian ministry and agency websites (such as legacy FMAFS and FCT Water Board sites) and are fixed by the templates in `nds-resources`.
+
+## 1. Duplicate Navigation Menus
+- **Anti-pattern:** Rendering both a top strip menu and a secondary hamburger/bar menu with repeated links (seen on legacy FCTWB).
+- **NDS fix:** Use a single `<Header>` with `navigationItems` and switch `device="mobile"` below `1024px`.
+
+## 2. Auto-Scrolling News Tickers & ALL-CAPS Headlines
+- **Anti-pattern:** Repeating press release titles inside a moving marquee/ticker in `ALL CAPS` (seen on legacy FMAFS). Tickers are inaccessible to keyboard and screen-reader users and hard to scan.
+- **NDS fix:** Render static `Card` grids (`NewsList` pattern) with sentence-case titles, ISO `<time dateTime>` tags, and concise summaries.
+
+## 3. Buried Citizen Tasks & Generic "Learn More" Links
+- **Anti-pattern:** Hiding top citizen tasks (pay bill, report a leak, validate RRR, apply for farmer support) inside deep dropdowns or generic "Learn More" buttons.
+- **NDS fix:** Lead with a `TaskGrid` right after the hero or impact overview, using clear action verbs (*Pay your water bill*, *Report a leakage*, *Find farmer input support*).
+
+## 4. Math Captcha Popups & Broken External Links
+- **Anti-pattern:** Blocking basic forms with math-equation popups (`6 + 3 = ?`) or serving pages over HTTP with missing/expired SSL certificates.
+- **NDS fix:** Enforce HTTPS everywhere, use accessible NDS form components (`TextInput`, `ErrorSummary`), and never invent custom captcha barriers.
+
+## 5. PDF-Only Information & Uncompressed Hero Carousels
+- **Anti-pattern:** Uploading multi-megabyte scanned PDFs or multi-slide image carousels where mobile visitors on 3G/4G pay heavy data costs.
+- **NDS fix:** Put key information in semantic HTML (`FaqSection`, `ContactBlock`, `KeyFigures`), optimize hero images to WebP `<= 180 KB` (`1600w`), and omit carousels.
+
+## 6. Vendor Credits & Unofficial Footer Branding
+- **Anti-pattern:** Putting `"Web Design Company in Abuja"` credits in the official footer instead of government contact and legal links.
+- **NDS fix:** Use `<Footer>` with official agency identity, contact details, legal links (`Privacy`, `Accessibility`, `Cookie settings`), and clear copyright.
+
+## 4. Legacy UI to NDS Migration Map
+
+# Legacy MDA UI to Nigerian Design System Migration Map
+
+Use this mapping when replacing legacy ministry or agency UI blocks with official `@nigerian-design-system/react` components and `nds-resources` patterns.
+
+| Legacy MDA Pattern | Official NDS Component or Repo Pattern | Migration Notes |
+|---|---|---|
+| Missing/broken official top strip & agency header | `<Banner type="official" />` + `PageShell` | Put skip link (`href="#main-content"`) first in DOM; wire Coat of Arms at `/images/coat-of-arms.png`. |
+| Duplicate top bar + sidebar/hamburger menu | `<Header device={isMobile ? 'mobile' : 'desktop'} navigationItems={...} showSearch showReportGov />` | Consolidate into one `navigationItems` tree; toggle `device` with a `max-width: 1023px` media query. |
+| Scrolling `<marquee>` news ticker or ALL-CAPS titles | `NewsList` (`Card` + `formatNigeriaDate`) | Switch headlines to sentence case and render semantic `<time dateTime="YYYY-MM-DD">`. |
+| Heavy multi-slide hero carousel | `HeroSection` + `InfographicFigure` | Replace carousel slides with one clear headline, action buttons, and a `<= 180 KB` WebP image (`fetchPriority="high"`). |
+| Math-equation captcha popup or bespoke raw inputs | `TextInput`, `Select`, `DateInput`, `FileUpload`, `ErrorSummary`, `Stepper` | Remove math captchas; place `<ErrorSummary>` above invalid forms and link directly to field IDs. |
+| Buried citizen services / generic `"Learn More"` buttons | `TaskGrid` (`Card` with `href`) | Lead cards with citizen action verbs (*Pay water bill*, *Apply for a meter*, *Report a leak*). |
+| Flyer/poster JPEG with baked-in stats & labels | `PhotoInfographic` | Strip baked text from artwork; pass callouts as structured HTML (`callouts[]`) so mobile users and screen readers read crisp text. |
+| Unstyled KPI boxes without sources | `ImpactFigures` (`KeyFigures` + source caption) | Always include a `source` attribution line and date/sample notice. |
+| Raw `<details>` blocks or PDF-only FAQ sheet | `FaqSection` (`Accordion`) | Convert core answers into searchable HTML accordion items paired with helpdesk contact guidance. |
+| Empty boxes or plain bios for officials | `LeadershipSection` (`.nds-meet-the-leadership` + `.nds-person-card`) | Use the official `.nds-meet-the-leadership` contract and lazy-loaded square portraits (`alt` = official's name). |
+| Plain paragraph of phones/emails in footer | `OfficeLocation` (`ContactBlock`) | Include structured `email`, `phones`, `addresses`, `openingHours`, and an OpenStreetMap directions link. |
+| Dense unsearchable HTML tables or 10 MB PDFs | `DataTable` + `SearchField` + `Pagination` | Publish tabular data in searchable HTML with optional compressed PDF downloads labeled by file size. |
+| Emergency hotline hidden in a subpage | `<Banner type="site-wide" message="..." linkHref="tel:..." linkText="..." />` | Place persistent 24/7 utility/emergency hotlines above the `<Header>`. |
+| Third-party `"Designed by..."` vendor footer | `<Footer layout="columns" size="xl" data={...} />` | Replace agency credit with Coat of Arms lockup, official legal links (`Privacy`, `Accessibility`, `Cookie settings`), and government copyright. |
+| No cookie consent notice | `<CookieBanner privacyHref="/privacy" />` | Wire accept/reject callbacks and link `privacyHref` to a real privacy notice route. |
+
+## 5. Composed Repo Patterns (`apps/showcase/src/patterns/`)
+
+- **PageShell** (`apps/showcase/src/patterns/PageShell.tsx`): Mandatory landmark wrapper with skip link, official Banner, responsive Header, main#main-content, Footer, and CookieBanner.
+- **HeroSection** (`apps/showcase/src/patterns/HeroSection.tsx`): Split or overlay hero supporting photography, InfographicFigure, stat callouts, and task search bars.
+- **ImpactFigures** (`apps/showcase/src/patterns/ImpactFigures.tsx`): Renders NDS KeyFigures or 2-column metric cards paired with 3D mini-infographic renders and source notes.
+- **PhotoInfographic** (`apps/showcase/src/patterns/PhotoInfographic.tsx`): Text-free 3D/photo imagery paired with semantic HTML callouts that collapse into a readable grid on mobile.
+- **TaskGrid** (`apps/showcase/src/patterns/TaskGrid.tsx`): Citizen task-first entry grid using clickable NDS Card components with icons or images.
+- **StorySteps** (`apps/showcase/src/patterns/StorySteps.tsx`): Ordered guidance steps arranged horizontally on desktop and stacked cleanly on mobile.
+- **NewsList** (`apps/showcase/src/patterns/NewsList.tsx`): Formatted news, press releases, and advisories with Nigeria-formatted dates and category tags.
+- **LeadershipSection** (`apps/showcase/src/patterns/LeadershipSection.tsx`): Uses official .nds-meet-the-leadership and .nds-person-card markup contracts for officials.
+- **FaqSection** (`apps/showcase/src/patterns/FaqSection.tsx`): Balanced two-column FAQ split pairing help guidance with the official NDS Accordion component.
+- **OfficeLocation** (`apps/showcase/src/patterns/OfficeLocation.tsx`): Wraps ContactBlock with email, phones, regional addresses, hours, and OpenStreetMap directions.
+
+## 6. Official Design Tokens (`@nigerian-design-system/tokens/dist/tokens.css`)
+
+Valid `--nds-spacing-*` suffixes: `0`, `100`, `150`, `200`, `250`, `300`, `400`, `500`, `600`, `800`, `1000`, `025`, `050`, `075`
+
+### Tokens: `border` (2)
+
+- `--nds-border-width-thin`: `1px` — Default stroke.
+- `--nds-border-width-thick`: `2px` — Emphasis stroke. Show state by changing width, never opacity.
+
+### Tokens: `breakpoint` (2)
+
+- `--nds-breakpoint-tablet`: `768px` — Tablet starts here (min-width). Mobile starts at 0.
+- `--nds-breakpoint-desktop`: `1280px` — Desktop starts here (min-width).
+
+### Tokens: `color` (67)
+
+- `--nds-color-text-primary`: `#171717` — Primary text and icons. 17.6:1 on surface-canvas.
+- `--nds-color-text-secondary`: `#5C5C5C` — Subtitles, descriptions, form labels. 6.6:1 on surface-canvas.
+- `--nds-color-text-muted`: `#5C5C5C` — Captions, timestamps, placeholders. Same value as text-secondary in Light, so it passes AA (6.6:1).
+- `--nds-color-text-disabled`: `#A3A3A3` — Text and icons on inactive controls. Not for text people need to read.
+- `--nds-color-text-white`: `#FDFDFD` — Text and icons on solid fills. Same in both themes.
+- `--nds-color-text-link`: `#007345` — Default colour for inline text links. Same as action-primary-default (5.8:1 on surface-canvas).
+- `--nds-color-surface-canvas`: `#FDFDFD` — Page background, the system white.
+- `--nds-color-surface-subtle`: `#FAFAFA` — Panels and table rows.
+- `--nds-color-surface-muted`: `#F5F5F5` — Separates adjacent sections.
+- `--nds-color-surface-container`: `#EBEBEB` — Container with a defined edge.
+- `--nds-color-border-default`: `#D1D1D1` — Cards and layout edges. Decorative only (1.5:1).
+- `--nds-color-border-strong`: `#7B7B7B` — Field and control borders. Meets 3:1 (4.2:1 on surface-canvas).
+- `--nds-color-border-subtle`: `#EBEBEB` — Light separator between layout blocks.
+- `--nds-color-border-divider`: `#EBEBEB` — Dividing lines, horizontal and vertical.
+- `--nds-color-border-dark`: `#292929` — Active field border, high-contrast stroke. 14.3:1.
+- `--nds-color-border-focus`: `#008751` — Keyboard focus ring. Follows the brand (brand 500).
+- `--nds-color-action-primary-default`: `#007345` — The main action. Naija Green (green/600). 5.8:1 on surface-canvas.
+- `--nds-color-action-primary-hover`: `#005C37` — Primary action hover.
+- `--nds-color-action-primary-pressed`: `#00452A` — Primary action pressed.
+- `--nds-color-action-primary-subtle`: `#E6F5EE` — Soft tint for selected or highlighted areas.
+- `--nds-color-action-primary-border`: `#007345` — Primary action outline.
+- `--nds-color-action-primary-text`: `#FDFDFD` — Label and icon on the primary fill.
+- `--nds-color-action-primary-disabled`: `#EBEBEB` — Disabled primary fill.
+- `--nds-color-action-secondary-default`: `#292929` — Alternative actions.
+- `--nds-color-action-secondary-hover`: `#333333` — Secondary action hover.
+- `--nds-color-action-secondary-pressed`: `#1C1C1C` — Secondary action pressed.
+- `--nds-color-action-secondary-subtle`: `#F5F5F5` — Soft tint for selected or highlighted areas.
+- `--nds-color-action-secondary-border`: `#333333` — Secondary action outline.
+- `--nds-color-action-secondary-text`: `#FDFDFD` — Label and icon on the secondary fill.
+- `--nds-color-action-secondary-disabled`: `#EBEBEB` — Disabled secondary fill.
+- `--nds-color-action-tertiary-default`: `#FAFAFA` — Low-emphasis and utility actions.
+- `--nds-color-action-tertiary-hover`: `#EBEBEB` — Tertiary action hover.
+- `--nds-color-action-tertiary-pressed`: `#D1D1D1` — Tertiary action pressed.
+- `--nds-color-action-tertiary-subtle`: `#F5F5F5` — Soft tint for selected or highlighted areas.
+- `--nds-color-action-tertiary-border`: `#EBEBEB` — Tertiary action outline.
+- `--nds-color-action-tertiary-text`: `#1C1C1C` — Label and icon on the tertiary fill.
+- `--nds-color-action-tertiary-disabled`: `#EBEBEB` — Disabled tertiary fill.
+- `--nds-color-status-info-bg`: `#F4F7FE` — Info panel background.
+- `--nds-color-status-info-surface`: `#235BE6` — Info solid fill, icons and text. 5.6:1 on surface-canvas.
+- `--nds-color-status-info-hover`: `#1D49BF` — Info link hover (blue 700). 7.5:1 on surface-canvas.
+- `--nds-color-status-info-pressed`: `#183A99` — Info link pressed (blue 800).
+- `--nds-color-status-info-border`: `#D5E1FA` — Info outline. Also a fill for hairlines and dividers.
+- `--nds-color-status-success-bg`: `#E6F5EE` — Success panel background.
+- `--nds-color-status-success-surface`: `#007345` — Success solid fill, icons and text.
+- `--nds-color-status-success-border`: `#99D5B8` — Success outline. Also a fill for hairlines and dividers.
+- `--nds-color-status-warning-bg`: `#FFFBEB` — Warning panel background.
+- `--nds-color-status-warning-surface`: `#A16207` — Warning solid fill, icons and text (yellow 700). 4.8:1 on surface-canvas.
+- `--nds-color-status-warning-border`: `#FEF08A` — Warning outline. Also a fill for hairlines and dividers.
+- `--nds-color-status-error-bg`: `#FFF5F5` — Error panel background.
+- `--nds-color-status-error-surface`: `#D32F2F` — Error solid fill, icons and error text. 4.9:1 on surface-canvas.
+- `--nds-color-status-error-border`: `#FDD8D8` — Error outline. Also a fill for hairlines and dividers.
+- `--nds-color-static-white`: `#FDFDFD` — Never changes with theme or brand.
+- `--nds-color-static-black`: `#171717` — Never changes with theme or brand.
+- `--nds-color-static-naija-green`: `#007345` — Never changes with theme or brand.
+- `--nds-color-static-naija-red`: `#D32F2F` — Never changes with theme or brand. Used for the report button.
+- `--nds-color-static-naija-yellow`: `#CA8A04` — Never changes with theme or brand.
+- `--nds-color-brand-50`: `#E6F5EE` — Naija Green brand mode. Lightest tint.
+- `--nds-color-brand-100`: `#C2E7D5` — Naija Green brand mode.
+- `--nds-color-brand-200`: `#99D5B9` — Naija Green brand mode.
+- `--nds-color-brand-300`: `#6FBF98` — Naija Green brand mode.
+- `--nds-color-brand-400`: `#3DA778` — Naija Green brand mode.
+- `--nds-color-brand-500`: `#008751` — Naija Green brand mode.
+- `--nds-color-brand-600`: `#007345` — Naija Green brand mode. Naija Green.
+- `--nds-color-brand-700`: `#005C37` — Naija Green brand mode.
+- `--nds-color-brand-800`: `#00452A` — Naija Green brand mode.
+- `--nds-color-brand-900`: `#002F1B` — Naija Green brand mode.
+- `--nds-color-brand-950`: `#001C10` — Naija Green brand mode. Darkest shade.
+
+### Tokens: `grid` (12)
+
+- `--nds-grid-columns`: `4` — Column count.
+- `--nds-grid-gutter`: `16px` — Space between columns.
+- `--nds-grid-margin`: `16px` — Minimum page side margin.
+- `--nds-grid-container-max`: `1200px` — Maximum content width on every device. Content centres beyond it.
+- `--nds-grid-column-width`: `73.75px` — Column width at the reference viewport.
+- `--nds-grid-columns`: `8`
+- `--nds-grid-gutter`: `24px`
+- `--nds-grid-margin`: `32px`
+- `--nds-grid-column-width`: `67px`
+- `--nds-grid-columns`: `12`
+- `--nds-grid-margin`: `64px`
+- `--nds-grid-column-width`: `78px`
+
+### Tokens: `layout` (11)
+
+- `--nds-layout-section-gap`: `48px` — Vertical space between page sections.
+- `--nds-layout-block-gap`: `24px` — Space between groups inside a section.
+- `--nds-layout-card-padding`: `16px` — Inset for cards, panels and modals.
+- `--nds-layout-nav-height`: `56px` — Top navigation bar height.
+- `--nds-layout-section-gap`: `64px`
+- `--nds-layout-block-gap`: `32px`
+- `--nds-layout-card-padding`: `24px`
+- `--nds-layout-nav-height`: `64px`
+- `--nds-layout-section-gap`: `96px`
+- `--nds-layout-block-gap`: `48px`
+- `--nds-layout-nav-height`: `72px`
+
+### Tokens: `motion` (3)
+
+- `--nds-motion-duration-fast`: `120ms` — Micro-interactions (focus, hover).
+- `--nds-motion-duration-normal`: `200ms` — Standard transitions.
+- `--nds-motion-duration-slow`: `320ms` — Large surface transitions.
+
+### Tokens: `radius` (4)
+
+- `--nds-radius-100`: `8px` — Controls, menus, the calendar, media.
+- `--nds-radius-200`: `16px` — Cards and large containers. Also rounds radios and toggles until a full-radius token exists.
+- `--nds-radius-025`: `2px` — Hairline rounding.
+- `--nds-radius-050`: `4px` — Fields, buttons, checkboxes, calendar days, tags.
+
+### Tokens: `size` (2)
+
+- `--nds-size-icon-sm`: `16px` — Small icons.
+- `--nds-size-icon-md`: `20px` — Default icon box.
+
+### Tokens: `spacing` (14)
+
+- `--nds-spacing-0`: `0px` — Explicit zero. Flush edges and resets.
+- `--nds-spacing-100`: `8px` — Small gaps between related items.
+- `--nds-spacing-150`: `12px` — Field side padding, list row gaps, between options.
+- `--nds-spacing-200`: `16px` — Default component padding and gap.
+- `--nds-spacing-250`: `20px` — Comfortable control padding.
+- `--nds-spacing-300`: `24px` — Card internals, stacked fields.
+- `--nds-spacing-400`: `32px` — Gaps between groups inside a component.
+- `--nds-spacing-500`: `40px` — Control height, large separations inside a component.
+- `--nds-spacing-600`: `48px` — Feature blocks within a section.
+- `--nds-spacing-800`: `64px` — Large feature spacing.
+- `--nds-spacing-1000`: `80px` — Hero and campaign separation.
+- `--nds-spacing-025`: `2px` — Micro step. Optical nudges only.
+- `--nds-spacing-050`: `4px` — Tight gaps, such as icon to label, label to hint.
+- `--nds-spacing-075`: `6px` — Micro step. Optical padding only.
+
+### Tokens: `typography` (169)
+
+- `--nds-typography-family-sans`: `Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif` — Inter when available; falls back to the system stack so no web font download is required.
+- `--nds-typography-weight-regular`: `400` — Body copy and captions.
+- `--nds-typography-weight-medium`: `500` — Emphasis and labels.
+- `--nds-typography-weight-semibold`: `600` — Headings, titles and the overline.
+- `--nds-typography-weight-bold`: `700` — Headings, titles and the overline.
+- `--nds-typography-display-large-size`: `2.25rem` — 72px. Hero headline, one per page.
+- `--nds-typography-display-large-line-height`: `2.75rem` — 80px
+- `--nds-typography-display-large-letter-spacing`: `-1.07px`
+- `--nds-typography-display-large-weight`: `600`
+- `--nds-typography-display-medium-size`: `2rem` — 60px. Campaign headline.
+- `--nds-typography-display-medium-line-height`: `2.5rem` — 68px
+- `--nds-typography-display-medium-letter-spacing`: `-0.89px`
+- `--nds-typography-display-medium-weight`: `600`
+- `--nds-typography-display-small-size`: `1.75rem` — 48px. Section opener.
+- `--nds-typography-display-small-line-height`: `2.25rem` — 56px
+- `--nds-typography-display-small-letter-spacing`: `-0.79px`
+- `--nds-typography-display-small-weight`: `600`
+- `--nds-typography-headline-large-size`: `1.625rem` — 40px. Page title.
+- `--nds-typography-headline-large-line-height`: `2rem` — 48px
+- `--nds-typography-headline-large-letter-spacing`: `-0.69px`
+- `--nds-typography-headline-large-weight`: `600`
+- `--nds-typography-headline-medium-size`: `1.5rem` — 32px. Section heading.
+- `--nds-typography-headline-medium-line-height`: `2rem` — 40px
+- `--nds-typography-headline-medium-letter-spacing`: `-0.59px`
+- `--nds-typography-headline-medium-weight`: `600`
+- `--nds-typography-headline-small-size`: `1.375rem` — 28px. Sub-section heading.
+- `--nds-typography-headline-small-line-height`: `1.75rem` — 36px
+- `--nds-typography-headline-small-letter-spacing`: `-0.47px`
+- `--nds-typography-headline-small-weight`: `600`
+- `--nds-typography-title-large-size`: `1.25rem` — 24px. Card title.
+- `--nds-typography-title-large-line-height`: `1.75rem` — 32px
+- `--nds-typography-title-large-letter-spacing`: `-0.4px`
+- `--nds-typography-title-large-weight`: `600`
+- `--nds-typography-title-large-regular-size`: `1.25rem` — 24px. Card title, regular weight.
+- `--nds-typography-title-large-regular-line-height`: `1.75rem` — 32px
+- `--nds-typography-title-large-regular-letter-spacing`: `-0.4px`
+- `--nds-typography-title-large-regular-weight`: `400`
+- `--nds-typography-title-medium-size`: `1.125rem` — 20px. Small card title.
+- `--nds-typography-title-medium-line-height`: `1.5rem` — 28px
+- `--nds-typography-title-medium-letter-spacing`: `-0.26px`
+- `--nds-typography-title-medium-weight`: `600`
+- `--nds-typography-title-medium-regular-size`: `1.125rem` — 20px. Small card title, regular weight.
+- `--nds-typography-title-medium-regular-line-height`: `1.5rem` — 28px
+- `--nds-typography-title-medium-regular-letter-spacing`: `-0.26px`
+- `--nds-typography-title-medium-regular-weight`: `400`
+- `--nds-typography-title-small-size`: `1.125rem` — 18px. Group headings, legends, list titles.
+- `--nds-typography-title-small-line-height`: `1.5rem` — 24px
+- `--nds-typography-title-small-letter-spacing`: `-0.26px`
+- `--nds-typography-title-small-weight`: `600`
+- `--nds-typography-title-small-regular-size`: `1.125rem` — 18px. Group headings, regular weight.
+- `--nds-typography-title-small-regular-line-height`: `1.5rem` — 24px
+- `--nds-typography-title-small-regular-letter-spacing`: `-0.26px`
+- `--nds-typography-title-small-regular-weight`: `400`
+- `--nds-typography-body-large-size`: `1.125rem` — 18px. Lead paragraphs.
+- `--nds-typography-body-large-line-height`: `1.75rem` — 28px
+- `--nds-typography-body-large-letter-spacing`: `-0.26px`
+- `--nds-typography-body-large-weight`: `400`
+- `--nds-typography-body-large-emphasized-size`: `1.125rem` — 18px. Emphasised lead paragraphs.
+- `--nds-typography-body-large-emphasized-line-height`: `1.75rem` — 28px
+- `--nds-typography-body-large-emphasized-letter-spacing`: `-0.26px`
+- `--nds-typography-body-large-emphasized-weight`: `500`
+- `--nds-typography-body-medium-size`: `1rem` — 16px. Default body text and form values.
+- `--nds-typography-body-medium-line-height`: `1.5rem` — 24px
+- `--nds-typography-body-medium-letter-spacing`: `-0.18px`
+- `--nds-typography-body-medium-weight`: `400`
+- `--nds-typography-body-medium-emphasized-size`: `1rem` — 16px. Emphasised body text.
+- `--nds-typography-body-medium-emphasized-line-height`: `1.5rem` — 24px
+- `--nds-typography-body-medium-emphasized-letter-spacing`: `-0.18px`
+- `--nds-typography-body-medium-emphasized-weight`: `500`
+- `--nds-typography-body-small-size`: `0.875rem` — 14px. Hints and supporting text.
+- `--nds-typography-body-small-line-height`: `1.25rem` — 20px
+- `--nds-typography-body-small-letter-spacing`: `-0.09px`
+- `--nds-typography-body-small-weight`: `400`
+- `--nds-typography-body-small-emphasized-size`: `0.875rem` — 14px. Error messages.
+- `--nds-typography-body-small-emphasized-line-height`: `1.25rem` — 20px
+- `--nds-typography-body-small-emphasized-letter-spacing`: `-0.09px`
+- `--nds-typography-body-small-emphasized-weight`: `500`
+- `--nds-typography-label-large-size`: `1rem` — 16px. Buttons, links, tags, navigation.
+- `--nds-typography-label-large-line-height`: `1.25rem` — 20px
+- `--nds-typography-label-large-letter-spacing`: `-0.18px`
+- `--nds-typography-label-large-weight`: `500`
+- `--nds-typography-label-large-regular-size`: `1rem` — 16px. Quiet labels.
+- `--nds-typography-label-large-regular-line-height`: `1.25rem` — 20px
+- `--nds-typography-label-large-regular-letter-spacing`: `-0.18px`
+- `--nds-typography-label-large-regular-weight`: `400`
+- `--nds-typography-label-large-emphasized-size`: `1rem` — 16px. Stronger labels.
+- `--nds-typography-label-large-emphasized-line-height`: `1.25rem` — 20px
+- `--nds-typography-label-large-emphasized-letter-spacing`: `-0.18px`
+- `--nds-typography-label-large-emphasized-weight`: `600`
+- `--nds-typography-label-medium-size`: `0.875rem` — 14px. Buttons, links, tags, navigation.
+- `--nds-typography-label-medium-line-height`: `1.25rem` — 20px
+- `--nds-typography-label-medium-letter-spacing`: `-0.09px`
+- `--nds-typography-label-medium-weight`: `500`
+- `--nds-typography-label-medium-regular-size`: `0.875rem` — 14px. Quiet labels.
+- `--nds-typography-label-medium-regular-line-height`: `1.25rem` — 20px
+- `--nds-typography-label-medium-regular-letter-spacing`: `-0.09px`
+- `--nds-typography-label-medium-regular-weight`: `400`
+- `--nds-typography-label-medium-emphasized-size`: `0.875rem` — 14px. Table headers and contact labels (Semi Bold).
+- `--nds-typography-label-medium-emphasized-line-height`: `1.25rem` — 20px
+- `--nds-typography-label-medium-emphasized-letter-spacing`: `-0.09px`
+- `--nds-typography-label-medium-emphasized-weight`: `600`
+- `--nds-typography-label-small-size`: `0.75rem` — 12px. Tags. Smallest label size.
+- `--nds-typography-label-small-line-height`: `1rem` — 16px
+- `--nds-typography-label-small-letter-spacing`: `0.01px`
+- `--nds-typography-label-small-weight`: `500`
+- `--nds-typography-label-small-regular-size`: `0.75rem` — 12px. Quiet small labels.
+- `--nds-typography-label-small-regular-line-height`: `1rem` — 16px
+- `--nds-typography-label-small-regular-letter-spacing`: `0.01px`
+- `--nds-typography-label-small-regular-weight`: `400`
+- `--nds-typography-label-small-emphasized-size`: `0.75rem` — 12px. Stronger small labels.
+- `--nds-typography-label-small-emphasized-line-height`: `1rem` — 16px
+- `--nds-typography-label-small-emphasized-letter-spacing`: `0.01px`
+- `--nds-typography-label-small-emphasized-weight`: `600`
+- `--nds-typography-utility-caption-size`: `0.75rem` — 12px. Captions, timestamps. Smallest text size.
+- `--nds-typography-utility-caption-line-height`: `1rem` — 16px
+- `--nds-typography-utility-caption-letter-spacing`: `0.01px`
+- `--nds-typography-utility-caption-weight`: `400`
+- `--nds-typography-utility-overline-size`: `0.75rem` — 12px. Eyebrows above headings. Set in uppercase.
+- `--nds-typography-utility-overline-line-height`: `1rem` — 16px
+- `--nds-typography-utility-overline-letter-spacing`: `0.73px`
+- `--nds-typography-utility-overline-weight`: `600`
+- `--nds-typography-display-large-size`: `3.75rem`
+- `--nds-typography-display-large-line-height`: `4.25rem`
+- `--nds-typography-display-large-letter-spacing`: `-1.34px`
+- `--nds-typography-display-medium-size`: `3rem`
+- `--nds-typography-display-medium-line-height`: `3.5rem`
+- `--nds-typography-display-medium-letter-spacing`: `-1.07px`
+- `--nds-typography-display-small-size`: `2.5rem`
+- `--nds-typography-display-small-line-height`: `3rem`
+- `--nds-typography-display-small-letter-spacing`: `-0.89px`
+- `--nds-typography-headline-large-size`: `2.25rem`
+- `--nds-typography-headline-large-line-height`: `2.75rem`
+- `--nds-typography-headline-large-letter-spacing`: `-0.79px`
+- `--nds-typography-headline-medium-size`: `1.875rem`
+- `--nds-typography-headline-medium-line-height`: `2.25rem`
+- `--nds-typography-headline-medium-letter-spacing`: `-0.64px`
+- `--nds-typography-headline-small-size`: `1.625rem`
+- `--nds-typography-headline-small-line-height`: `2rem`
+- `--nds-typography-headline-small-letter-spacing`: `-0.53px`
+- `--nds-typography-title-large-size`: `1.5rem`
+- `--nds-typography-title-large-line-height`: `2rem`
+- `--nds-typography-title-large-letter-spacing`: `-0.47px`
+- `--nds-typography-title-large-regular-size`: `1.5rem`
+- `--nds-typography-title-large-regular-line-height`: `2rem`
+- `--nds-typography-title-large-regular-letter-spacing`: `-0.47px`
+- `--nds-typography-title-medium-size`: `1.25rem`
+- `--nds-typography-title-medium-line-height`: `1.75rem`
+- `--nds-typography-title-medium-letter-spacing`: `-0.33px`
+- `--nds-typography-title-medium-regular-size`: `1.25rem`
+- `--nds-typography-title-medium-regular-line-height`: `1.75rem`
+- `--nds-typography-title-medium-regular-letter-spacing`: `-0.33px`
+- `--nds-typography-display-large-size`: `4.5rem`
+- `--nds-typography-display-large-line-height`: `5rem`
+- `--nds-typography-display-large-letter-spacing`: `-1.61px`
+- `--nds-typography-display-medium-size`: `3.75rem`
+- `--nds-typography-display-medium-line-height`: `4.25rem`
+- `--nds-typography-display-medium-letter-spacing`: `-1.34px`
+- `--nds-typography-display-small-size`: `3rem`
+- `--nds-typography-display-small-line-height`: `3.5rem`
+- `--nds-typography-display-small-letter-spacing`: `-1.07px`
+- `--nds-typography-headline-large-size`: `2.5rem`
+- `--nds-typography-headline-large-line-height`: `3rem`
+- `--nds-typography-headline-large-letter-spacing`: `-0.89px`
+- `--nds-typography-headline-medium-size`: `2rem`
+- `--nds-typography-headline-medium-line-height`: `2.5rem`
+- `--nds-typography-headline-medium-letter-spacing`: `-0.69px`
+- `--nds-typography-headline-small-size`: `1.75rem`
+- `--nds-typography-headline-small-line-height`: `2.25rem`
+- `--nds-typography-headline-small-letter-spacing`: `-0.59px`
+
+### Tokens: `viewport` (5)
+
+- `--nds-viewport-width`: `375px` — Desktop reference viewport for design frames.
+- `--nds-viewport-height`: `812px` — Desktop reference viewport for design frames.
+- `--nds-viewport-width`: `768px`
+- `--nds-viewport-height`: `1024px`
+- `--nds-viewport-width`: `1440px`
+
+## 7. Official NDS Component Specs (38 components from `@nigerian-design-system/component-spec`)
+
+## `accordion`
+
+A list of headers that each open and close a panel of related content.
+
+- **HTML template:** `accordion.html`
+
+- `title` (`string`, required): Says what is inside, as a question or a short phrase.
+- `open` (`boolean`, optional, default: `false`): Whether the panel starts open.
+- `content` (`string`, required): Keep it short and link out for long content.
+- `headingLevel` (`number`, optional, default: `3`): Heading level from 2 to 6. Follow the page outline.
+
+**Variants / examples:** `closed`, `open`
+
+## `alert`
+
+Shows a message about the page or form people are on.
+
+- **HTML template:** `alert.html`
+
+- `status` (`enum`, required, default: `"info"`) (allowed: `info`, `success`, `warning`, `error`): What the message means. Sets strip, background and border colours.
+- `layout` (`enum`, optional, default: `"default"`) (allowed: `default`, `compact`): Compact has 8px padding for one-line messages.
+- `title` (`string`, optional): Optional summary; with a list, say how many problems.
+- `message` (`string`, optional): One or two sentences. Say what to do next.
+- `reference` (`string`, optional): Optional reference number shown large.
+- `role` (`enum`, required) [ARIA] (allowed: `status`, `alert`): alert for error and warning; status for info and success
+
+**Variants / examples:** `info`, `success`, `warning`, `error`, `error-problems`
+
+## `badge`
+
+A compact label for status, category, or count. Dismissible badges remove a filter.
+
+- **HTML template:** `badge.html`
+
+- `label` (`string`, required): One or two words, sentence case.
+- `type` (`enum`, optional, default: `"standard"`) (allowed: `standard`, `dismissible`, `numeric`): Dismissible adds a remove button.
+- `variant` (`enum`, optional, default: `"neutral"`) (allowed: `neutral`, `info`, `success`, `warning`, `error`): Same variant for the same status everywhere.
+- `icon` (`boolean`, optional, default: `false`): Leading icon on standard badges only, not numeric.
+- `removeLabel` (`string`, optional): Dismissible only. Accessible name for remove, e.g. Remove Lagos filter.
+- `countLabel` (`string`, optional): Numeric only. Visually hidden text for what the number counts.
+
+**Variants / examples:** `standard-success`, `dismissible-neutral`, `numeric-info`, `numeric-error`, `standard-warning-icon`
+
+## `banner`
+
+A full-width bar at the top of the page for site-wide announcements or to mark an official government site.
+
+- **HTML template:** `banner.html`
+
+- `message` (`string`, required): Required. What and when. 90 characters at most on mobile.
+- `type` (`string`, optional, default: `"site-wide"`): site-wide for announcements; official to mark a government site.
+- `linkText` (`string`, optional): Optional. Names a destination link. Pass linkHref with it.
+- `linkHref` (`string`, optional): Where the site-wide link goes.
+- `knowText` (`string`, optional): Official banner only. Link label. Defaults to “How you know”.
+- `knowHref` (`string`, optional): Official banner only. Where the “How you know” link goes.
+- `showContact` (`boolean`, optional, default: `false`): Official banner only. Adds phone and email on desktop.
+
+**Variants / examples:** `site-wide-with-link`, `site-wide-no-link`, `site-wide-short`, `official`, `official-contact`
+
+## `breadcrumb`
+
+Shows where a page sits in the site, so people can go back up a level.
+
+- **HTML template:** `breadcrumb.html`
+
+- `items` (`array`, required): One link per level (text + href), from Home to the parent page, in order.
+- `current` (`string`, required): The page you are on. Shown last, as text, not a link.
+- `collapse` (`enum`, optional, default: `"auto"`) (allowed: `auto`, `never`): auto collapses to Home › … › Current when the trail has more than 4 steps or would wrap.
+- `mobile` (`enum`, optional, default: `"parent"`) (allowed: `trail`, `parent`): parent shows one ‹ Parent link on small screens; trail keeps the full trail.
+
+**Variants / examples:** `default`, `collapsed`, `mobile-parent`
+
+## `button`
+
+Button for actions; anchor variant for navigation.
+
+- **HTML template:** `button.html`
+
+- `variant` (`enum`, required, default: `"primary"`) (allowed: `primary`, `secondary`, `tertiary`, `outline`, `special`): Visual style
+- `size` (`enum`, required, default: `"md"`) (allowed: `sm`, `md`): Padding and font size
+- `label` (`string`, required): Visible button text
+- `fullWidth` (`boolean`, optional, default: `false`): Adds nds-button--full-width when true
+- `disabled` (`boolean`, optional, default: `false`): Native disabled or aria-disabled on links
+- `href` (`string`, optional): Link variant only
+- `ariaLabel` (`string`, optional) [ARIA]: Required for icon-only buttons; must not be set when a visible label is shown
+
+**Variants / examples:** `action`, `action-icon`, `icon-only`, `link`, `link-icon`, `link-disabled`, `submit`, `disabled`
+
+## `card`
+
+Presents one self-contained item, such as a news story, a service or a report, with a short summary.
+
+- **HTML template:** `card.html`
+
+- `href` (`string`, optional): Clickable cards. The whole card goes here. Leave it out for static cards.
+- `title` (`string`, optional): Says what the item is. Required on clickable cards, where it is the link text. Can be left out for image-led static cards.
+- `body` (`string`, required): One or two sentences.
+- `caption` (`string`, optional): One line, such as the date.
+- `image` (`object`, optional) [ARIA]: src, alt and ratio. ratio is 1:1, 3:4, 4:3, 4:5, 5:4, 9:16 or 16:9 and defaults to 4:3. alt is empty when the image is decorative.
+- `direction` (`enum`, optional, default: `"vertical"`) (allowed: `vertical`, `horizontal`): horizontal puts the image at the side, for featured items in wide columns.
+- `size` (`enum`, optional, default: `"small"`) (allowed: `small`, `large`): large has more padding and a larger title and body.
+- `padding` (`enum`, optional, default: `"padded"`) (allowed: `padded`, `full-bleed`): full-bleed has no fill, border or side padding, so cards line up in a grid.
+- `actions` (`array`, optional): Static cards only: one link, or one or two buttons. Never a link and buttons together.
+
+**Variants / examples:** `clickable`, `static`, `full-bleed`
+
+## `checkbox`
+
+Lets people pick one or more answers from a list, or confirm something in a single box.
+
+- **HTML template:** `checkbox.html`
+
+- `label` (`string`, required): The option, in a few words. The whole label is clickable.
+- `name` (`string`, optional): Form name. Options in one group share a name.
+- `value` (`string`, optional): Value sent when the box is ticked.
+- `checked` (`boolean`, optional, default: `false`): Whether the box is ticked.
+- `disabled` (`boolean`, optional, default: `false`): Avoid where you can; explain why an option is unavailable instead.
+
+**Variants / examples:** `default`, `checked`, `disabled`, `error`, `group`
+
+## `combo-box`
+
+Text field with a filterable list for long catalogues such as LGAs, countries or ministries.
+
+- **HTML template:** `combo-box.html`
+
+- `state` (`enum`, optional, default: `"default"`) (allowed: `default`, `filled`, `focus`, `open`, `disabled`): Open shows the list. It scrolls after 6 options, with a visible scrollbar.
+- `error` (`boolean`, optional, default: `false`): Shows the error message and a red border.
+- `options` (`array`, required): The full list. Only these values are accepted. Each item is { value, label }.
+
+**Variants / examples:** `default`, `open`, `open-no-results`, `error`
+
+## `contact-block`
+
+The organisation’s email, phone, address and opening hours in one accessible block for a contact page or footer.
+
+- **HTML template:** `contact-block.html`
+
+- `heading` (`string`, optional, default: `"Contact us"`): Optional section heading. Use the right heading level for the page.
+- `type` (`string`, optional, default: `"full"`): full shows row labels and Lg links; compact hides labels visually and uses Md links.
+
+**Variants / examples:** `full`, `compact`, `multi-phone`
+
+## `cookie-banner`
+
+Asks people to accept or reject non-essential cookies before anything is stored.
+
+- **HTML template:** `cookie-banner.html`
+
+- `title` (`string`, optional): Optional. One line. Defaults to “We use cookies to improve this website”.
+- `messageLead` (`string`, optional): Body text before the Privacy Policy link.
+- `privacyHref` (`string`, required): Required. Where the Privacy Policy link goes.
+- `privacyLinkText` (`string`, optional): Link label. Defaults to “Privacy Policy”.
+- `messageTail` (`string`, optional): Text after the link, usually a full stop.
+- `acceptLabel` (`string`, optional): Accept button label. Defaults to “Accept”.
+- `rejectLabel` (`string`, optional): Reject button label. Defaults to “Reject”.
+- `placement` (`enum`, optional, default: `"bottom-right"`) (allowed: `bottom-right`, `bottom-left`): Page corner. Default bottom-right (fixed). Use class nds-cookie--bottom-left for bottom-left. Docs demos centre the banner for viewing only.
+
+**Variants / examples:** `default`
+
+## `data-table`
+
+Rows and columns of data that people read and compare, like published figures, fees or office details.
+
+- **HTML template:** `data-table.html`
+
+- `caption` (`string`, required): Required. Says what the table shows, and when. It names the table.
+- `variant` (`string`, optional, default: `"default"`) (allowed: `default`, `sortable`): Sortable column headers are buttons. Below the tablet breakpoint the table scrolls sideways automatically.
+- `sortBy` (`string`, optional): Sortable only. Start sorted on a useful column.
+- `download` (`string`, optional): Link to the full data. Offer it for tables over about 50 rows.
+
+**Variants / examples:** `default`, `sortable`
+
+## `date-input`
+
+Lets people enter a date by typing day, month and year, or with a text box and optional calendar.
+
+- **HTML template:** `date-input.html`
+
+- `legend` (`string`, required): The question, shown as the fieldset legend or label
+- `type` (`enum`, optional, default: `"typed"`) (allowed: `typed`, `picker`): Typed boxes, or a text box with a calendar
+- `hint` (`string`, required): An example date in the format you expect
+- `required` (`boolean`, optional, default: `false`): Shows the required marker
+- `disabled` (`boolean`, optional, default: `false`): Cannot be used
+
+**Variants / examples:** `typed-default`, `typed-active`, `typed-error`, `typed-disabled`, `picker-default`, `picker-active`, `picker-error`, `picker-disabled`, `calendar-days`, `calendar-months`, `calendar-years`
+
+## `error-summary`
+
+Lists every error on the page after a submit fails, with a link to each field.
+
+- **HTML template:** `error-summary.html`
+
+- `title` (`string`, optional, default: `"There is a problem"`): Optional. Defaults to “There is a problem”. Keep it.
+- `errors` (`array`, required): One link per error, going to its field, in the same order as the fields. Each item has text and href.
+
+**Variants / examples:** `default`, `single`
+
+## `faq`
+
+A section of common questions and short answers, optionally grouped by topic tabs.
+
+- **HTML template:** `faq.html`
+
+- `title` (`string`, optional, default: `"Frequently asked questions"`): The section heading.
+- `body` (`string`, optional): A short intro under the heading.
+- `showTabs` (`boolean`, optional, default: `true`): Topic tabs. Turn off for a short list on one topic.
+- `items` (`array`, required): Each question becomes an accordion item. Items may include a topic when tabs are on.
+
+**Variants / examples:** `with-tabs`, `without-tabs`
+
+## `file-upload`
+
+Lets people attach a file from their device. Supports one file or several with remove actions.
+
+- **HTML template:** `file-upload.html`
+
+- `label` (`string`, required): Required. Says what to upload.
+- `inputId` (`string`, required): Stable id linking label and control
+- `name` (`string`, required): Form name attribute
+- `accept` (`string`, optional, default: `".pdf,.jpg,.jpeg,.png"`): File types people can choose. Say them in the hint too.
+- `hint` (`string`, optional): Types and size limit shown below the upload area
+- `multiple` (`boolean`, optional, default: `false`): Shows a list of files. Set the limit with maxFiles in your service.
+- `required` (`boolean`, optional, default: `false`): Shows the required marker on the label
+- `disabled` (`boolean`, optional, default: `false`): Cannot be used
+
+**Variants / examples:** `default`, `selected`, `error`, `disabled`, `reject-extra`
+
+## `footer`
+
+The last thing on every page. It says who runs the site and gives people a reliable place to find contact details, policies and the main sections.
+
+- **HTML template:** `footer.html`
+
+- `layout` (`enum`, optional, default: `"columns"`) (allowed: `columns`, `split`, `compact`, `two-tone`): Optional. Defaults to "columns". Only one layout per site.
+- `organisation` (`object`, required): name, logo and href for the identity lockup. Optional prefix for ministries. Optional parent link for agencies (Split).
+- `groups` (`array`, optional): Optional on Compact. Up to 4 groups of up to 6 links, each with a heading.
+- `contact` (`object`, optional): Optional. General enquiries email, phone and address — not a person.
+- `social` (`array`, optional): Optional. Official accounts only: name and href.
+- `legal` (`array`, required): Required. Privacy policy, Cookie settings, Accessibility statement, Terms of use, Freedom of information. Cookie settings is a button.
+- `copyright` (`string`, required): Required. One line such as "© 2026 Organisation name". No "All rights reserved".
+- `size` (`enum`, optional) (allowed: `lg`, `xl`, `2xl`, `3xl`): Optional. Constrains the inner container width: "lg" (1024px), "xl" (1280px), "2xl" (1536px) or "3xl" (1792px). Omit for full width.
+
+**Variants / examples:** `columns`, `split`, `compact`, `two-tone`
+
+## `header`
+
+Site masthead with organisation lockup, optional search, primary navigation, optional ReportGov control, and the Naija Green brand rule.
+
+- **HTML template:** `header.html`
+
+- `device` (`enum`, optional, default: `"desktop"`) (allowed: `desktop`, `mobile`): Desktop shows inline navigation. Mobile uses a menu trigger and full-width rows.
+- `organisation` (`object`, required): Required. Composed lockup markup (see Lockup) linking to the site home page.
+- `search` (`boolean`, optional, default: `true`): Optional. Desktop: search field in the identity row. Mobile: 44px search button in the nav row.
+- `showReportGov` (`boolean`, optional, default: `true`): Optional. When true, shows the red ReportGov special button at the end of the nav row.
+- `navigation` (`array`, required): Required. Top-level sections. Each item has a label, href and optional subMenu.
+- `subMenu` (`enum`, optional) (allowed: `list`, `rich`): Per navigation item. List is a simple link list. Rich adds a short heading above the links.
+- `mobileMenu` (`enum`, optional, default: `"drill-down"`) (allowed: `drill-down`, `dropdown`): Mobile only. Drill-down pushes a full-screen panel per section. Dropdown opens sections in place.
+- `state` (`enum`, optional, default: `"default"`) (allowed: `default`, `loading`): Loading shows skeleton placeholders and aria-busy on the banner.
+
+**Variants / examples:** `desktop-with-search`, `desktop-without-search`, `mobile`, `loading`
+
+## `input-group`
+
+Related text fields under one question in a fieldset, such as First, Middle and Last name.
+
+- **HTML template:** `input-group.html`
+
+- `legend` (`string`, required): The question. No asterisk: each field marks itself.
+- `direction` (`enum`, optional, default: `"stacked"`) (allowed: `stacked`, `row`): Stacked on every screen size for names.
+- `error` (`boolean`, optional, default: `false`): Shows the error on the field that needs fixing.
+- `fields` (`array`, required): The parts, each with its own label. Each item is { name, label, autocomplete }.
+
+**Variants / examples:** `stacked`, `row`, `error`
+
+## `key-figures`
+
+A row of numbers with short labels that shows results at a glance.
+
+- **HTML template:** `key-figures.html`
+
+- `align` (`enum`, optional, default: `"center"`) (allowed: `center`, `left`): Center by default. Left for cards or left-aligned sections.
+- `divider` (`boolean`, optional, default: `true`): Lines between the figures. Off inside cards.
+- `source` (`string`, optional): Where the figures come from, and the date.
+- `countUp` (`boolean`, optional, default: `true`): Off shows the final values at once. Always off with reduced motion.
+
+**Variants / examples:** `default`, `mobile-four`
+
+## `language-switcher`
+
+Lets people move to another language version of the site. The trigger shows the current language; the menu lists every locale the site offers.
+
+- **HTML template:** `language-switcher.html`
+
+- `current` (`string`, required): BCP 47 language code for the page in view (for example en). The trigger shows its display name.
+- `languages` (`array`, required): Each entry has name, lang, and href. English first, then the rest in alphabetical order of their own names.
+- `navLabel` (`string`, optional, default: `"Language"`): Accessible name on the nav landmark.
+- `menuHeader` (`string`, optional): Optional visible header above the list. The menu has no header by default.
+
+**Variants / examples:** `default`, `open`
+
+## `link`
+
+Text link for navigation within or between pages.
+
+- **HTML template:** `link.html`
+
+- `size` (`enum`, required, default: `"md"`) (allowed: `sm`, `md`, `lg`): Text size: 12/16, 14/20 or 16/20
+- `label` (`string`, required): Visible link text
+- `href` (`string`, required): Destination URL or path
+
+**Variants / examples:** `default`
+
+## `lockup`
+
+The coat of arms, or the organisation’s own logo, with the organisation’s name. It sits at the left of the header’s organisation bar, and at the top of the footer, and links to the home page.
+
+- **HTML template:** `lockup.html`
+
+- `type` (`enum`, required) (allowed: `ministry`, `agency`, `logo-with-name`, `seal-name`, `government-service`): Required. Comes from the WordPress setup answers, not picked per page.
+- `name` (`string`, required): Required. The full official name, without “Federal Ministry of” for ministries.
+- `logo` (`object`, optional): Logo with name, Seal + name and Government service only. The organisation’s official file (src and alt).
+- `size` (`enum`, optional, default: `"desktop"`) (allowed: `desktop`, `mobile`): Set by the screen width. Mobile is 249px wide and the name wraps.
+- `href` (`string`, optional, default: `"/"`): Optional. Defaults to "/", the site’s home page.
+
+**Variants / examples:** `ministry`, `agency`, `logo-with-name`, `seal-name`, `government-service`
+
+## `map-embed`
+
+A map frame and a directions link. The written address stays on the page. The provider draws the map.
+
+- **HTML template:** `map-embed.html`
+
+- `variant` (`string`, optional, default: `"interactive"`) (allowed: `interactive`, `static`, `loading`, `unavailable`): Interactive embeds the provider’s map. Static shows an image that links to the directions. Loading and unavailable are set by the page.
+- `title` (`string`, required): Required. Names the place for the map frame, like “Map showing the Ministry, Abuja”.
+- `location` (`string`, required): Required. The address or coordinates. One marker only, centred on it.
+- `directionsHref` (`string`, required): Required. The “Get directions in Google Maps” link.
+- `mapSrc` (`string`, optional): Provider map URL for the interactive iframe.
+- `imageSrc` (`string`, optional): Map image for the static variant. The whole image links to the directions.
+
+**Variants / examples:** `interactive`, `static`, `loading`, `unavailable`
+
+## `meet-the-leadership`
+
+Introduce leaders: a short preview on the home page or the full searchable list in About.
+
+- **HTML template:** `meet-the-leadership.html`
+
+- `title` (`string`, required): Section heading (h2), e.g. Meet the leadership or a committee name.
+- `view` (`enum`, optional, default: `"preview"`) (allowed: `preview`, `all`): preview shows up to four people and a view-all link; all lists everyone with search.
+- `lead` (`string`, optional): Optional intro sentence, about 80 characters.
+- `people` (`array`, required): Leaders in protocol order. Each item has name, role, photo, and href. Do not sort alphabetically.
+
+**Variants / examples:** `preview`, `view-all`, `searching`, `no-results`
+
+## `modal`
+
+A panel over a dimmed page for one focused task: a decision people must make, or a notice they must see.
+
+- **HTML template:** `modal.html`
+
+- `type` (`enum`, required, default: `"dialog"`) (allowed: `dialog`, `alert`): Dialog asks for a decision and has footer buttons. Alert gives a notice.
+- `title` (`string`, optional): Names the modal. Shown in the header.
+- `showTitle` (`boolean`, optional, default: `true`): Off when the content speaks for itself. Then give the modal an aria-label.
+- `showCancel` (`boolean`, optional, default: `true`): Dialog only. Shows Cancel next to the main action.
+- `confirmLabel` (`string`, optional, default: `"Agree"`): The main action, for example Submit. Never OK.
+- `cancelLabel` (`string`, optional, default: `"Disagree"`): Dialog only. The secondary action.
+- `ariaLabel` (`string`, optional) [ARIA]: Names the modal when showTitle is false.
+
+**Variants / examples:** `dialog-default`, `dialog-mobile`, `alert-default`, `alert-no-title`
+
+## `pagination`
+
+Lets people move through a long list that is split into pages, such as search results, news or publications.
+
+- **HTML template:** `pagination.html`
+
+- `currentPage` (`number`, required): The page shown, from 1 to totalPages. Filled and marked aria-current="page".
+- `totalPages` (`number`, required): 1 or more. Hide pagination when there is only one page.
+- `type` (`enum`, optional, default: `"numbered"`) (allowed: `numbered`, `prev-next`, `table`): numbered shows page numbers; prev-next shows “Page 7 of 20” between the links; table adds a count and rows per page under a data table.
+- `hrefTemplate` (`string`, required, default: `"?page={n}"`): Keeps the page in the URL, so links and the back button work. {n} is the page number.
+- `rowsPerPage` (`enum`, optional, default: `"10"`) (allowed: `10`, `25`, `50`, `100`): Table only. Changing it goes back to page 1 and keeps the sort.
+- `totalItems` (`number`, optional): Table only. Rows in the whole list, for the count (“61–70 of 200”). totalPages is worked out from it and rowsPerPage.
+
+**Variants / examples:** `numbered`, `numbered-first`, `prev-next`, `table`
+
+## `person-card`
+
+A linked card for one person: photo, optional group badge, name and role. Used inside Meet the leadership and similar lists.
+
+- **HTML template:** `person-card.html`
+
+- `name` (`string`, required): Full name with title, up to two lines. Becomes the link accessible name.
+- `role` (`string`, required): Job title in plain words, up to three lines.
+- `href` (`string`, required): URL of the person profile.
+- `photoSrc` (`string`, optional): Square head-and-shoulders image (1:1). Use alt="" when the name is visible beside or below the photo.
+- `badgeLabel` (`string`, optional): Optional nds-badge label for agency, board or group.
+
+**Variants / examples:** `default`, `no-badge`
+
+## `radio`
+
+Lets people choose exactly one answer from a short list of options.
+
+- **HTML template:** `radio.html`
+
+- `label` (`string`, required): The option, in a few words. The whole label is clickable.
+- `name` (`string`, optional): Form name. Radios in one group share a name.
+- `value` (`string`, optional): Value sent when this option is chosen.
+- `checked` (`boolean`, optional, default: `false`): Whether this option is chosen. Only one in a group.
+- `disabled` (`boolean`, optional, default: `false`): Avoid where you can; explain why an option is unavailable instead.
+
+**Variants / examples:** `default`, `checked`, `disabled`, `error`, `group`
+
+## `search-field`
+
+Site or list search with a submit button. Sits in the header or at the top of a results page.
+
+- **HTML template:** `search-field.html`
+
+- `state` (`enum`, optional, default: `"default"`) (allowed: `default`, `active`, `disabled`): Active is focus, from the browser. There’s no error state: an empty search shows a message, not an error.
+- `showLabel` (`boolean`, optional, default: `false`): Off in the header, where the label is visually hidden. On for a search results page.
+- `placeholder` (`string`, optional, default: `"Search website"`): Says what it searches, like “Search services”. Search is the only field that uses a placeholder.
+
+**Variants / examples:** `default`, `active`, `disabled`, `with-label`
+
+## `select`
+
+Single-choice dropdown for lists such as state, LGA, or service category.
+
+- **HTML template:** `select.html`
+
+- `label` (`string`, required): Visible field label; associated with the select via for/id
+- `labelId` (`string`, required): Stable id on the label for aria-labelledby when needed
+- `selectId` (`string`, required): Stable id linking label and control
+- `name` (`string`, required): Form name attribute
+- `optionsHtml` (`string`, required): HTML for option elements inside the select
+- `hint` (`string`, optional, default: `""`): Supporting hint below the field
+- `optionalText` (`string`, optional, default: `""`): Optional marker beside the label, e.g. (optional)
+- `errorMessage` (`string`, optional, default: `""`): Error text when validation fails
+
+**Variants / examples:** `default`, `optional`, `with-value`, `with-hint`, `error`, `disabled`
+
+## `stepper`
+
+Shows how many steps a task has, where someone is, and what is left.
+
+- **HTML template:** `stepper.html`
+
+- `layout` (`enum`, required) (allowed: `inline`, `stacked`, `vertical`, `compact`): How the steps are laid out. Use compact for progress on mobile.
+- `label` (`string`, required): Names the list for screen readers, like “Progress” or “How it works”.
+- `currentStep` (`number`, optional): The step people are on. Earlier steps show as done. Leave empty for an explainer.
+- `steps` (`array`, required): Three to five steps. Each has a label and, for stacked and vertical, an optional description.
+
+**Variants / examples:** `inline-progress`, `inline-explainer`, `stacked-explainer`, `vertical-progress`, `vertical-explainer`, `compact`, `inline-error`
+
+## `tabs`
+
+Splits related content on one page into panels that people switch between, without leaving the page.
+
+- **HTML template:** `tabs.html`
+
+- `tabs` (`array`, required): 2 to 5 tabs, in order, each with a label and content. Each panel starts with a heading that repeats its label.
+- `selected` (`number`, optional, default: `0`): The open tab, from 0 to (tabs − 1). Defaults to 0, the first tab.
+- `label` (`string`, required) [ARIA]: The aria-label for the tab list. Says what the tabs are about.
+- `activation` (`enum`, optional, default: `"automatic"`) (allowed: `automatic`, `manual`): automatic opens a tab as the arrow keys reach it; manual moves focus only, and Enter or Space opens it. Use manual if panels are slow to load.
+
+**Variants / examples:** `default`, `more`, `stacked`
+
+## `text-input`
+
+Single-line text field with label, optional hint, phone prefix, search affordance, and error message.
+
+- **HTML template:** `text-input.html`
+
+- `fieldType` (`enum`, optional, default: `"text"`) (allowed: `text`, `phone`, `search`): Text for most answers. Phone shows a fixed +234 prefix. Search has no visible label.
+- `label` (`string`, required): Visible field label; associated with the input via for/id
+- `inputId` (`string`, required): Stable id linking label and control
+- `name` (`string`, required): Form name attribute
+- `value` (`string`, optional, default: `""`): Current value
+- `placeholder` (`string`, optional, default: `""`): Placeholder text when empty
+- `hint` (`string`, optional, default: `""`): Supporting hint below the control
+- `errorMessage` (`string`, optional, default: `""`): When set, field is in error state with aria-invalid
+- `disabled` (`boolean`, optional, default: `false`): Native disabled state
+- `required` (`boolean`, optional, default: `false`): Required field; shows asterisk in label row
+- `optional` (`boolean`, optional, default: `false`): Optional field; shows (optional) in label row
+- `autocomplete` (`string`, optional, default: `""`): Autocomplete token when needed
+- `type` (`enum`, optional, default: `"text"`) (allowed: `text`, `email`, `tel`, `password`, `number`, `search`, `url`): Native input type (text fields only; phone and search use dedicated examples)
+
+**Variants / examples:** `default`, `required`, `optional`, `with-hint`, `with-placeholder`, `with-value`, `phone`, `search`, `error`, `disabled`
+
+## `textarea`
+
+Multi-line text field for messages, complaints, and descriptions with optional character limit.
+
+- **HTML template:** `textarea.html`
+
+- `label` (`string`, required): Visible field label; associated with the textarea via for/id
+- `textareaId` (`string`, required): Stable id linking label and control
+- `name` (`string`, required): Form name attribute
+- `value` (`string`, optional, default: `""`): Current value
+- `hint` (`string`, optional, default: `""`): Supporting hint or character countdown below the control
+- `errorMessage` (`string`, optional, default: `""`): When set, field is in error state with aria-invalid
+- `rows` (`number`, optional, default: `5`): Starting height in lines (default 5, 136px)
+- `maxLength` (`number`, optional, default: `0`): Optional character limit
+- `disabled` (`boolean`, optional, default: `false`): Native disabled state
+- `required` (`boolean`, optional, default: `false`): Required field; shows asterisk in label row
+- `optional` (`boolean`, optional, default: `false`): Optional field; shows (optional) in label row
+
+**Variants / examples:** `default`, `optional`, `with-hint`, `character-count`, `error`, `disabled`
+
+## `toast`
+
+A short, temporary message that confirms an action or reports a change.
+
+- **HTML template:** `toast.html`
+
+- `state` (`enum`, required, default: `"info"`) (allowed: `info`, `success`, `warning`, `error`): What the message means. Sets the icon and its colour. Error uses a status/error disc and icon/exclamation (not the Fill error icon).
+- `title` (`string`, optional): Optional. A few words. Leave it out for a one-line message.
+- `message` (`string`, required): One or two sentences. For problems, say what to do next.
+- `role` (`enum`, required) [ARIA] (allowed: `status`, `alert`): alert for error and warning; status for info and success
+
+**Variants / examples:** `success`, `success-message-only`, `info`, `warning`, `error`
+
+## `toggle`
+
+Changes a setting immediately, like turning on email updates in account settings.
+
+- **HTML template:** `toggle.html`
+
+- `label` (`string`, required): The setting’s name. It is the switch’s accessible name.
+- `on` (`boolean`, optional, default: `false`): Whether the setting is on.
+- `disabled` (`boolean`, optional, default: `false`): Avoid where you can: explain why an option isn’t available instead.
+- `hint` (`string`, optional): Optional text describing what happens when the setting is on.
+
+**Variants / examples:** `default`, `on`, `disabled`
+
+## `video-embed`
+
+A 16:9 video with a title and optional one-line description. The browser player supplies controls and captions.
+
+- **HTML template:** `video-embed.html`
+
+- `title` (`string`, required): Names the video and is the player’s accessible title.
+- `description` (`string`, optional): Optional. One line on what the video shows.
+- `device` (`string`, optional, default: `"desktop"`) (allowed: `desktop`, `mobile`): Desktop or mobile width behaviour.
+- `posterUrl` (`string`, optional): Poster image shown before play. Only the poster loads with the page.
+- `videoSrc` (`string`, optional): MP4 source URL. Load when people press play when hosted off-page.
+- `captionsSrc` (`string`, optional): WebVTT captions file for speech.
+- `transcriptHref` (`string`, optional): Link to a transcript when the video has speech.
+
+**Variants / examples:** `desktop-with-description`, `desktop-no-description`, `mobile-with-description`, `mobile-no-description`
+
+## 8. Community Resources Directory (18 entries)
+
+- **Nigerian Design System (Official Docs)** (official, MIT, by NITDA / Federal Government of Nigeria): Official portal for the Nigerian Design System: principles, foundations, components, and kits. — https://www.design.gov.ng/
+- **@nigerian-design-system/react** (official, MIT, by nds-ng): Official React 18/19 component library matching NDS HTML and WordPress markup contracts. — https://www.npmjs.com/package/@nigerian-design-system/react
+- **@nigerian-design-system/styles** (official, MIT, by nds-ng): Framework-agnostic NDS CSS stylesheet built from official design tokens. — https://www.npmjs.com/package/@nigerian-design-system/styles
+- **@nigerian-design-system/tokens** (official, MIT, by nds-ng): NDS design tokens exported for CSS variables, SCSS, JS, JSON, and PHP. — https://www.npmjs.com/package/@nigerian-design-system/tokens
+- **@nigerian-design-system/component-spec** (official, MIT, by nds-ng): Machine-readable JSON specs and schema for all 38 NDS components. — https://www.npmjs.com/package/@nigerian-design-system/component-spec
+- **@nigerian-design-system/templates** (official, MIT, by nds-ng): Canonical HTML markup contracts for NDS components and page patterns. — https://www.npmjs.com/package/@nigerian-design-system/templates
+- **@nigerian-design-system/icons** (official, MIT, by nds-ng): Official NDS SVG icon sprite. — https://www.npmjs.com/package/@nigerian-design-system/icons
+- **@nigerian-design-system/a11y-tests** (official, MIT, by nds-ng): Shared axe-core and contrast checks for NDS markup. — https://www.npmjs.com/package/@nigerian-design-system/a11y-tests
+- **NDS React Kit Guide** (official, MIT, by NITDA): Official installation and setup guide for using NDS in React, Vite, and Next.js apps. — https://www.design.gov.ng/getting-started/react-kit/
+- **NDS WordPress Kit** (official, MIT, by NITDA): Official WordPress theme and blocks for Nigerian ministries and agencies (requires NITDA access request). — https://www.design.gov.ng/wordpress-kit/
+- **nds-ng/nigerian-design-standards** (official, MIT, by nds-ng): Core monorepo for Nigerian Design System tokens, styles, templates, and accessibility tests. — https://github.com/nds-ng/nigerian-design-standards
+- **FMAFS Homepage Template** (template, MIT, by NDS Resources contributors): Data-led homepage template redesigning the Federal Ministry of Agriculture and Food Security with PhotoInfographic sections. — https://github.com/Sandgrouse/nds-resources/tree/main/apps/showcase/src/templates/fmafs-home
+- **FCT Water Board Homepage Template** (template, MIT, by NDS Resources contributors): Task-first utility portal template redesigning the FCT Water Board with a 24/7 emergency banner, quick tasks, and district supply status. — https://github.com/Sandgrouse/nds-resources/tree/main/apps/showcase/src/templates/fctwb-home
+- **nds-builder Agent Skill** (skill, MIT, by NDS Resources contributors): AI coding agent skill for Claude Code, Cursor, Codex, and Antigravity backed by all 38 NDS component specs. — https://github.com/Sandgrouse/nds-resources/tree/main/skills/nds-builder
+- **nds-auditor Agent Skill** (skill, MIT, by NDS Resources contributors): AI auditing and migration skill with a CLI URL/repo scanner and @nigerian-design-system/a11y-tests verification recipes. — https://github.com/Sandgrouse/nds-resources/tree/main/skills/nds-auditor
+- **NDS llms.txt & Full Spec Bundle** (tool, MIT, by NDS Resources contributors): Machine-readable llms.txt and llms-full.txt context files generated from all 38 NDS component specs, design tokens, patterns, and audit rules. — https://sandgrouse.github.io/nds-resources/llms.txt
+- **Nigerian Design System — Community Figma Kit** (figma, Figma Community, by Figma Community contributor): Community Figma component library and design tokens for prototyping Nigerian ministry and agency interfaces with the Nigerian Design System. — https://www.figma.com/community/file/1711848965376680472/nigerian-design-system
+- **0d-fako/nigerian-design-system-skill** (skill, MIT, by Olumide D. Fakorede (0d-fako)): Unofficial agent skill teaching coding agents all 35 NDS components, 3 patterns, React/HTML/WordPress prop differences, and a built-in nds-check site validator. — https://github.com/0d-fako/nigerian-design-system-skill
+
+## 9. Proposed Missing MDA Icons
+
+# Proposed Missing MDA Icons for NDS
+
+The official Nigerian Design System ([design.gov.ng/foundations/icons/](https://www.design.gov.ng/foundations/icons/)) standardizes on **Phosphor Icons 2.1.1** in **`Fill` weight** (with regular/bold exceptions only where filled shapes lose clarity) and currently publishes 26 base UI icons plus 5 social brand marks.
+
+When building real Ministry, Department, and Agency (MDA) portals—such as utilities, agriculture, revenue, and citizen self-service desks—the following domain icons are missing from the base sprite. All icons below are from **`@phosphor-icons/react`** (`weight="fill"`), keeping exact visual consistency with NDS.
+
+## Billing, Payments & Citizen Accounts
+
+| Proposed ID | Phosphor Icon (`Fill`) | MDA Use Case |
+|---|---|---|
+| `nds-icon-user-circle` | `UserCircle` | Manage customer account online, citizen profile |
+| `nds-icon-receipt` | `Receipt` | Pay water/utility bill, payment history |
+| `nds-icon-seal-check` | `SealCheck` | Validate RRR, verify certificate or licence |
+| `nds-icon-calculator` | `Calculator` | Tariff & consumption estimator |
+| `nds-icon-credit-card` | `CreditCard` | Card or Remita checkout options |
+
+## Utilities & Infrastructure (Water, Power, Works)
+
+| Proposed ID | Phosphor Icon (`Fill`) | MDA Use Case |
+|---|---|---|
+| `nds-icon-gauge` | `Gauge` | Apply for meter, pressure or meter readings |
+| `nds-icon-wrench` | `Wrench` | Report pipe leakage, maintenance request |
+| `nds-icon-drop` | `Drop` | Potable water supply, conservation tips |
+| `nds-icon-sliders-horizontal` | `SlidersHorizontal` | Valve/cistern maintenance, system controls |
+| `nds-icon-truck` | `Truck` | Water tanker dispatch, commodity logistics |
+| `nds-icon-flask` | `Flask` | Water quality analysis, lab testing |
+| `nds-icon-pipe` | `Pipe` / `GitBranch` | New water connection, distribution network |
+
+## Agriculture, Land & Environment
+
+| Proposed ID | Phosphor Icon (`Fill`) | MDA Use Case |
+|---|---|---|
+| `nds-icon-plant` | `Plant` | Crop advisory, seed germination, conservation |
+| `nds-icon-tractor` | `Tractor` | Mechanisation & tractor hiring centres |
+| `nds-icon-grains` | `Grains` | Strategic grain reserves, harvest output |
+| `nds-icon-barn` | `Barn` / `Warehouse` | Storage silos, agro-processing hubs |
+| `nds-icon-shield-warning` | `ShieldWarning` | Report fake seeds or agro-chemicals |
+
+## Citizen Services, Identity & Platforms
+
+| Proposed ID | Phosphor Icon (`Fill`) | MDA Use Case |
+|---|---|---|
+| `nds-icon-identification-card` | `IdentificationCard` | NIN verification, farmer registration |
+| `nds-icon-clipboard-text` | `ClipboardText` | Permit applications, inspection checklists |
+| `nds-icon-phone-call` | `PhoneCall` | 24/7 emergency hotline callout |
+| `nds-icon-megaphone` | `Megaphone` | Public advisories, press briefings |
+| `nds-icon-buildings` | `Buildings` | State offices, parastatals directory |
+| `nds-icon-android-logo` | Official Android brand mark | Google Play mobile app download buttons |
+| `nds-icon-apple-logo` | Official Apple brand mark | App Store mobile app download buttons |

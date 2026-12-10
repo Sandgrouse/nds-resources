@@ -22,10 +22,11 @@ describe('Showcase routing', () => {
     }
   });
 
-  it('renders skills overview, nds-builder skill page, and resources/icons page', () => {
+  it('renders skills overview, nds-builder & nds-auditor skill pages, and resources/icons page', () => {
     const cases: Array<[string, RegExp]> = [
       ['/skills', /Agent skills for the Nigerian Design System/i],
       ['/skills/nds-builder', /^nds-builder$/i],
+      ['/skills/nds-auditor', /^nds-auditor$/i],
       ['/resources', /Community resource directory/i],
     ];
 
@@ -37,6 +38,10 @@ describe('Showcase routing', () => {
       );
 
       expect(screen.getByRole('heading', { level: 1, name: headingPattern })).toBeInTheDocument();
+      if (path === '/skills') {
+        expect(screen.getByRole('heading', { level: 3, name: /nds-auditor/i })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 2, name: /llms\.txt/i })).toBeInTheDocument();
+      }
       if (path === '/resources') {
         expect(
           screen.getByRole('heading', { level: 2, name: /Official Nigerian Design System/i }),

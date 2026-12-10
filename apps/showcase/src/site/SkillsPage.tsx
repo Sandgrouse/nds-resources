@@ -25,7 +25,13 @@ export function SkillsPage() {
           </p>
           <div className="site-hero__actions" data-hero-support="">
             <Button href={withBase('/skills/nds-builder')} variant="primary">
-              Explore nds-builder skill
+              Explore nds-builder
+            </Button>
+            <Button href={withBase('/skills/nds-auditor')} variant="secondary">
+              Explore nds-auditor
+            </Button>
+            <Button href={withBase('/llms.txt')} variant="outline">
+              Open llms.txt
             </Button>
             <Button
               href={`${REPO_URL}/tree/main/skills`}
@@ -62,6 +68,15 @@ export function SkillsPage() {
             </div>
             <div className="site-card-slot" data-animate-item="">
               <Card
+                href={withBase('/skills/nds-auditor')}
+                title="nds-auditor"
+                caption="7-pillar audit scanner + migration guide"
+                body="Audits live MDA URLs or codebases with scripts/audit-nds.mjs, catches missing HTTPS, tickers, and restyled .nds-* classes, and verifies fixes with @nigerian-design-system/a11y-tests."
+                headingLevel={3}
+              />
+            </div>
+            <div className="site-card-slot" data-animate-item="">
+              <Card
                 href="https://github.com/0d-fako/nigerian-design-system-skill"
                 title="0d-fako/nigerian-design-system-skill"
                 caption="Community skill · MIT · Olumide D. Fakorede (0d-fako)"
@@ -78,6 +93,46 @@ export function SkillsPage() {
                 headingLevel={3}
               />
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="site-section site-section--subtle" aria-labelledby="llms-bundle-heading">
+        <div className="nds-container">
+          <header className="site-section__header" data-animate="reveal">
+            <h2 id="llms-bundle-heading" className="site-section__title">
+              Machine-readable AI context (llms.txt)
+            </h2>
+            <p className="site-section__intro">
+              Point any AI coding assistant, IDE, or documentation loader at these generated plain-text endpoints built
+              from all 38 NDS component specs and official tokens.
+            </p>
+          </header>
+          <div className="site-grid" data-animate="stagger">
+            <article className="site-panel" data-animate-item="">
+              <h3>llms.txt</h3>
+              <p>
+                Structured <code>llmstxt.org</code> index linking skills, templates, patterns, official packages, and
+                the full spec bundle.
+              </p>
+              <div className="site-detail-actions">
+                <Button href={withBase('/llms.txt')} variant="primary">
+                  Open llms.txt
+                </Button>
+              </div>
+            </article>
+            <article className="site-panel" data-animate-item="">
+              <h3>llms-full.txt</h3>
+              <p>
+                Single-file context containing CSS tokens, all 38 component specs, builder &amp; auditor instructions,
+                anti-patterns, and missing icon specs.
+              </p>
+              <div className="site-detail-actions">
+                <Button href={withBase('/llms-full.txt')} variant="outline">
+                  Open llms-full.txt
+                </Button>
+              </div>
+            </article>
           </div>
         </div>
       </section>

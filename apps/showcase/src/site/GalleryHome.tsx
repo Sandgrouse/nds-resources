@@ -39,8 +39,8 @@ export function GalleryHome() {
             <Button href={withBase('/patterns')} variant="secondary">
               Explore patterns
             </Button>
-            <Button href={withBase('/skills/nds-builder')} variant="outline">
-              Agent skill
+            <Button href={withBase('/skills')} variant="outline">
+              Agent skills
             </Button>
           </div>
         </div>
@@ -103,14 +103,14 @@ export function GalleryHome() {
             </div>
             <div className="site-card-slot" data-animate-item="">
               <Card
-                href={withBase('/skills/nds-builder')}
-                title="nds-builder agent skill"
+                href={withBase('/skills')}
+                title="Agent skills & llms.txt"
                 caption={
                   <span className="nds-patterns-task-icon" aria-hidden="true">
                     <Robot size={24} weight="fill" aria-hidden="true" />
                   </span>
                 }
-                body="Learn what the skill teaches coding agents, copy install commands for Claude Code, Cursor, Codex, and Antigravity, and inspect the 38 component specs."
+                body="Install nds-builder and nds-auditor for Claude Code, Cursor, Codex, and Antigravity, or load llms.txt with all 38 component specs."
                 headingLevel={3}
               />
             </div>
